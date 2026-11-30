@@ -1,0 +1,91 @@
+{% extends "main.html" %}
+
+{#- The landing page. Every text comes from the page's front matter
+    (docs/index.en.md, docs/index.de.md), so both languages share this
+    one template. -#}
+
+{% set m = page.meta %}
+{% set img = base_url ~ "/assets/images" %}
+
+{% block tabs %}
+  {{ super() }}
+  <section class="craft-hero" aria-labelledby="craft-hero-title">
+    {% if m.hero.video %}
+      <video class="craft-hero__media" autoplay muted loop playsinline
+             poster="{{ img }}/{{ m.hero.image }}" aria-label="{{ m.hero.alt }}">
+        <source src="{{ img }}/{{ m.hero.video }}" type="video/mp4">
+      </video>
+    {% else %}
+      <img class="craft-hero__media" src="{{ img }}/{{ m.hero.image }}" alt="{{ m.hero.alt }}">
+    {% endif %}
+    <div class="craft-hero__inner md-grid">
+      <div class="craft-hero__panel">
+        <span class="craft-mono craft-accent">{{ m.hero.kicker }}</span>
+        <h1 id="craft-hero-title">{{ m.hero.title }}<br><span class="craft-muted">{{ m.hero.title_muted }}</span></h1>
+        <p>{{ m.hero.lead }}</p>
+        <div class="craft-actions">
+          <a class="craft-btn craft-btn--primary" href="{{ m.hero.primary.href | url }}">{{ m.hero.primary.label }}</a>
+          <a class="craft-btn" href="{{ m.hero.secondary.href | url }}">{{ m.hero.secondary.label }}</a>
+        </div>
+      </div>
+    </div>
+    <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
+  </section>
+
+  <section class="craft-band">
+    <div class="md-grid craft-band__inner">
+      <pre class="craft-terminal"><span class="craft-muted"># {{ m.install.comment }}</span>
+$ kraxn apply plan.toml
+$ foehn info</pre>
+      <p>{{ m.install.text }} <a href="{{ 'kraxn/' | url }}">{{ m.install.link }}</a></p>
+    </div>
+  </section>
+{% endblock %}
+
+{% block content %}
+  <section class="craft-section" aria-labelledby="craft-chain">
+    <h2 id="craft-chain" class="craft-serif">{{ m.toolchain.title }}</h2>
+    <div class="craft-chain">
+      {% for t in m.toolchain.tools %}
+        <a class="craft-chain__row" href="{{ t.href | url }}">
+          <img src="{{ img }}/logos/{{ t.logo }}" alt="" width="72" height="72">
+          <div class="craft-chain__text">
+            <strong class="craft-serif">{{ t.name }}</strong>
+            <span>{{ t.text }}</span>
+          </div>
+          <span class="craft-label" style="color: {{ t.color }}">{{ t.label }} →</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-cap">
+    <h2 id="craft-cap">{{ m.capabilities.title }}</h2>
+    <div class="craft-cap">
+      {% for c in m.capabilities.cells %}
+        <div class="craft-cap__cell">
+          <span class="craft-mono craft-muted">{{ c.key }}</span>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-gal">
+    <div class="craft-section__head">
+      <h2 id="craft-gal">{{ m.gallery.title }}</h2>
+      <a class="craft-mono" href="{{ m.gallery.href | url }}">{{ m.gallery.link }} →</a>
+    </div>
+    <div class="craft-gallery">
+      {% for g in m.gallery.pictures %}
+        <figure>
+          <img src="{{ img }}/gallery/{{ g.image }}" alt="{{ g.alt }}" loading="lazy" width="1200" height="900">
+          <figcaption>
+            <span class="craft-label" style="color: {{ g.color }}">{{ g.label }}</span>
+            <span>{{ g.caption }}</span>
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

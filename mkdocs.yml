@@ -1,0 +1,80 @@
+site_name: FoehnCraft
+site_url: https://foehncraft.github.io/
+site_description: >-
+  Open-source CFD toolchain: the FoehnCraft solver, the KoflCraft mesher,
+  the MurmelCraft viewer and the Kraxn installer. MIT licensed.
+repo_url: https://github.com/chiefenne/Foehncraft
+repo_name: github
+copyright: FoehnCraft, KoflCraft, MurmelCraft and Kraxn are MIT licensed.
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  logo: assets/images/logos/foehncraft.png
+  favicon: assets/images/favicon.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  icon:
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+extra_css:
+  - assets/stylesheets/craft.css
+
+extra:
+  generator: false
+  support_url: https://simtechconsult.com
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          name: en
+          default: true
+          build: true
+        - locale: de
+          name: de
+          build: true
+          nav_translations:
+            Home: Start
+            Get started: Erste Schritte
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - FoehnCraft:
+      - Get started: foehncraft/index.md
+  - KoflCraft: koflcraft/index.md
+  - MurmelCraft: murmelcraft/index.md
+  - Kraxn: kraxn/index.md
