@@ -1,0 +1,288 @@
+/* FoehnCraft site theme: dark, technical, with serif names for the toolchain.
+   All colours are variables here, so the look can be tuned in one place. */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  --craft-bg: #07090c;
+  --craft-bg-raised: #0e1218;
+  --craft-bg-band: #0a0d12;
+  --craft-hero-bg: #0d1018;
+  --craft-line: #1b222c;
+  --craft-line-strong: #2a3340;
+  --craft-text: #e8ecf1;
+  --craft-text-soft: #b7c0cc;
+  --craft-text-muted: #98a3b3;
+  --craft-accent: #5ce1e6;
+  --craft-accent-ink: #031416;
+  --craft-falcon: #8fb0ff;
+  --craft-stag: #e2b94a;
+  --craft-marmot: #e58ac8;
+  --craft-frame: #7fc796;
+  --craft-font-head: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --craft-font-serif: "Fraunces", Georgia, serif;
+  --craft-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 215;
+  --md-default-bg-color: var(--craft-bg);
+  --md-default-fg-color: var(--craft-text);
+  --md-default-fg-color--light: var(--craft-text-soft);
+  --md-default-fg-color--lighter: var(--craft-text-muted);
+  --md-default-fg-color--lightest: var(--craft-line-strong);
+  --md-primary-fg-color: var(--craft-bg);
+  --md-primary-bg-color: var(--craft-text);
+  --md-primary-bg-color--light: var(--craft-text-soft);
+  --md-accent-fg-color: var(--craft-accent);
+  --md-typeset-color: var(--craft-text);
+  --md-typeset-a-color: var(--craft-accent);
+  --md-code-bg-color: var(--craft-bg-raised);
+  --md-footer-bg-color: var(--craft-bg);
+  --md-footer-bg-color--dark: var(--craft-bg);
+}
+
+/* Header and tabs: one dark bar with mono links, like the design. */
+.md-header,
+.md-tabs {
+  background-color: var(--craft-bg);
+  box-shadow: none;
+}
+.md-tabs {
+  border-bottom: 1px solid var(--craft-line);
+}
+.md-header__topic:first-child {
+  font-family: var(--craft-font-head);
+  font-weight: 700;
+}
+.md-tabs__link {
+  font-family: var(--craft-font-mono);
+  font-size: 0.7rem;
+  opacity: 1;
+  color: var(--craft-text-soft);
+}
+.md-tabs__link--active,
+.md-tabs__link:hover {
+  color: var(--craft-text);
+}
+.md-header__button.md-logo img {
+  border-radius: 6px;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--craft-font-head);
+  color: var(--craft-text);
+  letter-spacing: -0.01em;
+}
+
+/* Shared helpers */
+.craft-mono { font-family: var(--craft-font-mono); }
+.craft-serif { font-family: var(--craft-font-serif); }
+.craft-muted { color: var(--craft-text-muted); }
+.craft-accent { color: var(--craft-accent); }
+.craft-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Hero: the picture fills the band, the text sits on a dark panel. */
+.craft-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 34rem;
+  display: flex;
+  align-items: flex-end;
+  background: var(--craft-hero-bg);
+}
+.craft-hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.craft-hero__inner {
+  position: relative;
+  width: 100%;
+  padding: 6rem 0.8rem 2.8rem;
+  box-sizing: border-box;
+}
+.craft-hero__panel {
+  max-width: 32rem;
+  padding: 1.6rem;
+  border-radius: 0.7rem;
+  background: rgba(7, 9, 12, 0.8);
+  border: 1px solid var(--craft-line);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #c9d1db;
+}
+.craft-hero__panel .craft-mono { font-size: 0.65rem; }
+.craft-hero__panel h1 {
+  margin: 0;
+  font-family: var(--craft-font-head);
+  font-weight: 700;
+  font-size: clamp(2rem, 5.4vw, 3.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--craft-text);
+}
+.craft-hero__panel h1 .craft-muted { color: var(--craft-text-soft); }
+.craft-hero__panel p { margin: 0; }
+.craft-hero__credit {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 0.8rem;
+  margin: 0;
+  font-size: 0.6rem;
+  color: var(--craft-text-soft);
+}
+
+.craft-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.craft-btn {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border-radius: 0.4rem;
+  border: 1px solid #3a4554;
+  background: var(--craft-bg);
+  color: var(--craft-text);
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.craft-btn:hover { color: var(--craft-text); border-color: var(--craft-text-muted); }
+.craft-btn--primary {
+  background: var(--craft-accent);
+  border-color: var(--craft-accent);
+  color: var(--craft-accent-ink);
+}
+.craft-btn--primary:hover { color: var(--craft-accent-ink); filter: brightness(1.1); }
+
+/* Install band under the hero */
+.craft-band {
+  background: var(--craft-bg-band);
+  border-bottom: 1px solid var(--craft-line);
+}
+.craft-band__inner {
+  padding: 1.4rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 2rem;
+  color: var(--craft-text-soft);
+  font-size: 0.8rem;
+}
+.craft-band__inner p { flex: 1 1 16rem; margin: 0; }
+.craft-terminal {
+  flex: 1 1 21rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--craft-line);
+  border-radius: 0.5rem;
+  background: var(--craft-bg-raised);
+  font-family: var(--craft-font-mono);
+  font-size: 0.7rem;
+  color: var(--craft-text);
+  white-space: pre-wrap;
+}
+
+/* Landing page sections (inside the normal content column) */
+.craft-section { margin: 2.4rem 0; }
+.md-typeset .craft-section h2 { margin: 0 0 1.2rem; font-size: 1.6rem; }
+.md-typeset .craft-section h2.craft-serif {
+  font-family: var(--craft-font-serif);
+  font-weight: 500;
+  font-size: 2rem;
+  letter-spacing: 0;
+}
+.craft-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.md-typeset .craft-section__head h2 { margin: 0; }
+
+.craft-chain { border-top: 1px solid var(--craft-line); }
+.md-typeset a.craft-chain__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--craft-line);
+  color: var(--craft-text);
+}
+.craft-chain__row img { width: 3.6rem; height: 3.6rem; border-radius: 0.8rem; }
+.craft-chain__text { flex: 1 1 18rem; min-width: 0; color: var(--craft-text-soft); }
+.craft-chain__text strong {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--craft-text);
+}
+
+.craft-cap {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--craft-line);
+  border-left: 1px solid var(--craft-line);
+}
+.craft-cap__cell {
+  padding: 1rem;
+  border-right: 1px solid var(--craft-line);
+  border-bottom: 1px solid var(--craft-line);
+}
+.craft-cap__cell .craft-mono { font-size: 0.6rem; }
+.md-typeset .craft-cap__cell p { margin: 0.3rem 0 0; }
+@media screen and (max-width: 59.9375em) {
+  .craft-cap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 29.9375em) {
+  .craft-cap { grid-template-columns: minmax(0, 1fr); }
+}
+
+.craft-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.8rem;
+}
+.md-typeset .craft-gallery figure { margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.craft-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  border: 1px solid var(--craft-line);
+}
+.md-typeset .craft-gallery figcaption {
+  margin: 0;
+  max-width: none;
+  text-align: left;
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--craft-text-soft);
+}
+.craft-gallery figcaption .craft-label { display: block; }
+
+/* Footer */
+.md-footer-meta { border-top: 1px solid var(--craft-line); }
+.craft-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  font-size: 0.65rem;
+}
+.md-footer-meta__inner .md-copyright { width: 100%; }

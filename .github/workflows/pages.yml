@@ -1,0 +1,53 @@
+# Builds the site with MkDocs Material and publishes it to GitHub Pages.
+#
+#   pull request   build only, in strict mode, so broken links fail the check
+#   push to main   build and publish
+#   nightly        build and publish, to pick up docs changes in the tool repos
+#   manual         Actions ▸ Pages ▸ Run workflow
+name: Pages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # 02:17 UTC = 03:17 in Vienna in winter; minute 17 avoids the top-of-hour queue
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

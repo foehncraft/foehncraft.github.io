@@ -1,0 +1,11 @@
+{#- Footer line: licence on the left, the discreet support link on the right. -#}
+<div class="md-copyright craft-footer">
+  {% if config.copyright %}
+    <span class="md-copyright__highlight craft-mono">{{ config.copyright }}</span>
+  {% endif %}
+  {% if config.extra.support_url %}
+    <a class="craft-mono" href="{{ config.extra.support_url }}">
+      {%- if i18n_page_locale == "de" -%}Professionelle Unterstützung →{%- else -%}Professional support →{%- endif -%}
+    </a>
+  {% endif %}
+</div>
