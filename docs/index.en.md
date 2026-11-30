@@ -76,7 +76,7 @@ gallery:
       color: var(--craft-falcon)
       caption: Air through a baffled heat exchanger, coloured by speed
     - image: koflcraft.jpg
-      alt: "Cut through a pipe tee mesh: prism layers along the wall around a clipped Voronoi core"
+      alt: "Cut through a polyhedral mesh around pipes: green clipped Voronoi cells with thin prism layers along the orange pipe walls"
       label: KoflCraft · mesh
       color: var(--craft-stag)
       caption: Prism layers on a clipped Voronoi mesh

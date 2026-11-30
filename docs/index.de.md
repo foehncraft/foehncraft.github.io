@@ -76,7 +76,7 @@ gallery:
       color: var(--craft-falcon)
       caption: Luft durch einen Wärmetauscher mit Umlenkblechen, nach Geschwindigkeit eingefärbt
     - image: koflcraft.jpg
-      alt: "Schnitt durch das Netz eines Rohr-T-Stücks: Prismenschichten an der Wand um einen geclippten Voronoi-Kern"
+      alt: "Schnitt durch ein Polyedernetz um Rohre: grüne geclippte Voronoi-Zellen mit dünnen Prismenschichten an den orangen Rohrwänden"
       label: KoflCraft · vernetzen
       color: var(--craft-stag)
       caption: Prismenschichten auf einem geclippten Voronoi-Netz
