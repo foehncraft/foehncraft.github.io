@@ -81,10 +81,10 @@ gallery:
       color: var(--craft-stag)
       caption: Prismenschichten auf einem geclippten Voronoi-Netz
     - image: murmelcraft.jpg
-      alt: MurmelCraft beim Benennen eines neuen Wand-Patches auf einer importierten STL-Oberfläche
+      alt: MurmelCraft zeigt einen Schnitt durch das Tetraedernetz eines Wärmetauschermantels, nach Nicht-Orthogonalität eingefärbt
       label: MurmelCraft · ansehen
       color: var(--craft-marmot)
-      caption: Patches auf einer STL-Oberfläche festlegen
+      caption: Netzqualität auf einem Schnitt durch einen Wärmetauschermantel
     - image: kraxn.jpg
       alt: Das Kraxn-Installationsfenster mit MurmelCraft, KoflCraft und FoehnCraft
       label: Kraxn · installieren

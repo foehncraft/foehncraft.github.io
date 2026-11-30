@@ -81,10 +81,10 @@ gallery:
       color: var(--craft-stag)
       caption: Prism layers on a clipped Voronoi mesh
     - image: murmelcraft.jpg
-      alt: MurmelCraft naming a new wall patch on an imported STL surface
+      alt: MurmelCraft showing a cut through the tetrahedral mesh of a heat exchanger shell, coloured by non-orthogonality
       label: MurmelCraft · view
       color: var(--craft-marmot)
-      caption: Defining patches on an STL surface
+      caption: Mesh quality on a cut through a heat exchanger shell
     - image: kraxn.jpg
       alt: The Kraxn installer window offering MurmelCraft, KoflCraft and FoehnCraft
       label: Kraxn · install
