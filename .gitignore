@@ -1,3 +1,9 @@
 site/
 .cache/
 __pycache__/
+# written by scripts/fetch_docs.py
+nav.yml
+docs/foehncraft/
+docs/koflcraft/
+docs/murmelcraft/
+docs/kraxn/

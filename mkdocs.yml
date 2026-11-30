@@ -1,3 +1,4 @@
+INHERIT: nav.yml  # the sidebar, written by scripts/fetch_docs.py
 site_name: FoehnCraft
 site_url: https://foehncraft.github.io/
 site_description: >-
@@ -26,6 +27,8 @@ theme:
     - navigation.tabs
     - navigation.sections
     - navigation.top
+    - navigation.indexes
+    - navigation.path
     - navigation.footer
     - search.suggest
     - search.highlight
@@ -66,6 +69,10 @@ markdown_extensions:
   - tables
   - toc:
       permalink: true
+      # GitHub-style heading ids, so links from the repositories keep working
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.superfences
@@ -73,10 +80,3 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
 
-nav:
-  - Home: index.md
-  - FoehnCraft:
-      - Get started: foehncraft/index.md
-  - KoflCraft: koflcraft/index.md
-  - MurmelCraft: murmelcraft/index.md
-  - Kraxn: kraxn/index.md
