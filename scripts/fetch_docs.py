@@ -229,7 +229,7 @@ def main() -> int:
             copy_section(sec)
             print(f"{sec.name}: {len(sec.pages)} files from {sec.repo}")
 
-    nav = [{"Home": "index.md"}]
+    nav = [{"Home": "index.md"}, {"Agents": "agents/index.md"}]
     for sec in sections:
         nav.append({sec.name: expand_nav(sec.nav, sec.dir)})
     NAV_FILE.write_text(

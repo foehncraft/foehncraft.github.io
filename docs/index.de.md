@@ -110,6 +110,8 @@ agents:
     answer: Ja, zwei. Der Krümmer liefert einen Strahl, der die Box durchquert und die gegenüberliegende Wand erreicht; dort teilt er sich und läuft auf beiden Seiten mit etwa 0,01 m/s zurück, einem Fünftel der Einlassgeschwindigkeit.
     note: Ein aufgezeichneter Chat mit MurmelCraft, elf Werkzeugaufrufe, niemand hat geklickt.
   links:
+    - label: So arbeiten Agents hier
+      href: agents/
     - label: Einen Assistenten anschließen
       href: foehncraft/agents/
     - label: Chats mit MurmelCraft

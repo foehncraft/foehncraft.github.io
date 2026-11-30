@@ -110,6 +110,8 @@ agents:
     answer: Yes, two. The bend delivers a jet that crosses the box and reaches the far wall; there it splits and turns back along both sides at about 0.01 m/s, a fifth of the inlet speed.
     note: A recorded chat with MurmelCraft, eleven tool calls, nobody clicked.
   links:
+    - label: How agents work here
+      href: agents/
     - label: Connect an assistant
       href: foehncraft/agents/
     - label: Chats with MurmelCraft
