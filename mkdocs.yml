@@ -36,7 +36,9 @@ extra_css:
 
 extra:
   generator: false
-  support_url: https://simtechconsult.com
+  # Professional support link in the footer, hidden for now.
+  # Set to https://simtechconsult.com to show it again.
+  support_url: ""
 
 plugins:
   - search
