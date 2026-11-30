@@ -81,10 +81,10 @@ gallery:
       color: var(--craft-stag)
       caption: Prismenschichten auf einem geclippten Voronoi-Netz
     - image: murmelcraft.jpg
-      alt: MurmelCraft zeigt einen Schnitt durch das Tetraedernetz eines Wärmetauschermantels, nach Nicht-Orthogonalität eingefärbt
+      alt: MurmelCraft zeigt einen Schnitt durch das FoehnCraft-Ergebnis eines Wärmetauschermantels, nach Geschwindigkeit eingefärbt, mit Pfeilen für die Strömung
       label: MurmelCraft · ansehen
       color: var(--craft-marmot)
-      caption: Netzqualität auf einem Schnitt durch einen Wärmetauschermantel
+      caption: Ein Ergebnis des Lösers, geschnitten und nach Geschwindigkeit eingefärbt
     - image: kraxn.jpg
       alt: Das Kraxn-Installationsfenster mit MurmelCraft, KoflCraft und FoehnCraft
       label: Kraxn · installieren

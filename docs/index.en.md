@@ -81,10 +81,10 @@ gallery:
       color: var(--craft-stag)
       caption: Prism layers on a clipped Voronoi mesh
     - image: murmelcraft.jpg
-      alt: MurmelCraft showing a cut through the tetrahedral mesh of a heat exchanger shell, coloured by non-orthogonality
+      alt: MurmelCraft showing a cut through the FoehnCraft result of a heat exchanger shell, coloured by velocity, with arrows marking the flow
       label: MurmelCraft · view
       color: var(--craft-marmot)
-      caption: Mesh quality on a cut through a heat exchanger shell
+      caption: A result of the solver, cut and coloured by velocity
     - image: kraxn.jpg
       alt: The Kraxn installer window offering MurmelCraft, KoflCraft and FoehnCraft
       label: Kraxn · install
