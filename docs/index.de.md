@@ -90,4 +90,52 @@ gallery:
       label: Kraxn · installieren
       color: var(--craft-frame)
       caption: Ein Fenster installiert die ganze Familie
+agents:
+  title: Gemacht für Assistenten
+  lead: Jedes Werkzeug der Familie ist auch ein Werkzeug für einen KI-Assistenten. FoehnCraft, KoflCraft und MurmelCraft haben je einen MCP-Server, der genau die Aktionen der Kommandozeile und des Fensters anbietet, nichts Verstecktes und nichts Zusätzliches. Frag in normaler Sprache; der Assistent vernetzt, rechnet, schaut und berichtet, mit den Einschränkungen jedes Ergebnisses zuerst.
+  cells:
+    - key: foehn mcp
+      color: var(--craft-falcon)
+      text: Einen Fall prüfen, die Kosten eines Laufs sehen, ihn unter selbst gesetzten Grenzen starten, beobachten und steuern, die Zusammenfassung lesen. Jeder Aufruf wird protokolliert und lässt sich ohne Fenster wiederholen.
+    - key: kofl mcp
+      color: var(--craft-stag)
+      text: Eine STL-Datei oder eine Block-Topologie vernetzen, die Qualität prüfen, Größenquellen und Patches setzen. Jede Antwort trägt ihre Belege und ihre Einschränkungen.
+    - key: murmel mcp
+      color: var(--craft-marmot)
+      text: Ein Netz oder ein Ergebnis öffnen, schneiden, einfärben, sondieren und aus den Zahlen antworten. Dieselben Werkzeuge, die die Knöpfe des Fensters aufrufen.
+  chat:
+    you: du
+    claude: assistent
+    ask: Öffne das FoehnCraft-Ergebnis des Manifold und zeig mir, wie die Luft durch die Box strömt. Gibt es eine Rezirkulation?
+    answer: Ja, zwei. Der Krümmer liefert einen Strahl, der die Box durchquert und die gegenüberliegende Wand erreicht; dort teilt er sich und läuft auf beiden Seiten mit etwa 0,01 m/s zurück, einem Fünftel der Einlassgeschwindigkeit.
+    note: Ein aufgezeichneter Chat mit MurmelCraft, elf Werkzeugaufrufe, niemand hat geklickt.
+  links:
+    - label: Einen Assistenten anschließen
+      href: foehncraft/agents/
+    - label: Chats mit MurmelCraft
+      href: murmelcraft/chats/
+    - label: Chats mit KoflCraft
+      href: koflcraft/chats/
+roadmap:
+  title: Lernen und Optimieren
+  lead: Nach „frag im Chat“ kommt „lass es ein besseres Design finden“. Drei Arbeitslinien, jede mit ihrem ehrlichen Stand heute.
+  entries:
+    - key: gelernte Modelle
+      state: planned
+      status: geplant
+      text: Gelernte Schließungskorrekturen und Surrogate für Entwurfsstudien, außerhalb des Lösers. Ein Modell kommt als Feld oder als geschlossener Ausdruck herein, die Läufe bleiben reproduzierbar; FoehnCraft liefert die Daten und beurteilt das Ergebnis.
+      link: die Bewertung
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md
+    - key: Adjungierte
+      state: started
+      status: erste Stufe auf main
+      text: Die diskrete Adjungierte liefert den Gradienten eines Strömungs- oder Wärmeübergangsergebnisses nach vielen Entwurfsparametern zum Preis eines weiteren Laufs. Das Residuum als ein Aufruf und der Rückwärtsdurchlauf des Impulskerns sind drin und gegen finite Differenzen geprüft; die Lösung folgt.
+      link: der Plan
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step27-adjoint-solver.md
+    - key: Topologieoptimierung
+      state: planned
+      status: geplant
+      text: Wo soll überhaupt Material sein? Ein Brinkman-Dichtefeld auf festem Netz, getrieben von den Gradienten der Adjungierten, als erste Stufe der Entwurfsoptimierung. Penalisierte eingetauchte Körper gibt es auf main schon.
+      link: die Strategie
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step26-design-optimization.md
 ---

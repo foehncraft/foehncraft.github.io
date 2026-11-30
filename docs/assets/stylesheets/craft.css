@@ -286,3 +286,48 @@
   font-size: 0.65rem;
 }
 .md-footer-meta__inner .md-copyright { width: 100%; }
+
+/* Agents and roadmap sections of the landing page */
+.md-typeset .craft-lead {
+  max-width: 44rem;
+  margin: -0.4rem 0 1.4rem;
+  font-size: 0.95rem;
+  color: var(--craft-text-soft);
+}
+.craft-cap--three .craft-cap__cell { padding: 1.1rem; }
+.craft-cap--three .craft-cap__cell p { font-size: 0.8rem; color: var(--craft-text-soft); }
+.md-typeset a.craft-road__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--craft-text);
+}
+.md-typeset a.craft-road__cell:hover { background: var(--craft-bg-raised); }
+.craft-road__cell p { flex: 1; }
+.craft-status {
+  align-self: flex-start;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--craft-line);
+  border-radius: 0.8rem;
+  font-family: var(--craft-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--craft-text-muted);
+}
+.craft-status--started { color: var(--craft-accent); border-color: var(--craft-accent); }
+.craft-chat {
+  margin: 1.2rem 0 1.4rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--craft-line);
+  border-radius: 0.5rem;
+  background: var(--craft-bg-raised);
+}
+.craft-chat > div { font-size: 0.85rem; line-height: 1.55; }
+.craft-chat__answer { margin-top: 0.8rem; color: var(--craft-text-soft); }
+.craft-chat .craft-mono { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.4rem; }
+.md-typeset .craft-chat figcaption { margin-top: 0.8rem; font-size: 0.62rem; }
+.md-typeset a.craft-btn--primary { color: var(--craft-accent-ink); }
+.md-typeset a.craft-btn--primary:hover { color: var(--craft-accent-ink); }
+.md-typeset .craft-chat { text-align: left; }
+.md-typeset .craft-chat figcaption { text-align: left; margin-left: 0; max-width: none; font-style: normal; }

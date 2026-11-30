@@ -90,4 +90,52 @@ gallery:
       label: Kraxn · install
       color: var(--craft-frame)
       caption: One window installs the whole family
+agents:
+  title: Made for assistants
+  lead: Every tool of the family is also a tool for an AI assistant. FoehnCraft, KoflCraft and MurmelCraft each run an MCP server that offers exactly the actions of the command line and the window, nothing hidden and nothing extra. Ask in plain language; the assistant meshes, runs, looks and reports, with the limitations of every result up front.
+  cells:
+    - key: foehn mcp
+      color: var(--craft-falcon)
+      text: Check a case, see what a run will cost, start it under limits you set, watch and steer it, read the summary. Every call is journaled and replays without a window.
+    - key: kofl mcp
+      color: var(--craft-stag)
+      text: Mesh an STL or a block topology, check the quality, set size sources and patches. Every answer carries its evidence and its limitations.
+    - key: murmel mcp
+      color: var(--craft-marmot)
+      text: Open a mesh or a result, cut it, colour it, probe it and answer from the numbers. The same tools the window's buttons call.
+  chat:
+    you: you
+    claude: assistant
+    ask: Open the FoehnCraft result of the Manifold and show me how the air moves through the box. Is there a recirculation?
+    answer: Yes, two. The bend delivers a jet that crosses the box and reaches the far wall; there it splits and turns back along both sides at about 0.01 m/s, a fifth of the inlet speed.
+    note: A recorded chat with MurmelCraft, eleven tool calls, nobody clicked.
+  links:
+    - label: Connect an assistant
+      href: foehncraft/agents/
+    - label: Chats with MurmelCraft
+      href: murmelcraft/chats/
+    - label: Chats with KoflCraft
+      href: koflcraft/chats/
+roadmap:
+  title: Learning and optimisation
+  lead: The next step after "ask it in a chat" is "let it find a better design". Three lines of work, each with its honest state today.
+  entries:
+    - key: learned models
+      state: planned
+      status: planned
+      text: Learned closure corrections and surrogates for design sweeps, kept outside the solver. A model enters as a field or a closed-form expression, so runs stay reproducible; FoehnCraft makes the data and judges the result.
+      link: the assessment
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md
+    - key: adjoint
+      state: started
+      status: first stage on main
+      text: The discrete adjoint gives the gradient of a flow or heat transfer result with respect to many design parameters at the price of one more run. The residual as one callable and the reverse sweep of the momentum kernel are in and checked against finite differences; the solve follows.
+      link: the plan
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step27-adjoint-solver.md
+    - key: topology optimisation
+      state: planned
+      status: planned
+      text: Where should material be at all? A Brinkman density field on a fixed mesh, driven by the adjoint's gradients, as the first stage of design optimisation. Penalised immersed bodies are on main already.
+      link: the strategy
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step26-design-optimization.md
 ---

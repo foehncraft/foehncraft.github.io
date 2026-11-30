@@ -59,6 +59,29 @@ $ foehn info</pre>
     </div>
   </section>
 
+  <section class="craft-section" aria-labelledby="craft-agents">
+    <h2 id="craft-agents">{{ m.agents.title }}</h2>
+    <p class="craft-lead">{{ m.agents.lead }}</p>
+    <div class="craft-cap craft-cap--three">
+      {% for c in m.agents.cells %}
+        <div class="craft-cap__cell">
+          <span class="craft-mono" style="color: {{ c.color }}">{{ c.key }}</span>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <figure class="craft-chat">
+      <div class="craft-chat__ask"><span class="craft-mono craft-muted">{{ m.agents.chat.you }}</span> {{ m.agents.chat.ask }}</div>
+      <div class="craft-chat__answer"><span class="craft-mono craft-accent">{{ m.agents.chat.claude }}</span> {{ m.agents.chat.answer }}</div>
+      <figcaption class="craft-mono craft-muted">{{ m.agents.chat.note }}</figcaption>
+    </figure>
+    <div class="craft-actions">
+      {% for l in m.agents.links %}
+        <a class="craft-btn{% if loop.first %} craft-btn--primary{% endif %}" href="{{ l.href | url }}">{{ l.label }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
   <section class="craft-section" aria-labelledby="craft-cap">
     <h2 id="craft-cap">{{ m.capabilities.title }}</h2>
     <div class="craft-cap">
@@ -67,6 +90,21 @@ $ foehn info</pre>
           <span class="craft-mono craft-muted">{{ c.key }}</span>
           <p>{{ c.text }}</p>
         </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-road">
+    <h2 id="craft-road">{{ m.roadmap.title }}</h2>
+    <p class="craft-lead">{{ m.roadmap.lead }}</p>
+    <div class="craft-cap craft-cap--three">
+      {% for r in m.roadmap.entries %}
+        <a class="craft-cap__cell craft-road__cell" href="{{ r.href | url }}">
+          <span class="craft-mono craft-muted">{{ r.key }}</span>
+          <span class="craft-status craft-status--{{ r.state }}">{{ r.status }}</span>
+          <p>{{ r.text }}</p>
+          <span class="craft-mono craft-accent">{{ r.link }} →</span>
+        </a>
       {% endfor %}
     </div>
   </section>
