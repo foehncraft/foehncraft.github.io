@@ -76,15 +76,15 @@ gallery:
       color: var(--craft-falcon)
       caption: Luft durch einen Wärmetauscher mit Umlenkblechen, nach Geschwindigkeit eingefärbt
     - image: koflcraft.jpg
-      alt: "Schnitt durch das Netz eines Rohr-T-Stücks: Prismenschichten an der Wand um einen geclippten Voronoi-Kern"
+      alt: "Schnitt durch ein Polyedernetz um Rohre: grüne geclippte Voronoi-Zellen mit dünnen Prismenschichten an den orangen Rohrwänden"
       label: KoflCraft · vernetzen
       color: var(--craft-stag)
       caption: Prismenschichten auf einem geclippten Voronoi-Netz
     - image: murmelcraft.jpg
-      alt: MurmelCraft beim Benennen eines neuen Wand-Patches auf einer importierten STL-Oberfläche
+      alt: MurmelCraft zeigt einen Schnitt durch das FoehnCraft-Ergebnis eines Wärmetauschermantels, nach Geschwindigkeit eingefärbt, mit Pfeilen für die Strömung
       label: MurmelCraft · ansehen
       color: var(--craft-marmot)
-      caption: Patches auf einer STL-Oberfläche festlegen
+      caption: Ein Ergebnis des Lösers, geschnitten und nach Geschwindigkeit eingefärbt
     - image: kraxn.jpg
       alt: Das Kraxn-Installationsfenster mit MurmelCraft, KoflCraft und FoehnCraft
       label: Kraxn · installieren

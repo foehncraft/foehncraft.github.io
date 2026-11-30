@@ -1,0 +1,134 @@
+# Where the documentation of each tool comes from.
+#
+# scripts/fetch_docs.py reads this file, takes the docs/ folder of each
+# repository (and the README as the tool's front page), copies it into
+# docs/<section>/, rewrites links that point elsewhere in the repository to
+# GitHub, and writes the navigation to nav.yml.
+#
+#   pages     repository path → site path, a trailing / copies a folder
+#   exclude   repository paths that stay internal (glob patterns)
+#   nav       the sidebar of the section, in order; an entry ending in /*
+#             lists every page of that folder, titled by its first heading
+
+sections:
+  - name: FoehnCraft
+    dir: foehncraft
+    repo: chiefenne/Foehncraft
+    pages:
+      README.md: index.md
+      docs/: ""
+    exclude:
+      - docs/requirements.md
+      - docs/requirements/*
+      - docs/assessments/*
+      - docs/pitfalls.md
+    nav:
+      - Overview: index.md
+      - Get started:
+          - install.md
+          - tutorial.md
+          - features.md
+          - agents.md
+      - Example gallery:
+          - gallery.md
+          - gallery/*
+      - Engineering gallery:
+          - applications.md
+          - applications/*
+      - Recipes:
+          - recipes.md
+          - recipes/*
+      - Cases:
+          - cases.md
+          - cases/*
+      - Verification:
+          - verification/status.md
+          - verification/manual.md
+          - verification/stage2.md
+          - verification/stage3.md
+          - verification/stage4.md
+          - verification/stage5.md
+          - verification/stage6.md
+          - verification/adjoint-a0.md
+          - verification/DATA_SOURCES.md
+      - Benchmarks:
+          - benchmarks/*
+      - Reference:
+          - keys.md
+          - interfaces.md
+          - tools.md
+          - troubleshooting.md
+          - sayings.md
+
+  - name: KoflCraft
+    dir: koflcraft
+    repo: chiefenne/KoflCraft
+    pages:
+      README.md: index.md
+      docs/: ""
+    exclude:
+      - docs/requirements.md
+      - docs/release.md
+      - docs/pitfalls.md
+      - docs/analytic-development.md
+    nav:
+      - Overview: index.md
+      - Get started:
+          - install.md
+          - mesh.md
+          - status.md
+          - chats.md
+      - Example gallery:
+          - gallery.md
+          - gallery/*
+      - Application gallery: applications.md
+      - Recipes:
+          - recipes.md
+          - recipes/*
+      - Guides:
+          - block-mesher.md
+          - nonconvex-duct.md
+          - m2-stl.md
+          - m1-usage.md
+          - foehncraft.md
+      - Reference:
+          - tools.md
+          - colour-maps.md
+
+  - name: MurmelCraft
+    dir: murmelcraft
+    repo: chiefenne/MurmelCraft
+    pages:
+      README.md: index.md
+      docs/kraxn.md: ../kraxn/index.md
+      docs/kraxn-tools.md: ../kraxn/tools.md
+      docs/: ""
+    exclude:
+      - docs/release.md
+      - docs/pitfalls.md
+    nav:
+      - Overview: index.md
+      - Get started:
+          - install.md
+          - chats.md
+          - mcp.md
+      - Guides:
+          - post-processing.md
+          - export.md
+          - patches.md
+          - surface-file.md
+          - sessions.md
+          - performance.md
+          - blocked-vtkhdf.md
+      - Reference:
+          - menus.md
+          - keys.md
+          - tools.md
+          - spacemouse.md
+          - accessibility.md
+
+  - name: Kraxn
+    dir: kraxn
+    nav:
+      - Overview: index.md
+      - Tools: tools.md

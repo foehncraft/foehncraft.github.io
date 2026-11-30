@@ -76,15 +76,15 @@ gallery:
       color: var(--craft-falcon)
       caption: Air through a baffled heat exchanger, coloured by speed
     - image: koflcraft.jpg
-      alt: "Cut through a pipe tee mesh: prism layers along the wall around a clipped Voronoi core"
+      alt: "Cut through a polyhedral mesh around pipes: green clipped Voronoi cells with thin prism layers along the orange pipe walls"
       label: KoflCraft · mesh
       color: var(--craft-stag)
       caption: Prism layers on a clipped Voronoi mesh
     - image: murmelcraft.jpg
-      alt: MurmelCraft naming a new wall patch on an imported STL surface
+      alt: MurmelCraft showing a cut through the FoehnCraft result of a heat exchanger shell, coloured by velocity, with arrows marking the flow
       label: MurmelCraft · view
       color: var(--craft-marmot)
-      caption: Defining patches on an STL surface
+      caption: A result of the solver, cut and coloured by velocity
     - image: kraxn.jpg
       alt: The Kraxn installer window offering MurmelCraft, KoflCraft and FoehnCraft
       label: Kraxn · install
