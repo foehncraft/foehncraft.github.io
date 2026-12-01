@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import hashlib
 import posixpath
 import re
 import shutil
@@ -31,6 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 CACHE = ROOT / ".cache" / "repos"
 NAV_FILE = ROOT / "nav.yml"
+TRANSLATIONS = ROOT / "translations"
 
 # Markdown links and images: [text](target "title") and ![alt](target)
 MD_LINK = re.compile(
@@ -175,6 +177,37 @@ def copy_section(sec: Section) -> None:
         shutil.copyfile(sec.src / repo_path, dest)
 
 
+def translate_section(sec: Section) -> None:
+    """German pages that live in this repository, next to the pulled English ones.
+
+    translations/de/<section>/<repository path> becomes <site path>.de.md and is rewritten
+    like the English page. Its front matter holds source_sha256, the hash of the
+    English page it was translated from; a different hash prints a warning,
+    because the translation is then behind its source.
+    """
+    assets: dict[str, str] = {}
+    for page_repo, page_site in sec.pages.items():
+        tr = TRANSLATIONS / "de" / sec.dir / page_repo
+        if not (page_repo.endswith(".md") and tr.is_file()):
+            continue
+        text = tr.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+        meta = yaml.safe_load(m.group(1)) if m else {}
+        digest = hashlib.sha256((sec.src / page_repo).read_bytes()).hexdigest()
+        if meta.get("source_sha256") != digest:
+            print(f"::warning file=translations/de/{sec.dir}/{page_repo}::the English page changed "
+                  f"since it was translated (source_sha256 {digest})", file=sys.stderr)
+        text = rewrite(text, page_repo, page_site, sec, assets)
+        dest = DOCS / (page_site[:-3] + ".de.md")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(text, encoding="utf-8")
+        print(f"  de: {page_repo}")
+    for repo_path, site_path in assets.items():
+        dest = DOCS / site_path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(sec.src / repo_path, dest)
+
+
 def title_of(path: Path) -> str:
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
@@ -227,6 +260,7 @@ def main() -> int:
     for sec in sections:
         if sec.src is not None:
             copy_section(sec)
+            translate_section(sec)
             print(f"{sec.name}: {len(sec.pages)} files from {sec.repo}")
 
     nav = [{"Home": "index.md"}, {"Agents": "agents/index.md"}]

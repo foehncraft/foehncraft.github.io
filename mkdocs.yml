@@ -61,6 +61,10 @@ plugins:
           nav_translations:
             Home: Start
             Get started: Erste Schritte
+            Overview: Überblick
+            Tools: Werkzeuge
+            Install and update: Installieren und aktualisieren
+            "Tutorial: your first mesh": "Tutorial: dein erstes Netz"
 
 markdown_extensions:
   - admonition
