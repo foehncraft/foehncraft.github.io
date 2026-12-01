@@ -357,3 +357,29 @@
 .craft-cap--two .craft-cap__cell p { margin-top: 0.4rem; }
 .md-typeset .craft-learn__fig figcaption { font-style: normal; }
 .craft-learn__fig figcaption strong { color: var(--craft-text); }
+
+/* "In plain words" box under the figure */
+.craft-plain {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 2rem;
+  margin: 0 0 1.2rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--craft-line);
+  border-left: 3px solid var(--craft-accent);
+  border-radius: 0.5rem;
+  background: var(--craft-bg-raised);
+}
+.md-typeset .craft-plain h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--craft-accent);
+}
+.md-typeset .craft-plain ol, .md-typeset .craft-plain ul { margin: 0; padding-left: 1.2rem; }
+.md-typeset .craft-plain li { margin: 0 0 0.45rem; font-size: 0.82rem; line-height: 1.5; color: var(--craft-text-soft); }
+.md-typeset .craft-plain p.craft-plain__note { margin: 0.6rem 0 0; font-size: 0.78rem; color: var(--craft-text-muted); }
+@media screen and (max-width: 44.9375em) {
+  .craft-plain { grid-template-columns: minmax(0, 1fr); }
+}

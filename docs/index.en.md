@@ -125,6 +125,20 @@ learn:
   alt: Backward-facing step, k-omega SST with and without the correction field found by ensemble Kalman inversion from the Driver and Seegmiller data
   caption_title: Fix a turbulence model from measurements, with no adjoint.
   caption: "An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data. The error in reattachment is halved (from 8 % to 4 %), and the misfit against the measured wall pressure falls by 40 % (C_p 0.98 → 0.58). It is about 15 lines of Python (gallery 199b)."
+  plain:
+    title: In plain words
+    steps:
+      - "A standard turbulence model (SST) gets the flow behind a step a little wrong: the swirling bubble behind the step comes out too long."
+      - "We have measurements of the real flow from a wind-tunnel experiment (Driver & Seegmiller)."
+      - "The method tries many small variations of a correction, runs each one, compares it with the measurements and keeps what fits better. After six rounds it settles."
+      - "The result is a correction map. The solver reads it like any other input file. Nothing learned runs inside the solver."
+    read_title: How to read the picture
+    read:
+      - "Top: the correction map. Red turns the production of turbulence up, blue turns it down. White means no change."
+      - "Top, triangles: where the bubble ends. Dot = measured (6.26 step heights), blue = standard model (6.76), red = corrected (6.01)."
+      - "Middle: friction and wall pressure along the lower wall. The red line is closer to the black measured dots than the blue one."
+      - "Bottom: velocity profiles at four distances behind the step, the same comparison."
+    note: The field belongs to this flow and these measurements. It shows the method, it is not a new universal turbulence model.
   cells:
     - key: The solver as a Python object
       text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops (gallery 24a).

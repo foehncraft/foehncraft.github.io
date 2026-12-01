@@ -125,6 +125,20 @@ learn:
   alt: Rückwärts gerichtete Stufe, k-omega-SST mit und ohne das Korrekturfeld, das eine Ensemble-Kalman-Inversion aus den Daten von Driver und Seegmiller gefunden hat
   caption_title: Ein Turbulenzmodell an Messungen korrigieren, ohne Adjungierte.
   caption: "Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller. Der Fehler der Wiederanlegelänge halbiert sich (von 8 % auf 4 %), und die Abweichung vom gemessenen Wanddruck sinkt um 40 % (C_p 0,98 → 0,58). Das sind etwa 15 Zeilen Python (Galerie 199b)."
+  plain:
+    title: Einfach erklärt
+    steps:
+      - "Ein Standard-Turbulenzmodell (SST) trifft die Strömung hinter einer Stufe etwas daneben: Die Wirbelblase hinter der Stufe wird zu lang."
+      - "Wir haben Messungen der echten Strömung aus einem Windkanalversuch (Driver & Seegmiller)."
+      - "Das Verfahren probiert viele kleine Abwandlungen einer Korrektur aus, rechnet jede, vergleicht sie mit den Messungen und behält, was besser passt. Nach sechs Runden hat es sich eingeschwungen."
+      - "Heraus kommt eine Korrekturkarte. Der Löser liest sie wie jede andere Eingabedatei. Gelerntes läuft nicht im Löser."
+    read_title: So liest du das Bild
+    read:
+      - "Oben: die Korrekturkarte. Rot dreht die Erzeugung von Turbulenz hoch, Blau dreht sie herunter. Weiß heißt keine Änderung."
+      - "Oben, Dreiecke: wo die Blase endet. Punkt = gemessen (6,26 Stufenhöhen), blau = Standardmodell (6,76), rot = korrigiert (6,01)."
+      - "Mitte: Reibung und Wanddruck entlang der unteren Wand. Die rote Linie liegt näher an den schwarzen Messpunkten als die blaue."
+      - "Unten: Geschwindigkeitsprofile in vier Abständen hinter der Stufe, derselbe Vergleich."
+    note: Das Feld gehört zu dieser Strömung und diesen Messungen. Es zeigt das Verfahren, ein neues allgemeines Turbulenzmodell ist es nicht.
   cells:
     - key: Der Löser als Python-Objekt
       text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise (Galerie 24a).

@@ -89,6 +89,21 @@ $ foehn info</pre>
       <img src="{{ img }}/{{ m.learn.image }}" alt="{{ m.learn.alt }}" loading="lazy" width="800">
       <figcaption><strong>{{ m.learn.caption_title }}</strong> {{ m.learn.caption }}</figcaption>
     </figure>
+    <div class="craft-plain">
+      <div>
+        <h3>{{ m.learn.plain.title }}</h3>
+        <ol>
+          {% for t in m.learn.plain.steps %}<li>{{ t }}</li>{% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>{{ m.learn.plain.read_title }}</h3>
+        <ul>
+          {% for t in m.learn.plain.read %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <p class="craft-plain__note">{{ m.learn.plain.note }}</p>
+      </div>
+    </div>
     <div class="craft-cap craft-cap--two">
       {% for c in m.learn.cells %}
         <div class="craft-cap__cell">
