@@ -4,6 +4,8 @@
 #   push to main   build and publish
 #   nightly        build and publish, to pick up docs changes in the tool repos
 #                  (sources.yml says which pages come from where)
+#   pages-watch    starts this workflow within about 10 minutes of a change in
+#                  the docs of a tool repo (see pages-watch.yml)
 #   manual         Actions ▸ Pages ▸ Run workflow
 name: Pages
 
@@ -36,6 +38,15 @@ jobs:
       # the docs of FoehnCraft, KoflCraft and MurmelCraft, as on their main today
       - run: python scripts/fetch_docs.py
       - run: mkdocs build --strict
+      # which commits of the tool repos this build contains; pages-watch.yml compares against it
+      - run: |
+          { echo '{'
+            for r in Foehncraft KoflCraft MurmelCraft; do
+              echo "  \"$r\": \"$(git -C .cache/repos/$r rev-parse HEAD)\","
+            done
+            echo '  "built": "'"$(date -u +%FT%TZ)"'"'
+            echo '}'; } > site/build-info.json
+          cat site/build-info.json
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
