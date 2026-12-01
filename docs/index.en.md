@@ -90,4 +90,109 @@ gallery:
       label: Kraxn · install
       color: var(--craft-frame)
       caption: One window installs the whole family
+agents:
+  title: Made for assistants
+  lead: Every tool of the family is also a tool for an AI assistant. FoehnCraft, KoflCraft and MurmelCraft each run an MCP server that offers exactly the actions of the command line and the window, nothing hidden and nothing extra. Ask in plain language; the assistant meshes, runs, looks and reports, with the limitations of every result up front.
+  cells:
+    - key: foehn mcp
+      color: var(--craft-falcon)
+      text: Check a case, see what a run will cost, start it under limits you set, watch and steer it, read the summary. Every call is journaled and replays without a window.
+    - key: kofl mcp
+      color: var(--craft-stag)
+      text: Mesh an STL or a block topology, check the quality, set size sources and patches. Every answer carries its evidence and its limitations.
+    - key: murmel mcp
+      color: var(--craft-marmot)
+      text: Open a mesh or a result, cut it, colour it, probe it and answer from the numbers. The same tools the window's buttons call.
+  chat:
+    you: you
+    claude: assistant
+    ask: Open the FoehnCraft result of the Manifold and show me how the air moves through the box. Is there a recirculation?
+    answer: Yes, two. The bend delivers a jet that crosses the box and reaches the far wall; there it splits and turns back along both sides at about 0.01 m/s, a fifth of the inlet speed.
+    note: A recorded chat with MurmelCraft, eleven tool calls, nobody clicked.
+  links:
+    - label: How agents work here
+      href: agents/
+    - label: Connect an assistant
+      href: foehncraft/agents/
+    - label: Chats with MurmelCraft
+      href: murmelcraft/chats/
+    - label: Chats with KoflCraft
+      href: koflcraft/chats/
+learn:
+  title: Learn from data, without putting AI inside the solver
+  lead: FoehnCraft lets learned models and measurements improve a simulation, while the solver stays exact, reproducible and inspectable. Models enter only as fields, never as code running inside the solver.
+  image: features/inversion-backstep-sst.png
+  alt: Backward-facing step, k-omega SST with and without the correction field found by ensemble Kalman inversion from the Driver and Seegmiller data
+  caption_title: Fix a turbulence model from measurements, with no adjoint.
+  caption: "An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data. The error in reattachment is halved (from 8 % to 4 %), and the misfit against the measured wall pressure falls by 40 % (C_p 0.98 → 0.58). It is about 15 lines of Python."
+  plain:
+    title: In plain words
+    steps:
+      - "A standard turbulence model (SST) gets the flow behind a step a little wrong: the swirling bubble behind the step comes out too long."
+      - "We have measurements of the real flow from a wind-tunnel experiment (Driver & Seegmiller)."
+      - "The method tries many small variations of a correction, runs each one, compares it with the measurements and keeps what fits better. After six rounds it settles."
+      - "The result is a correction map. The solver reads it like any other input file. Nothing learned runs inside the solver."
+    read_title: How to read the picture
+    read:
+      - "Top: the correction map. Red turns the production of turbulence up, blue turns it down. White means no change."
+      - "Top, triangles: where the bubble ends. Dot = measured (6.26 step heights), blue = standard model (6.76), red = corrected (6.01)."
+      - "Middle: friction and wall pressure along the lower wall. The red line is closer to the black measured dots than the blue one."
+      - "Bottom: velocity profiles at four distances behind the step, the same comparison."
+    note: The field belongs to this flow and these measurements. It shows the method, it is not a new universal turbulence model.
+  use:
+    title: What is it for?
+    cells:
+      - key: Calibrate a model for a flow class
+        text: If you keep simulating the same kind of flow, such as separated internal flows in diffusers, bends, steps and valves, the standard turbulence model is off in a similar way each time. Measurements, or a high-fidelity simulation, tell the inversion how. Every new design of that kind then runs with the corrected model.
+      - key: Prepare design sweeps
+        text: A whole parameter study exports as one dataset. A surrogate trained on it can rank the variants of a product family in seconds, while FoehnCraft stays the referee that computes the final numbers.
+      - key: Start before the adjoint exists
+        text: The inversion needs no gradients, only runs of the solver. It works with the solver as it is today, while the adjoint is still being built.
+    note: "The limits, plainly: a correction helps inside the flow class it was fitted to, and it must be checked that it does no harm elsewhere (the flat plate, for example). Where the form of the turbulence model itself is wrong, such as in strong secondary flows, it does not help. A surrogate ranks variants, it does not replace the final run."
+  caption_link: gallery 388d
+  caption_href: foehncraft/gallery/turbulence/#field-inversion
+  cells:
+    - key: The solver as a Python object
+      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops. The pattern follows Wei, Li & Thuerey, Solver-as-Teacher (NeurIPS 2026).
+      link: gallery 388a
+      href: foehncraft/gallery/python/#solver-as-teacher
+    - key: Correction fields
+      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections. The form follows the indirect corrector of Wei, Franz, List & Thuerey (2025).
+      link: gallery 388b
+      href: foehncraft/gallery/turbulence/#correction-fields
+    - key: Training data out of the box
+      text: Each run is exported as an HDF5 sample with the fields, the mesh as a graph for graph networks, and its provenance. A whole parameter study becomes one dataset with a Parquet table.
+      link: gallery 388c
+      href: foehncraft/gallery/python/#dataset-export
+    - key: Agents included
+      text: Every step is a tool an AI assistant can call through MCP.
+  plain2:
+    title: In plain words
+    steps:
+      - "The solver is like a calculator that gives the same answer every time. Here it can also be driven from Python: set the flow, advance a few steps, look at the result, go back and try again."
+      - "A learned model (a surrogate) can guess a flow in an instant, but it can be wrong. So it hands its guess to the solver as a starting point, and the solver finishes the job."
+      - "The difference between the guess and the solver's answer is exactly what the model learns from. That is the solver acting as the teacher."
+      - "Corrections to a turbulence model are plain fields, like a map. The solver reads them as input. Every run is saved with its fields and settings, so that a whole study becomes one dataset."
+    why_title: Why this way
+    why:
+      - "The answer always comes from the solver, so it can be checked and repeated."
+      - "A learned model can only speed things up or improve an input. It never replaces the physics."
+      - "An AI assistant can do every one of these steps through MCP, because each is a tool."
+    note: "The solver-as-teacher example (gallery 388a) runs in about 4 seconds and needs no network."
+roadmap:
+  title: "Next: optimisation"
+  lead: "Learning from data is in. The next step is to let the assistant find a better design: gradients from the adjoint, then topology optimisation. Both are not finished, and the state of each is said plainly."
+  entries:
+    - key: adjoint
+      state: started
+      status: first stage on main
+      text: The discrete adjoint gives the gradient of a flow or heat transfer result with respect to many design parameters at the price of one more run. The residual as one callable and the reverse sweep of the momentum kernel are in and checked against finite differences; the solve follows.
+      link: the plan
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step27-adjoint-solver.md
+    - key: topology optimisation
+      state: planned
+      status: planned
+      text: Where should material be at all? A Brinkman density field on a fixed mesh, driven by the adjoint's gradients, as the first stage of design optimisation. Penalised immersed bodies are on main already.
+      link: the strategy
+      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step26-design-optimization.md
 ---

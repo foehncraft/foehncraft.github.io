@@ -59,6 +59,86 @@ $ foehn info</pre>
     </div>
   </section>
 
+  <section class="craft-section" aria-labelledby="craft-agents">
+    <h2 id="craft-agents">{{ m.agents.title }}</h2>
+    <p class="craft-lead">{{ m.agents.lead }}</p>
+    <div class="craft-cap craft-cap--three">
+      {% for c in m.agents.cells %}
+        <div class="craft-cap__cell">
+          <span class="craft-mono" style="color: {{ c.color }}">{{ c.key }}</span>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <figure class="craft-chat">
+      <div class="craft-chat__ask"><span class="craft-mono craft-muted">{{ m.agents.chat.you }}</span> {{ m.agents.chat.ask }}</div>
+      <div class="craft-chat__answer"><span class="craft-mono craft-accent">{{ m.agents.chat.claude }}</span> {{ m.agents.chat.answer }}</div>
+      <figcaption class="craft-mono craft-muted">{{ m.agents.chat.note }}</figcaption>
+    </figure>
+    <div class="craft-actions">
+      {% for l in m.agents.links %}
+        <a class="craft-btn{% if loop.first %} craft-btn--primary{% endif %}" href="{{ l.href | url }}">{{ l.label }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-learn">
+    <h2 id="craft-learn">{{ m.learn.title }}</h2>
+    <p class="craft-lead">{{ m.learn.lead }}</p>
+    <figure class="craft-learn__fig">
+      <img src="{{ img }}/{{ m.learn.image }}" alt="{{ m.learn.alt }}" loading="lazy" width="800">
+      <figcaption><strong>{{ m.learn.caption_title }}</strong> {{ m.learn.caption }} <a href="{{ m.learn.caption_href | url }}">{{ m.learn.caption_link }} →</a></figcaption>
+    </figure>
+    <div class="craft-plain">
+      <div>
+        <h3>{{ m.learn.plain.title }}</h3>
+        <ol>
+          {% for t in m.learn.plain.steps %}<li>{{ t }}</li>{% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>{{ m.learn.plain.read_title }}</h3>
+        <ul>
+          {% for t in m.learn.plain.read %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <p class="craft-plain__note">{{ m.learn.plain.note }}</p>
+      </div>
+    </div>
+    <h3 class="craft-sub">{{ m.learn.use.title }}</h3>
+    <div class="craft-cap craft-cap--three">
+      {% for c in m.learn.use.cells %}
+        <div class="craft-cap__cell">
+          <strong class="craft-learn__key">{{ c.key }}</strong>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="craft-plain__note craft-limits">{{ m.learn.use.note }}</p>
+    <div class="craft-cap craft-cap--two">
+      {% for c in m.learn.cells %}
+        <div class="craft-cap__cell">
+          <strong class="craft-learn__key">{{ c.key }}</strong>
+          <p>{{ c.text }}{% if c.href %} <a href="{{ c.href | url }}">{{ c.link }} →</a>{% endif %}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="craft-plain craft-plain--spaced">
+      <div>
+        <h3>{{ m.learn.plain2.title }}</h3>
+        <ol>
+          {% for t in m.learn.plain2.steps %}<li>{{ t }}</li>{% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>{{ m.learn.plain2.why_title }}</h3>
+        <ul>
+          {% for t in m.learn.plain2.why %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <p class="craft-plain__note">{{ m.learn.plain2.note }}</p>
+      </div>
+    </div>
+  </section>
+
   <section class="craft-section" aria-labelledby="craft-cap">
     <h2 id="craft-cap">{{ m.capabilities.title }}</h2>
     <div class="craft-cap">
@@ -67,6 +147,21 @@ $ foehn info</pre>
           <span class="craft-mono craft-muted">{{ c.key }}</span>
           <p>{{ c.text }}</p>
         </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="craft-section" aria-labelledby="craft-road">
+    <h2 id="craft-road">{{ m.roadmap.title }}</h2>
+    <p class="craft-lead">{{ m.roadmap.lead }}</p>
+    <div class="craft-cap craft-cap--three craft-cap--two">
+      {% for r in m.roadmap.entries %}
+        <a class="craft-cap__cell craft-road__cell" href="{{ r.href | url }}">
+          <span class="craft-mono craft-muted">{{ r.key }}</span>
+          <span class="craft-status craft-status--{{ r.state }}">{{ r.status }}</span>
+          <p>{{ r.text }}</p>
+          <span class="craft-mono craft-accent">{{ r.link }} →</span>
+        </a>
       {% endfor %}
     </div>
   </section>
