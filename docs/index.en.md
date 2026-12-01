@@ -153,11 +153,11 @@ learn:
   caption_href: foehncraft/gallery/turbulence/#field-inversion
   cells:
     - key: The solver as a Python object
-      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops.
+      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops. The pattern follows Wei, Li & Thuerey, Solver-as-Teacher (NeurIPS 2026).
       link: gallery 388a
       href: foehncraft/gallery/python/#solver-as-teacher
     - key: Correction fields
-      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections.
+      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections. The form follows the indirect corrector of Wei, Franz, List & Thuerey (2025).
       link: gallery 388b
       href: foehncraft/gallery/turbulence/#correction-fields
     - key: Training data out of the box

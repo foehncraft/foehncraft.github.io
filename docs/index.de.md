@@ -153,11 +153,11 @@ learn:
   caption_href: foehncraft/gallery/turbulence/#field-inversion
   cells:
     - key: Der Löser als Python-Objekt
-      text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise.
+      text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise. Das Muster folgt Wei, Li & Thuerey, Solver-as-Teacher (NeurIPS 2026).
       link: Galerie 388a
       href: foehncraft/gallery/python/#solver-as-teacher
     - key: Korrekturfelder
-      text: Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung. Jedes lässt sich als Ausdruck, Felddatei oder Array angeben. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen.
+      text: Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung. Jedes lässt sich als Ausdruck, Felddatei oder Array angeben. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen. Die Form folgt dem indirekten Korrektor von Wei, Franz, List & Thuerey (2025).
       link: Galerie 388b
       href: foehncraft/gallery/turbulence/#correction-fields
     - key: Trainingsdaten gleich mit
