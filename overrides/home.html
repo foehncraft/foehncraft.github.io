@@ -104,6 +104,16 @@ $ foehn info</pre>
         <p class="craft-plain__note">{{ m.learn.plain.note }}</p>
       </div>
     </div>
+    <h3 class="craft-sub">{{ m.learn.use.title }}</h3>
+    <div class="craft-cap craft-cap--three">
+      {% for c in m.learn.use.cells %}
+        <div class="craft-cap__cell">
+          <strong class="craft-learn__key">{{ c.key }}</strong>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+    <p class="craft-plain__note craft-limits">{{ m.learn.use.note }}</p>
     <div class="craft-cap craft-cap--two">
       {% for c in m.learn.cells %}
         <div class="craft-cap__cell">

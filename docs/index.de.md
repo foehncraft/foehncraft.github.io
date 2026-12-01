@@ -139,6 +139,16 @@ learn:
       - "Mitte: Reibung und Wanddruck entlang der unteren Wand. Die rote Linie liegt näher an den schwarzen Messpunkten als die blaue."
       - "Unten: Geschwindigkeitsprofile in vier Abständen hinter der Stufe, derselbe Vergleich."
     note: Das Feld gehört zu dieser Strömung und diesen Messungen. Es zeigt das Verfahren, ein neues allgemeines Turbulenzmodell ist es nicht.
+  use:
+    title: Wofür ist das gut?
+    cells:
+      - key: Ein Modell für eine Strömungsklasse kalibrieren
+        text: Wer immer wieder dieselbe Art Strömung rechnet, etwa abgelöste Innenströmungen in Diffusoren, Krümmern, Stufen und Ventilen, bei dem liegt das Standard-Turbulenzmodell jedes Mal ähnlich daneben. Messungen oder eine hochaufgelöste Simulation sagen der Inversion, wie. Jeder neue Entwurf dieser Art läuft dann mit dem korrigierten Modell.
+      - key: Entwurfsstudien vorbereiten
+        text: Eine ganze Parameterstudie wird als ein Datensatz exportiert. Ein darauf trainiertes Surrogat kann die Varianten einer Produktfamilie in Sekunden ordnen, während FoehnCraft der Schiedsrichter bleibt, der die endgültigen Zahlen rechnet.
+      - key: Anfangen, bevor es die Adjungierte gibt
+        text: Die Inversion braucht keine Gradienten, nur Läufe des Lösers. Sie arbeitet mit dem Löser, wie er heute ist, während die Adjungierte noch gebaut wird.
+    note: "Die Grenzen, offen gesagt: Eine Korrektur hilft innerhalb der Strömungsklasse, an die sie angepasst wurde, und es muss geprüft werden, dass sie anderswo nichts verschlechtert (zum Beispiel an der ebenen Platte). Wo die Form des Turbulenzmodells selbst falsch ist, etwa bei starken Sekundärströmungen, hilft sie nicht. Ein Surrogat ordnet Varianten, den endgültigen Lauf ersetzt es nicht."
   cells:
     - key: Der Löser als Python-Objekt
       text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise (Galerie 24a).

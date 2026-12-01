@@ -383,3 +383,7 @@
 @media screen and (max-width: 44.9375em) {
   .craft-plain { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* What is it for */
+.md-typeset h3.craft-sub { margin: 1.6rem 0 0.8rem; font-size: 1.05rem; color: var(--craft-text); }
+.md-typeset p.craft-limits { margin: 0.8rem 0 1.4rem; font-size: 0.8rem; color: var(--craft-text-muted); }

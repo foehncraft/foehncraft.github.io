@@ -139,6 +139,16 @@ learn:
       - "Middle: friction and wall pressure along the lower wall. The red line is closer to the black measured dots than the blue one."
       - "Bottom: velocity profiles at four distances behind the step, the same comparison."
     note: The field belongs to this flow and these measurements. It shows the method, it is not a new universal turbulence model.
+  use:
+    title: What is it for?
+    cells:
+      - key: Calibrate a model for a flow class
+        text: If you keep simulating the same kind of flow, such as separated internal flows in diffusers, bends, steps and valves, the standard turbulence model is off in a similar way each time. Measurements, or a high-fidelity simulation, tell the inversion how. Every new design of that kind then runs with the corrected model.
+      - key: Prepare design sweeps
+        text: A whole parameter study exports as one dataset. A surrogate trained on it can rank the variants of a product family in seconds, while FoehnCraft stays the referee that computes the final numbers.
+      - key: Start before the adjoint exists
+        text: The inversion needs no gradients, only runs of the solver. It works with the solver as it is today, while the adjoint is still being built.
+    note: "The limits, plainly: a correction helps inside the flow class it was fitted to, and it must be checked that it does no harm elsewhere (the flat plate, for example). Where the form of the turbulence model itself is wrong, such as in strong secondary flows, it does not help. A surrogate ranks variants, it does not replace the final run."
   cells:
     - key: The solver as a Python object
       text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops (gallery 24a).
