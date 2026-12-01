@@ -118,16 +118,26 @@ agents:
       href: murmelcraft/chats/
     - label: Chats mit KoflCraft
       href: koflcraft/chats/
+learn:
+  title: Aus Daten lernen, ohne KI in den Löser zu legen
+  lead: FoehnCraft lässt gelernte Modelle und Messungen eine Simulation verbessern, während der Löser exakt, reproduzierbar und nachvollziehbar bleibt. Modelle kommen nur als Felder herein, nie als Code, der im Löser läuft.
+  image: features/inversion-backstep-sst.png
+  alt: Rückwärts gerichtete Stufe, k-omega-SST mit und ohne das Korrekturfeld, das eine Ensemble-Kalman-Inversion aus den Daten von Driver und Seegmiller gefunden hat
+  caption_title: Ein Turbulenzmodell an Messungen korrigieren, ohne Adjungierte.
+  caption: "Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller. Der Fehler der Wiederanlegelänge halbiert sich (von 8 % auf 4 %), und die Abweichung vom gemessenen Wanddruck sinkt um 40 % (C_p 0,98 → 0,58). Das sind etwa 15 Zeilen Python (Galerie 199b)."
+  cells:
+    - key: Der Löser als Python-Objekt
+      text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise (Galerie 24a).
+    - key: Korrekturfelder
+      text: Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung. Jedes lässt sich als Ausdruck, Felddatei oder Array angeben. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen (Galerie 199a).
+    - key: Trainingsdaten gleich mit
+      text: Jeder Lauf wird als HDF5-Probe exportiert, mit den Feldern, dem Netz als Graph für Graph-Netze und seiner Herkunft. Eine ganze Parameterstudie wird ein Datensatz mit einer Parquet-Tabelle (Galerie 24b).
+    - key: Agents inklusive
+      text: Jeder Schritt ist ein Werkzeug, das ein KI-Assistent über MCP aufrufen kann.
 roadmap:
-  title: Lernen und Optimieren
-  lead: Nach „frag im Chat“ kommt „lass es ein besseres Design finden“. Drei Arbeitslinien, jede mit ihrem ehrlichen Stand heute.
+  title: "Als Nächstes: Optimieren"
+  lead: "Das Lernen aus Daten ist drin. Als Nächstes soll der Assistent ein besseres Design finden: Gradienten aus der Adjungierten, dann Topologieoptimierung. Beides ist nicht fertig, und der Stand jeder Linie wird offen gesagt."
   entries:
-    - key: gelernte Modelle
-      state: planned
-      status: geplant
-      text: Gelernte Schließungskorrekturen und Surrogate für Entwurfsstudien, außerhalb des Lösers. Ein Modell kommt als Feld oder als geschlossener Ausdruck herein, die Läufe bleiben reproduzierbar; FoehnCraft liefert die Daten und beurteilt das Ergebnis.
-      link: die Bewertung
-      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md
     - key: Adjungierte
       state: started
       status: erste Stufe auf main

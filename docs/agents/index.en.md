@@ -47,12 +47,23 @@ Three steps, in full in the [guide](../foehncraft/agents.md):
 - [Four chats with MurmelCraft](../murmelcraft/chats.md): is my mesh good enough, where does the air go, what is the pressure drop, show me the blocks.
 - [Four chats with KoflCraft](../koflcraft/chats.md): a pipe with a baffle for FoehnCraft, a NACA 2412 C-grid, the Manifold with hexahedra, a furnace with a limit and an approval.
 
+## Learn from data, without AI inside the solver
+
+Learned models and measurements can improve a simulation while the solver stays exact, reproducible and inspectable. Models enter only as fields, never as code running inside the solver.
+
+- **Fix a turbulence model from measurements.** An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data, with no adjoint: the error in reattachment halves (8 % to 4 %) in about 15 lines of Python (gallery 199b).
+- **The solver as a Python object.** Advance n steps, read and set fields as NumPy arrays, take snapshots; restoring one gives the same result bit for bit (gallery 24a).
+- **Correction fields.** A factor β on the production of k and a source term per equation, as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections (gallery 199a).
+- **Training data out of the box.** Each run is an HDF5 sample with the fields, the mesh as a graph and its provenance; a parameter study becomes one dataset with a Parquet table (gallery 24b).
+- **Agents included.** Every step is a tool the assistant can call.
+
+All of it is in the [example gallery](../foehncraft/gallery.md).
+
 ## What comes next
 
-The next step after asking in a chat is letting the assistant find a better design. These lines of work are not finished, and the state of each is said plainly:
+Next is letting the assistant find a better design. These lines of work are not finished, and the state of each is said plainly:
 
 | Line | State today |
 |---|---|
-| Learned models (closure corrections, surrogates for design sweeps) | planned; a model enters as a field or a closed-form expression, never inside a run. [The assessment](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md) |
 | Adjoint gradients of flow and heat transfer | first stage on `main`; the solve follows. [The plan](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step27-adjoint-solver.md) |
 | Topology optimisation | planned, on a Brinkman density field driven by the adjoint. [The strategy](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step26-design-optimization.md) |

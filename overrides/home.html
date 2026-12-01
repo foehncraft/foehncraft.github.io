@@ -82,6 +82,23 @@ $ foehn info</pre>
     </div>
   </section>
 
+  <section class="craft-section" aria-labelledby="craft-learn">
+    <h2 id="craft-learn">{{ m.learn.title }}</h2>
+    <p class="craft-lead">{{ m.learn.lead }}</p>
+    <figure class="craft-learn__fig">
+      <img src="{{ img }}/{{ m.learn.image }}" alt="{{ m.learn.alt }}" loading="lazy" width="800">
+      <figcaption><strong>{{ m.learn.caption_title }}</strong> {{ m.learn.caption }}</figcaption>
+    </figure>
+    <div class="craft-cap craft-cap--two">
+      {% for c in m.learn.cells %}
+        <div class="craft-cap__cell">
+          <strong class="craft-learn__key">{{ c.key }}</strong>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
   <section class="craft-section" aria-labelledby="craft-cap">
     <h2 id="craft-cap">{{ m.capabilities.title }}</h2>
     <div class="craft-cap">
@@ -97,7 +114,7 @@ $ foehn info</pre>
   <section class="craft-section" aria-labelledby="craft-road">
     <h2 id="craft-road">{{ m.roadmap.title }}</h2>
     <p class="craft-lead">{{ m.roadmap.lead }}</p>
-    <div class="craft-cap craft-cap--three">
+    <div class="craft-cap craft-cap--three craft-cap--two">
       {% for r in m.roadmap.entries %}
         <a class="craft-cap__cell craft-road__cell" href="{{ r.href | url }}">
           <span class="craft-mono craft-muted">{{ r.key }}</span>

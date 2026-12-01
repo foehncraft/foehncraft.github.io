@@ -331,3 +331,29 @@
 .md-typeset a.craft-btn--primary:hover { color: var(--craft-accent-ink); }
 .md-typeset .craft-chat { text-align: left; }
 .md-typeset .craft-chat figcaption { text-align: left; margin-left: 0; max-width: none; font-style: normal; }
+
+/* Learn from data */
+.craft-cap--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media screen and (max-width: 44.9375em) {
+  .craft-cap--two { grid-template-columns: minmax(0, 1fr); }
+}
+.md-typeset .craft-learn__fig { margin: 0 0 1.2rem; }
+.craft-learn__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--craft-line);
+  border-radius: 0.5rem;
+}
+.md-typeset .craft-learn__fig figcaption {
+  max-width: none;
+  margin: 0.8rem 0 0;
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--craft-text-soft);
+}
+.craft-learn__key { display: block; color: var(--craft-text); font-size: 0.9rem; }
+.craft-cap--two .craft-cap__cell p { margin-top: 0.4rem; }
+.md-typeset .craft-learn__fig figcaption { font-style: normal; }
+.craft-learn__fig figcaption strong { color: var(--craft-text); }

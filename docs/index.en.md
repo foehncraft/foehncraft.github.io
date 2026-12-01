@@ -118,16 +118,26 @@ agents:
       href: murmelcraft/chats/
     - label: Chats with KoflCraft
       href: koflcraft/chats/
+learn:
+  title: Learn from data, without putting AI inside the solver
+  lead: FoehnCraft lets learned models and measurements improve a simulation, while the solver stays exact, reproducible and inspectable. Models enter only as fields, never as code running inside the solver.
+  image: features/inversion-backstep-sst.png
+  alt: Backward-facing step, k-omega SST with and without the correction field found by ensemble Kalman inversion from the Driver and Seegmiller data
+  caption_title: Fix a turbulence model from measurements, with no adjoint.
+  caption: "An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data. The error in reattachment is halved (from 8 % to 4 %), and the misfit against the measured wall pressure falls by 40 % (C_p 0.98 → 0.58). It is about 15 lines of Python (gallery 199b)."
+  cells:
+    - key: The solver as a Python object
+      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops (gallery 24a).
+    - key: Correction fields
+      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections (gallery 199a).
+    - key: Training data out of the box
+      text: Each run is exported as an HDF5 sample with the fields, the mesh as a graph for graph networks, and its provenance. A whole parameter study becomes one dataset with a Parquet table (gallery 24b).
+    - key: Agents included
+      text: Every step is a tool an AI assistant can call through MCP.
 roadmap:
-  title: Learning and optimisation
-  lead: The next step after "ask it in a chat" is "let it find a better design". Three lines of work, each with its honest state today.
+  title: "Next: optimisation"
+  lead: "Learning from data is in. The next step is to let the assistant find a better design: gradients from the adjoint, then topology optimisation. Both are not finished, and the state of each is said plainly."
   entries:
-    - key: learned models
-      state: planned
-      status: planned
-      text: Learned closure corrections and surrogates for design sweeps, kept outside the solver. A model enters as a field or a closed-form expression, so runs stay reproducible; FoehnCraft makes the data and judges the result.
-      link: the assessment
-      href: https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md
     - key: adjoint
       state: started
       status: first stage on main

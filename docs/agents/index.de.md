@@ -47,12 +47,23 @@ Drei Schritte, ausführlich in der [Anleitung](../foehncraft/agents.md) (englisc
 - [Vier Chats mit MurmelCraft](../murmelcraft/chats.md): Ist mein Netz gut genug, wohin strömt die Luft, wie groß ist der Druckverlust, zeig mir die Blöcke.
 - [Vier Chats mit KoflCraft](../koflcraft/chats.md): ein Rohr mit Blech für FoehnCraft, ein NACA-2412-C-Gitter, der Manifold mit Hexaedern, ein Ofen mit Grenze und Freigabe.
 
+## Aus Daten lernen, ohne KI im Löser
+
+Gelernte Modelle und Messungen können eine Simulation verbessern, während der Löser exakt, reproduzierbar und nachvollziehbar bleibt. Modelle kommen nur als Felder herein, nie als Code, der im Löser läuft.
+
+- **Ein Turbulenzmodell an Messungen korrigieren.** Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller, ohne Adjungierte: Der Fehler der Wiederanlegelänge halbiert sich (8 % auf 4 %), in etwa 15 Zeilen Python (Galerie 199b).
+- **Der Löser als Python-Objekt.** n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen; ein wiederhergestellter gibt Bit für Bit dasselbe Ergebnis (Galerie 24a).
+- **Korrekturfelder.** Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung, als Ausdruck, Felddatei oder Array. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen (Galerie 199a).
+- **Trainingsdaten gleich mit.** Jeder Lauf ist eine HDF5-Probe mit den Feldern, dem Netz als Graph und seiner Herkunft; eine Parameterstudie wird ein Datensatz mit Parquet-Tabelle (Galerie 24b).
+- **Agents inklusive.** Jeder Schritt ist ein Werkzeug, das der Assistent aufrufen kann.
+
+Alles davon steht in der [Beispielgalerie](../foehncraft/gallery.md) (englisch).
+
 ## Was als Nächstes kommt
 
-Nach der Frage im Chat kommt, dass der Assistent ein besseres Design findet. Diese Arbeitslinien sind nicht fertig, und der Stand jeder wird offen gesagt:
+Als Nächstes soll der Assistent ein besseres Design finden. Diese Arbeitslinien sind nicht fertig, und der Stand jeder wird offen gesagt:
 
 | Linie | Stand heute |
 |---|---|
-| Gelernte Modelle (Schließungskorrekturen, Surrogate für Entwurfsstudien) | geplant; ein Modell kommt als Feld oder geschlossener Ausdruck herein, nie innerhalb eines Laufs. [Die Bewertung](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step20-data-driven-models.md) |
 | Adjungierte Gradienten für Strömung und Wärmeübergang | erste Stufe auf `main`; die Lösung folgt. [Der Plan](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step27-adjoint-solver.md) |
 | Topologieoptimierung | geplant, auf einem Brinkman-Dichtefeld, getrieben von der Adjungierten. [Die Strategie](https://github.com/chiefenne/Foehncraft/blob/main/docs/requirements/step26-design-optimization.md) |
