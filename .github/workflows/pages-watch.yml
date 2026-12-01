@@ -1,0 +1,37 @@
+# Starts the Pages workflow soon after the tool repos change.
+#
+# Every ten minutes: compare the main commits of Foehncraft, KoflCraft and
+# MurmelCraft with those in build-info.json of the live site. If they differ,
+# run the Pages workflow. No token is needed, the repositories are public.
+# Runs on the schedule can be delayed by GitHub by a few minutes.
+name: Pages watch
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compare with the live site
+        id: cmp
+        run: |
+          live=$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/build-info.json?t=$(date +%s)" || echo '{}')
+          stale=no
+          for r in Foehncraft KoflCraft MurmelCraft; do
+            head=$(git ls-remote "https://github.com/chiefenne/$r.git" refs/heads/main | cut -f1)
+            deployed=$(echo "$live" | jq -r --arg r "$r" '.[$r] // ""')
+            echo "$r: main $head, deployed $deployed"
+            [ -n "$head" ] && [ "$head" != "$deployed" ] && stale=yes
+          done
+          echo "stale=$stale" >> "$GITHUB_OUTPUT"
+      - name: Start the Pages workflow
+        if: steps.cmp.outputs.stale == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
