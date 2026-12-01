@@ -51,10 +51,10 @@ Drei Schritte, ausführlich in der [Anleitung](../foehncraft/agents.md) (englisc
 
 Gelernte Modelle und Messungen können eine Simulation verbessern, während der Löser exakt, reproduzierbar und nachvollziehbar bleibt. Modelle kommen nur als Felder herein, nie als Code, der im Löser läuft.
 
-- **Ein Turbulenzmodell an Messungen korrigieren.** Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller, ohne Adjungierte: Der Fehler der Wiederanlegelänge halbiert sich (8 % auf 4 %), in etwa 15 Zeilen Python (Galerie 199b).
-- **Der Löser als Python-Objekt.** n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen; ein wiederhergestellter gibt Bit für Bit dasselbe Ergebnis (Galerie 24a).
-- **Korrekturfelder.** Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung, als Ausdruck, Felddatei oder Array. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen (Galerie 199a).
-- **Trainingsdaten gleich mit.** Jeder Lauf ist eine HDF5-Probe mit den Feldern, dem Netz als Graph und seiner Herkunft; eine Parameterstudie wird ein Datensatz mit Parquet-Tabelle (Galerie 24b).
+- **Ein Turbulenzmodell an Messungen korrigieren.** Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller, ohne Adjungierte: Der Fehler der Wiederanlegelänge halbiert sich (8 % auf 4 %), in etwa 15 Zeilen Python ([Galerie 388d](../foehncraft/gallery/turbulence.md#field-inversion)).
+- **Der Löser als Python-Objekt.** n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen; ein wiederhergestellter gibt Bit für Bit dasselbe Ergebnis ([Galerie 388a](../foehncraft/gallery/python.md#solver-as-teacher)).
+- **Korrekturfelder.** Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung, als Ausdruck, Felddatei oder Array. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen ([Galerie 388b](../foehncraft/gallery/turbulence.md#correction-fields)).
+- **Trainingsdaten gleich mit.** Jeder Lauf ist eine HDF5-Probe mit den Feldern, dem Netz als Graph und seiner Herkunft; eine Parameterstudie wird ein Datensatz mit Parquet-Tabelle ([Galerie 388c](../foehncraft/gallery/python.md#dataset-export)).
 - **Agents inklusive.** Jeder Schritt ist ein Werkzeug, das der Assistent aufrufen kann.
 
 Alles davon steht in der [Beispielgalerie](../foehncraft/gallery.md) (englisch).

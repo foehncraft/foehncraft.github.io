@@ -124,7 +124,7 @@ learn:
   image: features/inversion-backstep-sst.png
   alt: Rückwärts gerichtete Stufe, k-omega-SST mit und ohne das Korrekturfeld, das eine Ensemble-Kalman-Inversion aus den Daten von Driver und Seegmiller gefunden hat
   caption_title: Ein Turbulenzmodell an Messungen korrigieren, ohne Adjungierte.
-  caption: "Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller. Der Fehler der Wiederanlegelänge halbiert sich (von 8 % auf 4 %), und die Abweichung vom gemessenen Wanddruck sinkt um 40 % (C_p 0,98 → 0,58). Das sind etwa 15 Zeilen Python (Galerie 199b)."
+  caption: "Eine Ensemble-Kalman-Inversion findet für k-ω SST an der rückwärts gerichteten Stufe ein Korrekturfeld aus den Daten von Driver & Seegmiller. Der Fehler der Wiederanlegelänge halbiert sich (von 8 % auf 4 %), und die Abweichung vom gemessenen Wanddruck sinkt um 40 % (C_p 0,98 → 0,58). Das sind etwa 15 Zeilen Python."
   plain:
     title: Einfach erklärt
     steps:
@@ -149,13 +149,21 @@ learn:
       - key: Anfangen, bevor es die Adjungierte gibt
         text: Die Inversion braucht keine Gradienten, nur Läufe des Lösers. Sie arbeitet mit dem Löser, wie er heute ist, während die Adjungierte noch gebaut wird.
     note: "Die Grenzen, offen gesagt: Eine Korrektur hilft innerhalb der Strömungsklasse, an die sie angepasst wurde, und es muss geprüft werden, dass sie anderswo nichts verschlechtert (zum Beispiel an der ebenen Platte). Wo die Form des Turbulenzmodells selbst falsch ist, etwa bei starken Sekundärströmungen, hilft sie nicht. Ein Surrogat ordnet Varianten, den endgültigen Lauf ersetzt es nicht."
+  caption_link: Galerie 388d
+  caption_href: foehncraft/gallery/turbulence/#field-inversion
   cells:
     - key: Der Löser als Python-Objekt
-      text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise (Galerie 24a).
+      text: n Schritte vorwärts, Felder als NumPy-Arrays lesen und setzen, Schnappschüsse machen. Wer von einem wiederhergestellten Schnappschuss weiterrechnet, bekommt Bit für Bit dasselbe Ergebnis. Das ist die Grundlage, um Surrogate gegen den Löser zu trainieren, für Warmstarts und Regelkreise.
+      link: Galerie 388a
+      href: foehncraft/gallery/python/#solver-as-teacher
     - key: Korrekturfelder
-      text: Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung. Jedes lässt sich als Ausdruck, Felddatei oder Array angeben. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen (Galerie 199a).
+      text: Ein Faktor β auf die Produktion von k und ein Quellterm je Gleichung. Jedes lässt sich als Ausdruck, Felddatei oder Array angeben. Mit β = 1 ist das Ergebnis bitgleich zum Modell ohne Korrekturen.
+      link: Galerie 388b
+      href: foehncraft/gallery/turbulence/#correction-fields
     - key: Trainingsdaten gleich mit
-      text: Jeder Lauf wird als HDF5-Probe exportiert, mit den Feldern, dem Netz als Graph für Graph-Netze und seiner Herkunft. Eine ganze Parameterstudie wird ein Datensatz mit einer Parquet-Tabelle (Galerie 24b).
+      text: Jeder Lauf wird als HDF5-Probe exportiert, mit den Feldern, dem Netz als Graph für Graph-Netze und seiner Herkunft. Eine ganze Parameterstudie wird ein Datensatz mit einer Parquet-Tabelle.
+      link: Galerie 388c
+      href: foehncraft/gallery/python/#dataset-export
     - key: Agents inklusive
       text: Jeder Schritt ist ein Werkzeug, das ein KI-Assistent über MCP aufrufen kann.
 roadmap:

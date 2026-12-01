@@ -124,7 +124,7 @@ learn:
   image: features/inversion-backstep-sst.png
   alt: Backward-facing step, k-omega SST with and without the correction field found by ensemble Kalman inversion from the Driver and Seegmiller data
   caption_title: Fix a turbulence model from measurements, with no adjoint.
-  caption: "An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data. The error in reattachment is halved (from 8 % to 4 %), and the misfit against the measured wall pressure falls by 40 % (C_p 0.98 → 0.58). It is about 15 lines of Python (gallery 199b)."
+  caption: "An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data. The error in reattachment is halved (from 8 % to 4 %), and the misfit against the measured wall pressure falls by 40 % (C_p 0.98 → 0.58). It is about 15 lines of Python."
   plain:
     title: In plain words
     steps:
@@ -149,13 +149,21 @@ learn:
       - key: Start before the adjoint exists
         text: The inversion needs no gradients, only runs of the solver. It works with the solver as it is today, while the adjoint is still being built.
     note: "The limits, plainly: a correction helps inside the flow class it was fitted to, and it must be checked that it does no harm elsewhere (the flat plate, for example). Where the form of the turbulence model itself is wrong, such as in strong secondary flows, it does not help. A surrogate ranks variants, it does not replace the final run."
+  caption_link: gallery 388d
+  caption_href: foehncraft/gallery/turbulence/#field-inversion
   cells:
     - key: The solver as a Python object
-      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops (gallery 24a).
+      text: Advance n steps, read and set fields as NumPy arrays, and take snapshots. Advancing again from a restored snapshot gives the same result bit for bit. This is the basis for training surrogates against the solver, warm starts and control loops.
+      link: gallery 388a
+      href: foehncraft/gallery/python/#solver-as-teacher
     - key: Correction fields
-      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections (gallery 199a).
+      text: A factor β on the production of k, and a source term per equation. Each can be given as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections.
+      link: gallery 388b
+      href: foehncraft/gallery/turbulence/#correction-fields
     - key: Training data out of the box
-      text: Each run is exported as an HDF5 sample with the fields, the mesh as a graph for graph networks, and its provenance. A whole parameter study becomes one dataset with a Parquet table (gallery 24b).
+      text: Each run is exported as an HDF5 sample with the fields, the mesh as a graph for graph networks, and its provenance. A whole parameter study becomes one dataset with a Parquet table.
+      link: gallery 388c
+      href: foehncraft/gallery/python/#dataset-export
     - key: Agents included
       text: Every step is a tool an AI assistant can call through MCP.
 roadmap:

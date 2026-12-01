@@ -51,10 +51,10 @@ Three steps, in full in the [guide](../foehncraft/agents.md):
 
 Learned models and measurements can improve a simulation while the solver stays exact, reproducible and inspectable. Models enter only as fields, never as code running inside the solver.
 
-- **Fix a turbulence model from measurements.** An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data, with no adjoint: the error in reattachment halves (8 % to 4 %) in about 15 lines of Python (gallery 199b).
-- **The solver as a Python object.** Advance n steps, read and set fields as NumPy arrays, take snapshots; restoring one gives the same result bit for bit (gallery 24a).
-- **Correction fields.** A factor β on the production of k and a source term per equation, as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections (gallery 199a).
-- **Training data out of the box.** Each run is an HDF5 sample with the fields, the mesh as a graph and its provenance; a parameter study becomes one dataset with a Parquet table (gallery 24b).
+- **Fix a turbulence model from measurements.** An ensemble Kalman inversion finds a correction field for k-ω SST on the backward-facing step from the Driver & Seegmiller data, with no adjoint: the error in reattachment halves (8 % to 4 %) in about 15 lines of Python ([gallery 388d](../foehncraft/gallery/turbulence.md#field-inversion)).
+- **The solver as a Python object.** Advance n steps, read and set fields as NumPy arrays, take snapshots; restoring one gives the same result bit for bit ([gallery 388a](../foehncraft/gallery/python.md#solver-as-teacher)).
+- **Correction fields.** A factor β on the production of k and a source term per equation, as an expression, a field file or an array. With β = 1 the result is bit-identical to the model without corrections ([gallery 388b](../foehncraft/gallery/turbulence.md#correction-fields)).
+- **Training data out of the box.** Each run is an HDF5 sample with the fields, the mesh as a graph and its provenance; a parameter study becomes one dataset with a Parquet table ([gallery 388c](../foehncraft/gallery/python.md#dataset-export)).
 - **Agents included.** Every step is a tool the assistant can call.
 
 All of it is in the [example gallery](../foehncraft/gallery.md).

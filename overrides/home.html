@@ -87,7 +87,7 @@ $ foehn info</pre>
     <p class="craft-lead">{{ m.learn.lead }}</p>
     <figure class="craft-learn__fig">
       <img src="{{ img }}/{{ m.learn.image }}" alt="{{ m.learn.alt }}" loading="lazy" width="800">
-      <figcaption><strong>{{ m.learn.caption_title }}</strong> {{ m.learn.caption }}</figcaption>
+      <figcaption><strong>{{ m.learn.caption_title }}</strong> {{ m.learn.caption }} <a href="{{ m.learn.caption_href | url }}">{{ m.learn.caption_link }} →</a></figcaption>
     </figure>
     <div class="craft-plain">
       <div>
@@ -118,7 +118,7 @@ $ foehn info</pre>
       {% for c in m.learn.cells %}
         <div class="craft-cap__cell">
           <strong class="craft-learn__key">{{ c.key }}</strong>
-          <p>{{ c.text }}</p>
+          <p>{{ c.text }}{% if c.href %} <a href="{{ c.href | url }}">{{ c.link }} →</a>{% endif %}</p>
         </div>
       {% endfor %}
     </div>
