@@ -166,6 +166,19 @@ learn:
       href: foehncraft/gallery/python/#dataset-export
     - key: Agents inklusive
       text: Jeder Schritt ist ein Werkzeug, das ein KI-Assistent über MCP aufrufen kann.
+  plain2:
+    title: Einfach erklärt
+    steps:
+      - "Der Löser ist wie ein Taschenrechner, der jedes Mal dieselbe Antwort gibt. Hier lässt er sich auch aus Python steuern: Strömung setzen, ein paar Schritte rechnen, das Ergebnis ansehen, zurückgehen und neu versuchen."
+      - "Ein gelerntes Modell (ein Surrogat) kann eine Strömung blitzschnell schätzen, kann aber danebenliegen. Also gibt es seine Schätzung als Startpunkt an den Löser, und der Löser rechnet sie fertig."
+      - "Der Unterschied zwischen der Schätzung und der Antwort des Lösers ist genau das, woraus das Modell lernt. Der Löser ist der Lehrer."
+      - "Korrekturen an einem Turbulenzmodell sind einfache Felder, wie eine Landkarte. Der Löser liest sie als Eingabe. Jeder Lauf wird mit Feldern und Einstellungen gespeichert, sodass eine ganze Studie zu einem Datensatz wird."
+    why_title: Warum so
+    why:
+      - "Die Antwort kommt immer vom Löser, also lässt sie sich prüfen und wiederholen."
+      - "Ein gelerntes Modell kann nur beschleunigen oder eine Eingabe verbessern. Die Physik ersetzt es nie."
+      - "Ein KI-Assistent kann jeden dieser Schritte über MCP ausführen, denn jeder ist ein Werkzeug."
+    note: "Das Solver-as-Teacher-Beispiel (Galerie 388a) läuft in etwa 4 Sekunden und braucht kein Netzwerk."
 roadmap:
   title: "Als Nächstes: Optimieren"
   lead: "Das Lernen aus Daten ist drin. Als Nächstes soll der Assistent ein besseres Design finden: Gradienten aus der Adjungierten, dann Topologieoptimierung. Beides ist nicht fertig, und der Stand jeder Linie wird offen gesagt."

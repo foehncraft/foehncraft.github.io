@@ -122,6 +122,21 @@ $ foehn info</pre>
         </div>
       {% endfor %}
     </div>
+    <div class="craft-plain craft-plain--spaced">
+      <div>
+        <h3>{{ m.learn.plain2.title }}</h3>
+        <ol>
+          {% for t in m.learn.plain2.steps %}<li>{{ t }}</li>{% endfor %}
+        </ol>
+      </div>
+      <div>
+        <h3>{{ m.learn.plain2.why_title }}</h3>
+        <ul>
+          {% for t in m.learn.plain2.why %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+        <p class="craft-plain__note">{{ m.learn.plain2.note }}</p>
+      </div>
+    </div>
   </section>
 
   <section class="craft-section" aria-labelledby="craft-cap">

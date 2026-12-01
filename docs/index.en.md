@@ -166,6 +166,19 @@ learn:
       href: foehncraft/gallery/python/#dataset-export
     - key: Agents included
       text: Every step is a tool an AI assistant can call through MCP.
+  plain2:
+    title: In plain words
+    steps:
+      - "The solver is like a calculator that gives the same answer every time. Here it can also be driven from Python: set the flow, advance a few steps, look at the result, go back and try again."
+      - "A learned model (a surrogate) can guess a flow in an instant, but it can be wrong. So it hands its guess to the solver as a starting point, and the solver finishes the job."
+      - "The difference between the guess and the solver's answer is exactly what the model learns from. That is the solver acting as the teacher."
+      - "Corrections to a turbulence model are plain fields, like a map. The solver reads them as input. Every run is saved with its fields and settings, so that a whole study becomes one dataset."
+    why_title: Why this way
+    why:
+      - "The answer always comes from the solver, so it can be checked and repeated."
+      - "A learned model can only speed things up or improve an input. It never replaces the physics."
+      - "An AI assistant can do every one of these steps through MCP, because each is a tool."
+    note: "The solver-as-teacher example (gallery 388a) runs in about 4 seconds and needs no network."
 roadmap:
   title: "Next: optimisation"
   lead: "Learning from data is in. The next step is to let the assistant find a better design: gradients from the adjoint, then topology optimisation. Both are not finished, and the state of each is said plainly."
