@@ -390,28 +390,40 @@
 
 .craft-plain--spaced { margin-top: 1.2rem; }
 
-/* Hero with the chat demo: text panel on the left, chat and result on the
-   right; stacked on narrow screens. The video's surroundings are almost
-   exactly --craft-bg, so its edges disappear into the page. */
-.craft-hero--chat {
-  min-height: 0;
-  display: block;
+/* Chat demo band under the hero: text on the left, chat and result on
+   the right; stacked on narrow screens. The video's surroundings are
+   almost exactly --craft-bg, so its edges disappear into the page. */
+.craft-demo-band {
   background: var(--craft-bg);
   border-bottom: 1px solid var(--craft-line);
 }
-.craft-hero--chat .craft-hero__inner {
+.craft-demo-band__inner {
   display: grid;
-  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
-  padding: 2.4rem 0.8rem 2.2rem;
+  padding: 2.6rem 0.8rem 2.4rem;
+  box-sizing: border-box;
 }
-.craft-hero--chat .craft-hero__panel {
-  background: transparent;
-  border: 0;
-  padding: 0;
+.craft-demo-band__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--craft-text-soft);
 }
-.craft-hero--chat .craft-hero__panel h1 { font-size: clamp(2rem, 3.8vw, 3.1rem); hyphens: manual; }
+.craft-demo-band__text .craft-mono { font-size: 0.65rem; }
+.craft-demo-band__text h2 {
+  margin: 0;
+  font-family: var(--craft-font-head);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--craft-text);
+}
+.craft-demo-band__text p { margin: 0; }
 
 .craft-demo {
   margin: 0;
@@ -509,13 +521,11 @@
 .craft-demo.is-live.is-fading .craft-demo__video { opacity: 0.25; }
 
 @media screen and (max-width: 59.9844em) {
-  .craft-hero--chat .craft-hero__inner {
+  .craft-demo-band__inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.4rem;
-    padding-top: 1.4rem;
+    gap: 1.2rem;
+    padding-top: 1.8rem;
   }
-  /* on a phone the moving picture comes first, the text follows */
-  .craft-hero--chat .craft-demo { order: -1; }
   .craft-demo__chat { font-size: 0.7rem; padding: 0.7rem 0.8rem; }
   .craft-demo__steps { font-size: 0.56rem; }
 }

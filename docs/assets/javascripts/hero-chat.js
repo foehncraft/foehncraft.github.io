@@ -1,5 +1,5 @@
-/* Landing page hero: a chat types one sentence, the steps tick off, then the
-   result video plays from rest. Loops while the hero is on screen.
+/* Landing page, chat demo under the hero: a chat types one sentence, the steps tick off, then the
+   result video plays from rest. Starts when it scrolls into view and loops while it is on screen.
    Without JavaScript, or with prefers-reduced-motion, the template already
    shows the finished chat and the last frame, so nothing happens here. */
 (function () {
@@ -12,7 +12,7 @@
   var steps = Array.prototype.slice.call(demo.querySelectorAll(".craft-demo__steps li"));
   var video = demo.querySelector("video");
   var text = prompt.getAttribute("data-text") || prompt.textContent;
-  var visible = true;
+  var visible = false;
   var wake = null;
 
   // The full sentence stays for screen readers; only the typed copy is shown.
@@ -23,7 +23,7 @@
   function sleep(ms) {
     return new Promise(function (done) { setTimeout(done, ms); });
   }
-  // Waits (without spending time) while the hero is scrolled away or the tab hidden.
+  // Waits (without spending time) while the demo is scrolled away or the tab hidden.
   function onScreen() {
     if (visible && !document.hidden) return Promise.resolve();
     return new Promise(function (done) { wake = done; });
@@ -31,12 +31,13 @@
   function check() {
     if (visible && !document.hidden && wake) { var w = wake; wake = null; w(); }
   }
-  if ("IntersectionObserver" in window) {
+  if (!("IntersectionObserver" in window)) visible = true;
+  else {
     new IntersectionObserver(function (e) {
-      visible = e[0].isIntersecting;
+      visible = e[0].intersectionRatio >= 0.3;
       if (!visible) video.pause();
       check();
-    }).observe(demo);
+    }, { threshold: [0, 0.3] }).observe(demo);
   }
   document.addEventListener("visibilitychange", check);
 

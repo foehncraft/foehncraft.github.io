@@ -6,15 +6,28 @@ hide:
   - toc
   - footer
 hero:
+  image: hero/spray-g-t0400.jpg
+  alt: The plumes of the ECN Spray G injector at 0.4 ms, drops as spheres sized by diameter and coloured by speed
+  credit: ECN Spray G · t = 0.400 ms
+  kicker: v1.4.0 · rust · gpu · mit
+  title: Industry-strength CFD.
+  title_muted: Open source.
+  lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data.
+  primary:
+    label: Get started
+    href: foehncraft/
+  secondary:
+    label: Verification status
+    href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
+demo:
   image: hero/three-rotors-end.jpg
   start: hero/three-rotors-start.jpg
   video: hero/three-rotors
   alt: Vorticity in a vessel with three stirrers that start from rest, three straight blades at +10 rad/s, seven curved blades at +20 rad/s and five straight blades turning the other way at −15 rad/s
   credit: three rotors · sliding mesh · vorticity z
-  kicker: v1.4.0 · rust · gpu · mit
-  title: Industry-strength CFD.
-  title_muted: Open source.
-  lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data. And every step is a tool your AI assistant can call.
+  kicker: foehn mcp
+  title: From one sentence to moving rotors
+  lead: One sentence in a chat with an AI assistant connected to foehn mcp. The assistant wrote the mesh script and the case, checked the mesh, ran three sliding rotors and rendered the vorticity. Runs wait for your approval in the chat.
   chat:
     you: you
     prompt: Make a 2D domain with three rotors (3, 5, 7 blades), each rotating with different speed, one turns in opposite direction and make an animation of the vorticity
@@ -32,12 +45,6 @@ hero:
     note: A real chat with foehn mcp, replayed. No GUI, no meshing by hand, no case file typed.
     link: gallery 225
     href: foehncraft/gallery/flow/#curved-blades
-  primary:
-    label: Get started
-    href: foehncraft/
-  secondary:
-    label: Verification status
-    href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
 install:
   comment: install with Kraxn, then check
   text: One installer for macOS, Windows and Linux. No Rust, no Python, no package manager needed.

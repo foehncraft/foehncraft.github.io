@@ -9,12 +9,15 @@
 
 {% block tabs %}
   {{ super() }}
-  {#- The hero: a chat types one sentence, the steps tick off, and the
-      result (the three rotors) starts to turn. hero-chat.js plays it;
-      without JavaScript or with reduced motion the finished chat and the
-      last frame are shown. -#}
-  {% set c = m.hero.chat %}
-  <section class="craft-hero craft-hero--chat" aria-labelledby="craft-hero-title">
+  <section class="craft-hero" aria-labelledby="craft-hero-title">
+    {% if m.hero.video %}
+      <video class="craft-hero__media" autoplay muted loop playsinline
+             poster="{{ img }}/{{ m.hero.image }}" aria-label="{{ m.hero.alt }}">
+        <source src="{{ img }}/{{ m.hero.video }}" type="video/mp4">
+      </video>
+    {% else %}
+      <img class="craft-hero__media" src="{{ img }}/{{ m.hero.image }}" alt="{{ m.hero.alt }}">
+    {% endif %}
     <div class="craft-hero__inner md-grid">
       <div class="craft-hero__panel">
         <span class="craft-mono craft-accent">{{ m.hero.kicker }}</span>
@@ -24,6 +27,23 @@
           <a class="craft-btn craft-btn--primary" href="{{ m.hero.primary.href | url }}">{{ m.hero.primary.label }}</a>
           <a class="craft-btn" href="{{ m.hero.secondary.href | url }}">{{ m.hero.secondary.label }}</a>
         </div>
+      </div>
+    </div>
+    <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
+  </section>
+
+  {#- Under the hero: a chat types one sentence, the steps tick off, and
+      the result (the three rotors) starts to turn. hero-chat.js plays it;
+      without JavaScript or with reduced motion the finished chat and the
+      last frame are shown. -#}
+  {% set d = m.demo %}
+  {% set c = d.chat %}
+  <section class="craft-demo-band" aria-labelledby="craft-demo-title">
+    <div class="craft-demo-band__inner md-grid">
+      <div class="craft-demo-band__text">
+        <span class="craft-mono craft-accent">{{ d.kicker }}</span>
+        <h2 id="craft-demo-title">{{ d.title }}</h2>
+        <p>{{ d.lead }}</p>
       </div>
       <figure class="craft-demo" data-craft-demo>
         <div class="craft-demo__chat">
@@ -37,13 +57,13 @@
         </div>
         <div class="craft-demo__result">
           <video class="craft-demo__video" muted playsinline preload="auto"
-                 poster="{{ img }}/{{ m.hero.image }}" data-start="{{ img }}/{{ m.hero.start }}"
-                 aria-label="{{ m.hero.alt }}">
-            <source src="{{ img }}/{{ m.hero.video }}.webm" type="video/webm">
-            <source src="{{ img }}/{{ m.hero.video }}.mp4" type="video/mp4">
+                 poster="{{ img }}/{{ d.image }}" data-start="{{ img }}/{{ d.start }}"
+                 aria-label="{{ d.alt }}">
+            <source src="{{ img }}/{{ d.video }}.webm" type="video/webm">
+            <source src="{{ img }}/{{ d.video }}.mp4" type="video/mp4">
           </video>
         </div>
-        <figcaption class="craft-mono craft-muted"><span class="craft-demo__label">{{ m.hero.credit }}</span> {{ c.note }} <a href="{{ c.href | url }}">{{ c.link }} →</a></figcaption>
+        <figcaption class="craft-mono craft-muted"><span class="craft-demo__label">{{ d.credit }}</span> {{ c.note }} <a href="{{ c.href | url }}">{{ c.link }} →</a></figcaption>
       </figure>
     </div>
   </section>
