@@ -6,13 +6,32 @@ hide:
   - toc
   - footer
 hero:
-  image: hero/spray-g-t0400.jpg
-  alt: The plumes of the ECN Spray G injector at 0.4 ms, drops as spheres sized by diameter and coloured by speed
-  credit: ECN Spray G · t = 0.400 ms
+  image: hero/three-rotors-end.jpg
+  start: hero/three-rotors-start.jpg
+  video: hero/three-rotors
+  alt: Vorticity in a vessel with three stirrers that start from rest, three straight blades at +10 rad/s, seven curved blades at +20 rad/s and five straight blades turning the other way at −15 rad/s
+  credit: three rotors · sliding mesh · vorticity z
   kicker: v1.4.0 · rust · gpu · mit
   title: Industry-strength CFD.
   title_muted: Open source.
-  lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data.
+  lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data. And every step is a tool your AI assistant can call.
+  chat:
+    you: you
+    prompt: Make a 2D domain with three rotors (3, 5, 7 blades), each rotating with different speed, one turns in opposite direction and make an animation of the vorticity
+    steps:
+      - key: mesh
+        text: Gmsh script written, 26 060 cells
+      - key: check
+        text: foehn checks the mesh, quality ok
+      - key: approve
+        text: you approve the run
+      - key: run
+        text: 800 steps on 4 CPU cores, about 10 min
+      - key: render
+        text: vorticity animated with ParaView
+    note: A real chat with foehn mcp, replayed. No GUI, no meshing by hand, no case file typed.
+    link: gallery 225
+    href: foehncraft/gallery/flow/#curved-blades
   primary:
     label: Get started
     href: foehncraft/

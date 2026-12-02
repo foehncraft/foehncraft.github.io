@@ -6,13 +6,32 @@ hide:
   - toc
   - footer
 hero:
-  image: hero/spray-g-t0400.jpg
-  alt: Die Strahlen des ECN-Spray-G-Injektors bei 0,4 ms, Tropfen als Kugeln, nach Durchmesser skaliert und nach Geschwindigkeit eingefärbt
-  credit: ECN Spray G · t = 0,400 ms
+  image: hero/three-rotors-end.jpg
+  start: hero/three-rotors-start.jpg
+  video: hero/three-rotors
+  alt: Wirbelstärke in einem Behälter mit drei Rührern, die aus dem Stand anlaufen, drei gerade Schaufeln mit +10 rad/s, sieben gekrümmte mit +20 rad/s und fünf gerade, die sich mit −15 rad/s andersherum drehen
+  credit: drei Rotoren · Gleitnetz · Wirbelstärke z
   kicker: v1.4.0 · rust · gpu · mit
   title: CFD in Industriequalität.
   title_muted: Open Source.
-  lead: Ein universeller CFD-Löser, geschrieben in Rust und gebaut für moderne GPUs, Fall für Fall an veröffentlichten Daten verifiziert.
+  lead: Ein universeller CFD-Löser, geschrieben in Rust und gebaut für moderne GPUs, Fall für Fall an veröffentlichten Daten verifiziert. Und jeder Schritt ist ein Werkzeug, das dein KI-Assistent aufrufen kann.
+  chat:
+    you: du
+    prompt: Mach ein 2D-Gebiet mit drei Rotoren (3, 5, 7 Schaufeln), jeder dreht sich verschieden schnell, einer andersherum, und mach eine Animation der Wirbelstärke
+    steps:
+      - key: netz
+        text: Gmsh-Skript geschrieben, 26 060 Zellen
+      - key: prüfen
+        text: foehn prüft das Netz, Qualität ok
+      - key: freigabe
+        text: du gibst den Lauf frei
+      - key: lauf
+        text: 800 Schritte auf 4 CPU-Kernen, etwa 10 min
+      - key: bild
+        text: Wirbelstärke mit ParaView animiert
+    note: Ein echter Chat mit foehn mcp, nachgespielt. Keine Oberfläche, kein Netz von Hand, keine Falldatei getippt.
+    link: Galerie 225
+    href: foehncraft/gallery/flow/#curved-blades
   primary:
     label: Erste Schritte
     href: foehncraft/

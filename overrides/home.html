@@ -9,15 +9,12 @@
 
 {% block tabs %}
   {{ super() }}
-  <section class="craft-hero" aria-labelledby="craft-hero-title">
-    {% if m.hero.video %}
-      <video class="craft-hero__media" autoplay muted loop playsinline
-             poster="{{ img }}/{{ m.hero.image }}" aria-label="{{ m.hero.alt }}">
-        <source src="{{ img }}/{{ m.hero.video }}" type="video/mp4">
-      </video>
-    {% else %}
-      <img class="craft-hero__media" src="{{ img }}/{{ m.hero.image }}" alt="{{ m.hero.alt }}">
-    {% endif %}
+  {#- The hero: a chat types one sentence, the steps tick off, and the
+      result (the three rotors) starts to turn. hero-chat.js plays it;
+      without JavaScript or with reduced motion the finished chat and the
+      last frame are shown. -#}
+  {% set c = m.hero.chat %}
+  <section class="craft-hero craft-hero--chat" aria-labelledby="craft-hero-title">
     <div class="craft-hero__inner md-grid">
       <div class="craft-hero__panel">
         <span class="craft-mono craft-accent">{{ m.hero.kicker }}</span>
@@ -28,8 +25,27 @@
           <a class="craft-btn" href="{{ m.hero.secondary.href | url }}">{{ m.hero.secondary.label }}</a>
         </div>
       </div>
+      <figure class="craft-demo" data-craft-demo>
+        <div class="craft-demo__chat">
+          <p class="craft-demo__ask"><span class="craft-mono craft-muted">{{ c.you }}</span>
+            <span class="craft-demo__prompt" data-text="{{ c.prompt }}">{{ c.prompt }}</span></p>
+          <ol class="craft-demo__steps craft-mono">
+            {% for s in c.steps %}
+              <li><span class="craft-demo__tick" aria-hidden="true"></span><span class="craft-demo__key">{{ s.key }}</span> {{ s.text }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="craft-demo__result">
+          <video class="craft-demo__video" muted playsinline preload="auto"
+                 poster="{{ img }}/{{ m.hero.image }}" data-start="{{ img }}/{{ m.hero.start }}"
+                 aria-label="{{ m.hero.alt }}">
+            <source src="{{ img }}/{{ m.hero.video }}.webm" type="video/webm">
+            <source src="{{ img }}/{{ m.hero.video }}.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="craft-mono craft-muted"><span class="craft-demo__label">{{ m.hero.credit }}</span> {{ c.note }} <a href="{{ c.href | url }}">{{ c.link }} →</a></figcaption>
+      </figure>
     </div>
-    <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
   </section>
 
   <section class="craft-band">
