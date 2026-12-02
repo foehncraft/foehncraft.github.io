@@ -32,36 +32,6 @@
     <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
   </section>
 
-  {#- Six physics under the hero: one picture, one sentence and an honest
-      status per capability. -#}
-  {% set st = m.strip %}
-  <section class="craft-strip" aria-labelledby="craft-strip-title">
-    <div class="craft-strip__inner md-grid">
-      <div class="craft-strip__head">
-        <h2 id="craft-strip-title">{{ st.title }}</h2>
-        <p>{{ st.lead }}</p>
-      </div>
-      <div class="craft-strip__grid">
-        {% for c in st.cards %}
-          <a class="craft-card" href="{{ c.href | url }}">
-            <img src="{{ img }}/capabilities/{{ c.image }}" alt="{{ c.alt }}" loading="lazy" width="900" height="600">
-            <div class="craft-card__body">
-              <div class="craft-card__top">
-                <strong>{{ c.name }}</strong>
-                <span class="craft-status craft-status--{{ c.state }}">{{ c.status }}</span>
-              </div>
-              <p>{{ c.text }}</p>
-            </div>
-          </a>
-        {% endfor %}
-      </div>
-      <p class="craft-strip__foot craft-mono">
-        <span>{{ st.hardware }}</span>
-        <span><span class="craft-accent">{{ st.trust }}:</span> {{ st.trust_text }} <a href="https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md">{{ st.trust_link }} →</a></span>
-      </p>
-    </div>
-  </section>
-
   {#- Under the hero: a chat types one sentence, the steps tick off, and
       the result (the three rotors) starts to turn. hero-chat.js plays it;
       without JavaScript or with reduced motion the finished chat and the
@@ -95,6 +65,36 @@
         </div>
         <figcaption class="craft-mono craft-muted"><span class="craft-demo__label">{{ d.credit }}</span> {{ c.note }} <a href="{{ c.href | url }}">{{ c.link }} →</a></figcaption>
       </figure>
+    </div>
+  </section>
+
+  {#- Six physics, after the chat band: one picture, one sentence and an honest
+      status per capability. -#}
+  {% set st = m.strip %}
+  <section class="craft-strip" aria-labelledby="craft-strip-title">
+    <div class="craft-strip__inner md-grid">
+      <div class="craft-strip__head">
+        <h2 id="craft-strip-title">{{ st.title }}</h2>
+        <p>{{ st.lead }}</p>
+      </div>
+      <div class="craft-strip__grid">
+        {% for c in st.cards %}
+          <a class="craft-card" href="{{ c.href | url }}">
+            <img src="{{ img }}/capabilities/{{ c.image }}" alt="{{ c.alt }}" loading="lazy" width="900" height="600">
+            <div class="craft-card__body">
+              <div class="craft-card__top">
+                <strong>{{ c.name }}</strong>
+                <span class="craft-status craft-status--{{ c.state }}">{{ c.status }}</span>
+              </div>
+              <p>{{ c.text }}</p>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+      <p class="craft-strip__foot craft-mono">
+        <span>{{ st.hardware }}</span>
+        <span><span class="craft-accent">{{ st.trust }}:</span> {{ st.trust_text }} <a href="https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md">{{ st.trust_link }} →</a></span>
+      </p>
     </div>
   </section>
 
