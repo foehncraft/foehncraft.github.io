@@ -7,6 +7,10 @@
 #
 #   pages     repository path → site path, a trailing / copies a folder
 #   exclude   repository paths that stay internal (glob patterns)
+#   German pages: translations/de/<section dir>/<repository path> becomes the
+#             .de.md of that page. Its front matter holds source_sha256, the
+#             hash of the English page it was translated from; fetch_docs.py
+#             warns when the English page has changed since.
 #   nav       the sidebar of the section, in order; an entry ending in /*
 #             lists every page of that folder, titled by its first heading
 
