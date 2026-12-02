@@ -19,6 +19,32 @@ hero:
   secondary:
     label: Verifikationsstatus
     href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
+demo:
+  image: hero/three-rotors-end.jpg
+  start: hero/three-rotors-start.jpg
+  video: hero/three-rotors
+  alt: Wirbelstärke in einem Behälter mit drei Rührern, die aus dem Stand anlaufen, drei gerade Schaufeln mit +10 rad/s, sieben gekrümmte mit +20 rad/s und fünf gerade, die sich mit −15 rad/s andersherum drehen
+  credit: drei Rotoren · Gleitnetz · Wirbelstärke z
+  kicker: foehn mcp
+  title: Von einem Satz zu drehenden Rotoren
+  lead: Ein Satz im Chat mit einem KI-Assistenten, der an foehn mcp hängt. Der Assistent schrieb das Netz-Skript und den Fall, prüfte das Netz, rechnete drei Gleitnetz-Rotoren und renderte die Wirbelstärke. Läufe warten im Chat auf deine Freigabe.
+  chat:
+    you: du
+    prompt: Mach ein 2D-Gebiet mit drei Rotoren (3, 5, 7 Schaufeln), jeder dreht sich verschieden schnell, einer andersherum, und mach eine Animation der Wirbelstärke
+    steps:
+      - key: netz
+        text: Gmsh-Skript geschrieben, 26 060 Zellen
+      - key: prüfen
+        text: foehn prüft das Netz, Qualität ok
+      - key: freigabe
+        text: du gibst den Lauf frei
+      - key: lauf
+        text: 800 Schritte auf 4 CPU-Kernen, etwa 10 min
+      - key: bild
+        text: Wirbelstärke mit ParaView animiert
+    note: Ein echter Chat mit foehn mcp, nachgespielt. Keine Oberfläche, kein Netz von Hand, keine Falldatei getippt.
+    link: Galerie 225
+    href: foehncraft/gallery/flow/#curved-blades
 install:
   comment: mit Kraxn installieren, dann prüfen
   text: Ein Installer für macOS, Windows und Linux. Kein Rust, kein Python, kein Paketmanager nötig.

@@ -32,6 +32,42 @@
     <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
   </section>
 
+  {#- Under the hero: a chat types one sentence, the steps tick off, and
+      the result (the three rotors) starts to turn. hero-chat.js plays it;
+      without JavaScript or with reduced motion the finished chat and the
+      last frame are shown. -#}
+  {% set d = m.demo %}
+  {% set c = d.chat %}
+  <section class="craft-demo-band" aria-labelledby="craft-demo-title">
+    <div class="craft-demo-band__inner md-grid">
+      <div class="craft-demo-band__text">
+        <span class="craft-mono craft-accent">{{ d.kicker }}</span>
+        <h2 id="craft-demo-title">{{ d.title }}</h2>
+        <p>{{ d.lead }}</p>
+      </div>
+      <figure class="craft-demo" data-craft-demo>
+        <div class="craft-demo__chat">
+          <p class="craft-demo__ask"><span class="craft-mono craft-muted">{{ c.you }}</span>
+            <span class="craft-demo__prompt" data-text="{{ c.prompt }}">{{ c.prompt }}</span></p>
+          <ol class="craft-demo__steps craft-mono">
+            {% for s in c.steps %}
+              <li><span class="craft-demo__tick" aria-hidden="true"></span><span class="craft-demo__key">{{ s.key }}</span> {{ s.text }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+        <div class="craft-demo__result">
+          <video class="craft-demo__video" muted playsinline preload="auto"
+                 poster="{{ img }}/{{ d.image }}" data-start="{{ img }}/{{ d.start }}"
+                 aria-label="{{ d.alt }}">
+            <source src="{{ img }}/{{ d.video }}.webm" type="video/webm">
+            <source src="{{ img }}/{{ d.video }}.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption class="craft-mono craft-muted"><span class="craft-demo__label">{{ d.credit }}</span> {{ c.note }} <a href="{{ c.href | url }}">{{ c.link }} →</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="craft-band">
     <div class="md-grid craft-band__inner">
       <pre class="craft-terminal"><span class="craft-muted"># {{ m.install.comment }}</span>

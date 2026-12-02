@@ -19,6 +19,32 @@ hero:
   secondary:
     label: Verification status
     href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
+demo:
+  image: hero/three-rotors-end.jpg
+  start: hero/three-rotors-start.jpg
+  video: hero/three-rotors
+  alt: Vorticity in a vessel with three stirrers that start from rest, three straight blades at +10 rad/s, seven curved blades at +20 rad/s and five straight blades turning the other way at −15 rad/s
+  credit: three rotors · sliding mesh · vorticity z
+  kicker: foehn mcp
+  title: From one sentence to moving rotors
+  lead: One sentence in a chat with an AI assistant connected to foehn mcp. The assistant wrote the mesh script and the case, checked the mesh, ran three sliding rotors and rendered the vorticity. Runs wait for your approval in the chat.
+  chat:
+    you: you
+    prompt: Make a 2D domain with three rotors (3, 5, 7 blades), each rotating with different speed, one turns in opposite direction and make an animation of the vorticity
+    steps:
+      - key: mesh
+        text: Gmsh script written, 26 060 cells
+      - key: check
+        text: foehn checks the mesh, quality ok
+      - key: approve
+        text: you approve the run
+      - key: run
+        text: 800 steps on 4 CPU cores, about 10 min
+      - key: render
+        text: vorticity animated with ParaView
+    note: A real chat with foehn mcp, replayed. No GUI, no meshing by hand, no case file typed.
+    link: gallery 225
+    href: foehncraft/gallery/flow/#curved-blades
 install:
   comment: install with Kraxn, then check
   text: One installer for macOS, Windows and Linux. No Rust, no Python, no package manager needed.
