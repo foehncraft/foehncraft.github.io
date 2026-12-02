@@ -9,10 +9,10 @@ hero:
   image: hero/spray-g-t0400.jpg
   alt: Die Strahlen des ECN-Spray-G-Injektors bei 0,4 ms, Tropfen als Kugeln, nach Durchmesser skaliert und nach Geschwindigkeit eingefärbt
   credit: ECN Spray G · t = 0,400 ms
-  kicker: v1.4.0 · rust · gpu · mit
-  title: CFD in Industriequalität.
+  kicker: multiphysik · rust · gpu · mit
+  title: Multiphysik-Simulation.
   title_muted: Open Source.
-  lead: Ein universeller CFD-Löser, geschrieben in Rust und gebaut für moderne GPUs, Fall für Fall an veröffentlichten Daten verifiziert.
+  lead: Strömung, Wärme, Sprays, Verbrennung, Strahlung und Optimierung in einem Löser, geschrieben in Rust und gebaut für moderne GPUs. Jede Fähigkeit wird öffentlich gegen veröffentlichte Daten bewertet.
   primary:
     label: Erste Schritte
     href: foehncraft/
@@ -76,21 +76,62 @@ toolchain:
       label: Die Kraxe
       color: var(--craft-frame)
       href: kraxn/
-capabilities:
-  title: Was heute funktioniert
-  cells:
-    - key: strömung
-      text: Inkompressibel und Low-Mach, laminar und RANS
-    - key: wärme
-      text: Energiegleichung, konjugierter Wärmeübergang, Auftrieb
-    - key: maschinen
-      text: Rotierende Maschinen und verformbare Netze
-    - key: multiphysik
-      text: Lagrange-Sprays, Spezies, reagierende Strömungen
-    - key: strahlung
-      text: Monte-Carlo-Strahlung, Wasser- und Dampfkreisläufe
-    - key: hardware
-      text: CPUs, NVIDIA-GPUs und mehrere MPI-Ränge
+strip:
+  title: Ein Löser, sechs Physiken
+  lead: Jede läuft heute auf main. Die Galerie zeigt den Fall, die Zahlen und die Befehle.
+  hardware: CPUs, NVIDIA-GPUs und mehrere MPI-Ränge · MIT-Lizenz · kein Lizenzserver
+  trust: Öffentlich bewertet
+  trust_text: 180 Fähigkeiten, 49 verifiziert, 128 teilweise mit aufgeschriebenen Lücken, 3 unverifiziert.
+  trust_link: Verifikationsstatus
+  cards:
+    - key: flow
+      image: flow.jpg
+      name: Strömung und Maschinen
+      text: Inkompressibel und Low-Mach, laminar und RANS, rotierende Maschinen und Gleitnetze.
+      status: auf main
+      state: ok
+      href: foehncraft/gallery/flow/#curved-blades
+      alt: Drei Rotoren auf einem Gleitnetz, Wirbelstärke
+    - key: heat
+      image: heat.jpg
+      name: Wärmeübergang
+      text: Energiegleichung, konjugierter Wärmeübergang, Auftrieb und thermische Wandfunktionen.
+      status: auf main
+      state: ok
+      href: foehncraft/gallery/energy/#cht-turbulent
+      alt: Stromlinien und Temperatur um die Rippen eines Kühlkörpers
+    - key: spray
+      image: spray.jpg
+      name: Sprays
+      text: Lagrange-Parcels mit Zerfall und Kollisionen, vom Motorinjektor bis zum Sprühkühler.
+      status: auf main
+      state: ok
+      href: foehncraft/gallery/sprays/
+      alt: Tropfen des ECN-Spray-G-Injektors, nach Geschwindigkeit eingefärbt
+    - key: flame
+      image: flame.jpg
+      name: Spezies und Verbrennung
+      text: Speziestransport und reagierende Strömung mit GRI-Mech 3.0, von laminaren bis zu Strahlflammen.
+      status: auf main
+      state: ok
+      href: foehncraft/gallery/species/#reacting-flow-cells
+      alt: Temperatur und Wärmefreisetzung einer Strahlflamme
+    - key: radiation
+      image: radiation.jpg
+      name: Strahlung
+      text: Monte-Carlo-Strahlung zwischen heißem Gas und gekühlten Wänden, mit Wasser- und Dampfkreisläufen.
+      status: auf main
+      state: ok
+      href: foehncraft/gallery/radiation/#furnace
+      alt: Strahlen in einem Kastenofen mit gekühlten Rohren
+    - key: topology
+      image: topology.jpg
+      name: Optimierung
+      text: Topologiesuche eines Rohrkrümmers mit einem Dichtefeld. Der Adjungierte ist in Arbeit.
+      status: erste Stufe
+      state: early
+      href: foehncraft/gallery/immersed/#topology-bend
+      alt: Geschwindigkeit im endgültigen Entwurf eines Rohrkrümmers
 gallery:
   title: Galerie
   link: alle Fälle

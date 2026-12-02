@@ -9,10 +9,10 @@ hero:
   image: hero/spray-g-t0400.jpg
   alt: The plumes of the ECN Spray G injector at 0.4 ms, drops as spheres sized by diameter and coloured by speed
   credit: ECN Spray G · t = 0.400 ms
-  kicker: v1.4.0 · rust · gpu · mit
-  title: Industry-strength CFD.
+  kicker: multiphysics · rust · gpu · mit
+  title: Multiphysics simulation.
   title_muted: Open source.
-  lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data.
+  lead: Flow, heat, sprays, combustion, radiation and optimisation in one solver, written in Rust and built for modern GPUs. Every feature is graded in public against published data.
   primary:
     label: Get started
     href: foehncraft/
@@ -76,21 +76,62 @@ toolchain:
       label: The frame
       color: var(--craft-frame)
       href: kraxn/
-capabilities:
-  title: What works today
-  cells:
+strip:
+  title: One solver, six physics
+  lead: Each one runs on main today. The gallery shows the case, the numbers and the commands.
+  hardware: CPUs, NVIDIA GPUs and several MPI ranks · MIT licence · no licence server
+  trust: Graded in public
+  trust_text: 180 features, 49 verified, 128 partial with the gaps written down, 3 unverified.
+  trust_link: Verification status
+  cards:
     - key: flow
-      text: Incompressible and low-Mach, laminar and RANS
+      image: flow.jpg
+      name: Flow and machines
+      text: Incompressible and low-Mach, laminar and RANS, rotating machinery and sliding meshes.
+      status: on main
+      state: ok
+      href: foehncraft/gallery/flow/#curved-blades
+      alt: Three rotors on a sliding mesh, vorticity
     - key: heat
-      text: Energy equation, conjugate heat transfer, buoyancy
-    - key: machines
-      text: Rotating machinery and deforming meshes
-    - key: multiphysics
-      text: Lagrangian sprays, species, reacting flows
+      image: heat.jpg
+      name: Heat transfer
+      text: Energy equation, conjugate heat transfer, buoyancy and thermal wall functions.
+      status: on main
+      state: ok
+      href: foehncraft/gallery/energy/#cht-turbulent
+      alt: Streamlines and temperature around heat sink fins
+    - key: spray
+      image: spray.jpg
+      name: Sprays
+      text: Lagrangian parcels with breakup and collisions, from engine injectors to spray coolers.
+      status: on main
+      state: ok
+      href: foehncraft/gallery/sprays/
+      alt: Drops of the ECN Spray G injector coloured by speed
+    - key: flame
+      image: flame.jpg
+      name: Species and combustion
+      text: Species transport and reacting flow with GRI-Mech 3.0, from laminar flames to jet flames.
+      status: on main
+      state: ok
+      href: foehncraft/gallery/species/#reacting-flow-cells
+      alt: Temperature and heat release of a jet flame
     - key: radiation
-      text: Monte Carlo radiation, water and steam circuits
-    - key: hardware
-      text: CPUs, NVIDIA GPUs and several MPI ranks
+      image: radiation.jpg
+      name: Radiation
+      text: Monte Carlo radiation between hot gas and cooled walls, with water and steam circuits.
+      status: on main
+      state: ok
+      href: foehncraft/gallery/radiation/#furnace
+      alt: Rays in a box furnace with cooled tubes
+    - key: topology
+      image: topology.jpg
+      name: Optimisation
+      text: Topology search of a pipe bend with a density field. The adjoint is under way.
+      status: first stage
+      state: early
+      href: foehncraft/gallery/immersed/#topology-bend
+      alt: Speed in the final design of a pipe bend
 gallery:
   title: Gallery
   link: all cases

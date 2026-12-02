@@ -529,3 +529,69 @@
   .craft-demo__chat { font-size: 0.7rem; padding: 0.7rem 0.8rem; }
   .craft-demo__steps { font-size: 0.56rem; }
 }
+
+/* Six physics under the hero: picture, sentence, honest status */
+.craft-strip {
+  background: var(--craft-bg);
+  border-bottom: 1px solid var(--craft-line);
+}
+.craft-strip__inner { padding: 2.6rem 0.8rem 1.8rem; box-sizing: border-box; }
+.craft-strip__head { margin-bottom: 1.4rem; max-width: 40rem; }
+.md-typeset .craft-strip__head h2 {
+  margin: 0 0 0.4rem;
+  font-family: var(--craft-font-head);
+  font-weight: 700;
+  font-size: 1.9rem;
+  letter-spacing: -0.02em;
+  color: var(--craft-text);
+}
+.craft-strip__head p { margin: 0; color: var(--craft-text-soft); font-size: 0.9rem; }
+.craft-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.md-typeset a.craft-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--craft-line);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--craft-bg-raised);
+  color: var(--craft-text);
+  transition: border-color 0.15s, transform 0.15s;
+}
+.md-typeset a.craft-card:hover { border-color: var(--craft-accent); transform: translateY(-2px); }
+.craft-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--craft-bg);
+}
+.craft-card__body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.craft-card__top { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.craft-card__top strong { font-family: var(--craft-font-head); font-size: 1.05rem; color: var(--craft-text); }
+.craft-card__body p { margin: 0; font-size: 0.78rem; line-height: 1.55; color: var(--craft-text-soft); }
+.craft-card .craft-status { align-self: auto; white-space: nowrap; }
+.craft-status--ok { color: var(--craft-frame); border-color: var(--craft-frame); }
+.craft-status--early { color: var(--craft-stag); border-color: var(--craft-stag); }
+.craft-strip__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 2rem;
+  margin: 1.2rem 0 0;
+  font-size: 0.62rem;
+  line-height: 1.6;
+  color: var(--craft-text-muted);
+}
+@media screen and (max-width: 59.9844em) {
+  .craft-strip__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 39.9844em) {
+  .craft-strip__grid { grid-template-columns: minmax(0, 1fr); }
+  .craft-strip__inner { padding-top: 1.8rem; }
+}
