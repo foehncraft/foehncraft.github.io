@@ -57,7 +57,7 @@ showcase:
       text: from a CPU and a GPU, more than 99.9 % carried as latent heat
     - value: 25 m/s
       text: vapour speed in a core 1.1 mm high
-    - value: 24 %
+    - value: 22 %
       text: of the capillary limit used by the pressure drops of liquid and vapour
 install:
   comment: install with Kraxn, then check

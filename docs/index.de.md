@@ -57,7 +57,7 @@ showcase:
       text: von CPU und GPU, über 99,9 % als latente Wärme transportiert
     - value: 25 m/s
       text: Dampfgeschwindigkeit in einem 1,1 mm hohen Kern
-    - value: 24 %
+    - value: 22 %
       text: der Kapillargrenze durch die Druckverluste von Flüssigkeit und Dampf genutzt
 install:
   comment: mit Kraxn installieren, dann prüfen
