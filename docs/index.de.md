@@ -45,20 +45,33 @@ demo:
     note: Ein echter Chat mit foehn mcp, nachgespielt. Keine Oberfläche, kein Netz von Hand, keine Falldatei getippt.
     link: Galerie 225
     href: foehncraft/gallery/flow/#curved-blades
-showcase:
-  image: hero/heat-pipe.jpg
-  alt: Schnitt durch ein flaches Kupfer-Wärmerohr über zwei Chips und einem Lamellenpaket. Eine Hälfte zeigt die Dochtoberfläche, rot wo Wasser über den Chips verdampft, blau wo der Dampf über den Lamellen kondensiert. Die andere Hälfte zeigt den Flüssigkeitsdruck im Docht mit Pfeilen der zurückströmenden Flüssigkeit. Stromlinien des Dampfes laufen von den Chips zum kalten Ende
-  credit: flaches Wärmerohr · Kupfer, Wasser · zweilagiger Docht · Querschnitt 4× gegenüber der Länge vergrößert
-  kicker: Phasenwechsel · poröser Docht · gekoppelte Wärmeübertragung
-  title: Im Inneren eines Laptop-Wärmerohrs
-  lead: Zwei Chips heizen ein geschlossenes, 2,5 mm dickes Kupferrohr. Wasser verdampft aus dem Docht, der Dampf strömt zum kalten Ende, kondensiert, und der Docht zieht die Flüssigkeit zurück. Eine Rechnung löst die Wand, beide Dochtlagen, den Dampf und den Phasenwechsel dazwischen. Betriebstemperatur und Druck sind Ergebnisse, keine Eingaben.
-  facts:
-    - value: 40 W
-      text: von CPU und GPU, über 99,9 % als latente Wärme transportiert
-    - value: 25 m/s
-      text: Dampfgeschwindigkeit in einem 1,1 mm hohen Kern
-    - value: 22 %
-      text: der Kapillargrenze durch die Druckverluste von Flüssigkeit und Dampf genutzt
+showcases:
+  - image: hero/heat-pipe.jpg
+    alt: Schnitt durch ein flaches Kupfer-Wärmerohr über zwei Chips und einem Lamellenpaket. Eine Hälfte zeigt die Dochtoberfläche, rot wo Wasser über den Chips verdampft, blau wo der Dampf über den Lamellen kondensiert. Die andere Hälfte zeigt den Flüssigkeitsdruck im Docht mit Pfeilen der zurückströmenden Flüssigkeit. Stromlinien des Dampfes laufen von den Chips zum kalten Ende
+    credit: flaches Wärmerohr · Kupfer, Wasser · zweilagiger Docht · Querschnitt 4× gegenüber der Länge vergrößert
+    kicker: Phasenwechsel · poröser Docht · gekoppelte Wärmeübertragung
+    title: Im Inneren eines Laptop-Wärmerohrs
+    lead: Zwei Chips heizen ein geschlossenes, 2,5 mm dickes Kupferrohr. Wasser verdampft aus dem Docht, der Dampf strömt zum kalten Ende, kondensiert, und der Docht zieht die Flüssigkeit zurück. Eine Rechnung löst die Wand, beide Dochtlagen, den Dampf und den Phasenwechsel dazwischen. Betriebstemperatur und Druck sind Ergebnisse, keine Eingaben.
+    facts:
+      - value: 40 W
+        text: von CPU und GPU, über 99,9 % als latente Wärme transportiert
+      - value: 25 m/s
+        text: Dampfgeschwindigkeit in einem 1,1 mm hohen Kern
+      - value: 22 %
+        text: der Kapillargrenze durch die Druckverluste von Flüssigkeit und Dampf genutzt
+  - image: hero/spray-g.jpg
+    alt: Die acht Strahlen eines Benzininjektors in 3D, aufgeschnitten entlang der Ebene zweier Strahlen. Tropfen als Kugeln, nach ihrem Durchmesser gefärbt, große Flüssigkeitsballen an der Düse, die in eine Wolke kleiner Tropfen zerfallen, mit größeren Tropfen an den Strahlspitzen. Dahinter zeigt die Ebene auf einer Seite den Kraftstoffdampf, auf der anderen das durch Verdunstung gekühlte Gas
+    credit: ECN Spray G · Isooktan, 8 Löcher · 0,4 ms nach Einspritzbeginn · Tropfen größer gezeichnet als in Wirklichkeit
+    kicker: Sprays · Zerfall · Verdunstung · Zweiwege-Kopplung
+    title: Acht Strahlen eines Benzininjektors
+    lead: Isooktan tritt mit 200 bar aus acht Löchern in Stickstoff von 300 °C. Die Flüssigkeit zerfällt in Ballen, die Ballen in Tropfen, die Tropfen stoßen zusammen und verdunsten, und der Dampf kühlt das Gas um die Strahlen. Eine Rechnung des Spray G des Engine Combustion Network, verglichen mit seiner gemessenen Eindringtiefe.
+    facts:
+      - value: 24,2 mm
+        text: Eindringtiefe der Flüssigkeit bei 0,4 ms, gemessen 23,8 mm
+      - value: 11 Millionen
+        text: Tropfen in den acht Strahlen, Sauterdurchmesser 10 µm
+      - value: 141 °C
+        text: kältestes Gas, durch Verdunstung von 300 °C abgekühlt
 install:
   comment: mit Kraxn installieren, dann prüfen
   text: Ein Installer für macOS, Windows und Linux. Kein Rust, kein Python, kein Paketmanager nötig.

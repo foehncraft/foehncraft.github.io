@@ -45,20 +45,33 @@ demo:
     note: A real chat with foehn mcp, replayed. No GUI, no meshing by hand, no case file typed.
     link: gallery 225
     href: foehncraft/gallery/flow/#curved-blades
-showcase:
-  image: hero/heat-pipe.jpg
-  alt: Cutaway of a flattened copper heat pipe above two chips and a fin stack. One half shows the wick surface, red where water evaporates over the chips and blue where the vapour condenses over the fins. The other half shows the liquid pressure in the wick with arrows of the liquid flowing back to the chips. Stream lines of the vapour run from the chips to the cold end
-  credit: flattened heat pipe · copper, water · two-layer wick · section drawn 4× against the length
-  kicker: phase change · porous wick · conjugate heat transfer
-  title: Inside a laptop heat pipe
-  lead: Two chips heat a closed copper pipe 2.5 mm thick. Water evaporates from the wick, the vapour rushes to the cold end, condenses, and the wick pulls the liquid back. One run solves the wall, both wick layers, the vapour and the phase change between them. The operating temperature and pressure are results, not inputs.
-  facts:
-    - value: 40 W
-      text: from a CPU and a GPU, more than 99.9 % carried as latent heat
-    - value: 25 m/s
-      text: vapour speed in a core 1.1 mm high
-    - value: 22 %
-      text: of the capillary limit used by the pressure drops of liquid and vapour
+showcases:
+  - image: hero/heat-pipe.jpg
+    alt: Cutaway of a flattened copper heat pipe above two chips and a fin stack. One half shows the wick surface, red where water evaporates over the chips and blue where the vapour condenses over the fins. The other half shows the liquid pressure in the wick with arrows of the liquid flowing back to the chips. Stream lines of the vapour run from the chips to the cold end
+    credit: flattened heat pipe · copper, water · two-layer wick · section drawn 4× against the length
+    kicker: phase change · porous wick · conjugate heat transfer
+    title: Inside a laptop heat pipe
+    lead: Two chips heat a closed copper pipe 2.5 mm thick. Water evaporates from the wick, the vapour rushes to the cold end, condenses, and the wick pulls the liquid back. One run solves the wall, both wick layers, the vapour and the phase change between them. The operating temperature and pressure are results, not inputs.
+    facts:
+      - value: 40 W
+        text: from a CPU and a GPU, more than 99.9 % carried as latent heat
+      - value: 25 m/s
+        text: vapour speed in a core 1.1 mm high
+      - value: 22 %
+        text: of the capillary limit used by the pressure drops of liquid and vapour
+  - image: hero/spray-g.jpg
+    alt: The eight plumes of a gasoline injector in 3D, cut open along the plane of two plumes. Drops are spheres coloured by their diameter, large blobs at the nozzle breaking up into a cloud of small drops with larger drops at the plume heads. Behind them the plane shows the fuel vapour on one side and the gas cooled by evaporation on the other
+    credit: ECN Spray G · iso-octane, 8 holes · 0.4 ms after the start of injection · drops drawn larger than true
+    kicker: sprays · breakup · evaporation · two-way coupling
+    title: Eight plumes of a gasoline injector
+    lead: Iso-octane leaves eight holes at 200 bar into nitrogen at 300 °C. The liquid strips into blobs, the blobs break into drops, the drops collide and evaporate, and the vapour cools the gas around the plumes. One run of the Engine Combustion Network's Spray G, against its measured penetration.
+    facts:
+      - value: 24.2 mm
+        text: liquid penetration at 0.4 ms, measured 23.8 mm
+      - value: 11 million
+        text: drops in the eight plumes, Sauter mean diameter 10 µm
+      - value: 141 °C
+        text: coldest gas, cooled from 300 °C by evaporation
 install:
   comment: install with Kraxn, then check
   text: One installer for macOS, Windows and Linux. No Rust, no Python, no package manager needed.
