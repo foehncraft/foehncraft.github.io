@@ -68,6 +68,26 @@
     </div>
   </section>
 
+  {#- A showcase picture across the page: one engineering case with what
+      the picture shows. -#}
+  {% set s = m.showcase %}
+  <section class="craft-showcase" aria-labelledby="craft-showcase-title">
+    <div class="md-grid craft-showcase__inner">
+      <div class="craft-showcase__text">
+        <span class="craft-mono craft-accent">{{ s.kicker }}</span>
+        <h2 id="craft-showcase-title">{{ s.title }}</h2>
+        <p>{{ s.lead }}</p>
+      </div>
+      <figure class="craft-showcase__fig">
+        <a href="{{ img }}/{{ s.image }}"><img src="{{ img }}/{{ s.image }}" alt="{{ s.alt }}" loading="lazy" width="1600" height="900"></a>
+        <figcaption class="craft-mono craft-muted">{{ s.credit }}</figcaption>
+      </figure>
+      <ul class="craft-showcase__facts">
+        {% for f in s.facts %}<li><strong>{{ f.value }}</strong> {{ f.text }}</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+
   <section class="craft-band">
     <div class="md-grid craft-band__inner">
       <pre class="craft-terminal"><span class="craft-muted"># {{ m.install.comment }}</span>

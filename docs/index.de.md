@@ -45,6 +45,20 @@ demo:
     note: Ein echter Chat mit foehn mcp, nachgespielt. Keine Oberfläche, kein Netz von Hand, keine Falldatei getippt.
     link: Galerie 225
     href: foehncraft/gallery/flow/#curved-blades
+showcase:
+  image: hero/heat-pipe.jpg
+  alt: Schnitt durch ein flaches Kupfer-Wärmerohr über zwei Chips und einem Lamellenpaket. Eine Hälfte zeigt die Dochtoberfläche, rot wo Wasser über den Chips verdampft, blau wo der Dampf über den Lamellen kondensiert. Die andere Hälfte zeigt den Flüssigkeitsdruck im Docht mit Pfeilen der zurückströmenden Flüssigkeit. Stromlinien des Dampfes laufen von den Chips zum kalten Ende
+  credit: flaches Wärmerohr · Kupfer, Wasser · zweilagiger Docht · Querschnitt 4× gegenüber der Länge vergrößert
+  kicker: Phasenwechsel · poröser Docht · gekoppelte Wärmeübertragung
+  title: Im Inneren eines Laptop-Wärmerohrs
+  lead: Zwei Chips heizen ein geschlossenes, 2,5 mm dickes Kupferrohr. Wasser verdampft aus dem Docht, der Dampf strömt zum kalten Ende, kondensiert, und der Docht zieht die Flüssigkeit zurück. Eine Rechnung löst die Wand, beide Dochtlagen, den Dampf und den Phasenwechsel dazwischen. Betriebstemperatur und Druck sind Ergebnisse, keine Eingaben.
+  facts:
+    - value: 40 W
+      text: von CPU und GPU, über 99,9 % als latente Wärme transportiert
+    - value: 25 m/s
+      text: Dampfgeschwindigkeit in einem 1,1 mm hohen Kern
+    - value: 24 %
+      text: der Kapillargrenze durch die Druckverluste von Flüssigkeit und Dampf genutzt
 install:
   comment: mit Kraxn installieren, dann prüfen
   text: Ein Installer für macOS, Windows und Linux. Kein Rust, kein Python, kein Paketmanager nötig.

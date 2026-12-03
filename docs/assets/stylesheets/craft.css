@@ -529,3 +529,67 @@
   .craft-demo__chat { font-size: 0.7rem; padding: 0.7rem 0.8rem; }
   .craft-demo__steps { font-size: 0.56rem; }
 }
+
+/* Showcase: one engineering picture across the page, its text above and
+   three facts below. */
+.craft-showcase {
+  background: var(--craft-bg);
+  border-bottom: 1px solid var(--craft-line);
+}
+.craft-showcase__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.6rem 0.8rem 2.4rem;
+  box-sizing: border-box;
+}
+.craft-showcase__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  max-width: 46rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--craft-text-soft);
+}
+.craft-showcase__text .craft-mono { font-size: 0.65rem; }
+.craft-showcase__text h2 {
+  margin: 0;
+  font-family: var(--craft-font-head);
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--craft-text);
+}
+.craft-showcase__text p { margin: 0; }
+.craft-showcase__fig { margin: 0; }
+.craft-showcase__fig img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--craft-line);
+  border-radius: 6px;
+}
+.craft-showcase__fig figcaption { margin-top: 0.5rem; font-size: 0.65rem; }
+.craft-showcase__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--craft-text-soft);
+}
+.craft-showcase__facts strong {
+  display: block;
+  font-family: var(--craft-font-head);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--craft-text);
+}
+@media screen and (max-width: 44.9375em) {
+  .craft-showcase__facts { grid-template-columns: 1fr; }
+}
