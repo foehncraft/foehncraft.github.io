@@ -45,6 +45,20 @@ demo:
     note: A real chat with foehn mcp, replayed. No GUI, no meshing by hand, no case file typed.
     link: gallery 225
     href: foehncraft/gallery/flow/#curved-blades
+showcase:
+  image: hero/heat-pipe.jpg
+  alt: Cutaway of a flattened copper heat pipe above two chips and a fin stack. One half shows the wick surface, red where water evaporates over the chips and blue where the vapour condenses over the fins. The other half shows the liquid pressure in the wick with arrows of the liquid flowing back to the chips. Stream lines of the vapour run from the chips to the cold end
+  credit: flattened heat pipe · copper, water · two-layer wick · section drawn 4× against the length
+  kicker: phase change · porous wick · conjugate heat transfer
+  title: Inside a laptop heat pipe
+  lead: Two chips heat a closed copper pipe 2.5 mm thick. Water evaporates from the wick, the vapour rushes to the cold end, condenses, and the wick pulls the liquid back. One run solves the wall, both wick layers, the vapour and the phase change between them. The operating temperature and pressure are results, not inputs.
+  facts:
+    - value: 40 W
+      text: from a CPU and a GPU, more than 99.9 % carried as latent heat
+    - value: 25 m/s
+      text: vapour speed in a core 1.1 mm high
+    - value: 22 %
+      text: of the capillary limit used by the pressure drops of liquid and vapour
 install:
   comment: install with Kraxn, then check
   text: One installer for macOS, Windows and Linux. No Rust, no Python, no package manager needed.
