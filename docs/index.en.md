@@ -72,6 +72,58 @@ showcases:
         text: drops in the eight plumes, Sauter mean diameter 10 µm
       - value: 141 °C
         text: coldest gas, cooled from 300 °C by evaporation
+  - image: hero/heat-exchanger.jpg
+    alt: Stepped cutaway of a shell and tube heat exchanger on a dark background. In the front half the housing, tubes and the air inlet nozzle are cut on the mid plane and show the air temperature, 300 °C yellow in the inlet nozzle and cooler between the tubes, the water in the tubes near 20 °C in blue and the steel in grey. In the rear half stream lines of the air, coloured by temperature, wind round the baffles to the outlet at about 125 °C
+    credit: shell and tube exchanger · air, water, carbon steel · 478 000 cells · one steady conjugate run
+    kicker: conjugate heat transfer · two fluids · steel
+    title: Hot air, water and steel in one run
+    lead: Hot air enters the shell at 300 °C and winds round three baffles past seven water tubes. The air, the water and every steel part share one mesh, each fluid with its own material and its own operating pressure. The heat the air gives up, the heat lost through the housing and the heat the water takes up come out of the same run.
+    facts:
+      - value: 1.72 kW
+        text: given up by the air, cooled from 300 °C to 124 °C
+      - value: "0.63"
+        text: effectiveness of the air side
+      - value: 6 zones
+        text: of air, water and steel in one mesh, the interfaces found by the solver
+  - image: hero/tube-boiling.jpg
+    alt: Illustration of a heated tube as a glass tube rising to the right, water entering through a grey pipe at the lower left and steam and water leaving at the upper right. The liquid speed on the plane through the axis grows from 1 to 4 m/s, six sections across show the liquid temperature from 193 °C at the inlet to saturation at 284 °C, white steam bubbles appear at the wall after a quarter of the length and fill the upper end of the tube. Blue stream tubes of the water and golden arrows run along the tube, red arrows mark the heat into the wall
+    credit: Bartolomei et al. B-7 · water, 6.8 MPa · radius drawn 20×, bubbles 14× · bubbles drawn where the run has steam
+    kicker: two-fluid model · wall boiling · IAPWS-IF97
+    title: Water boiling in a heated tube
+    lead: Water at 6.8 MPa rises through a 12 mm tube heated over 1.5 m. It starts to boil at the wall while the core is still far below saturation, and the steam spreads to the axis towards the outlet. A two-fluid model with wall boiling after Kurul and Podowski and steam from IAPWS-IF97, against the measured void of Bartolomei et al. (1982).
+    facts:
+      - value: 1.13 MW/m²
+        text: heat flux into the wall
+      - value: 69 %
+        text: steam by volume at the outlet, water in at 193 °C
+      - value: −0.129
+        text: equilibrium quality at the onset of boiling, measured −0.124
+  - image: hero/stirred-tank.jpg
+    alt: Cutaway of a baffled stirred tank. A wedge cut towards the viewer shows the turbulent kinetic energy on its left face and the speed on its right face. At the impeller a window shows the three-blade hydrofoil coloured by pressure, the tip vortex of each blade as an iso-surface of the Q criterion, the sparger ring and the speed in a plane just below the impeller
+    credit: stirred tank T = 1 m · water · 607 000 cells · moving reference frame · demonstration
+    kicker: rotating machinery · moving reference frame · k-ω SST
+    title: Tip vortices in a stirred tank
+    lead: A three-blade hydrofoil turns at 90 rpm in a tank of 1 m with three baffles, a sparger ring and a feed pipe. It pumps the water down and out along the dished base; the water climbs along the wall and returns along the shaft. Power and pumping numbers, and where the tank does not mix, come from one run.
+    facts:
+      - value: "0.30"
+        text: power number
+      - value: "0.45"
+        text: pumping number, downward through the plane below the impeller
+      - value: 13 %
+        text: of the volume moves slower than 5 % of the tip speed
+  - image: hero/furnace.jpg
+    alt: Cutaway of a box furnace on a dark background, the near half taken off at the plane of the flame. The plane shows the gas temperature of the flame from the burner disc. Seven cooled tubes under the roof, the floor and the far walls are coloured by the net radiative flux into them. Paths of energy bundles cross the chamber, cyan from the gas and magenta from the walls, fading as the gas absorbs them; the flue gas opening is outlined on the back wall
+    credit: box furnace 4 × 2 × 2.5 m · flame prescribed, radiation computed · 8 million bundles in one call
+    kicker: radiation · Monte Carlo · participating gas
+    title: Radiation in a furnace
+    lead: A flame burns in a refractory chamber with seven cooled tubes under the roof. Energy bundles leave the gas and the walls, reflect off the walls and fade as the gas absorbs them. The lines are real bundles of the call, and the colours on the walls and tubes are the net flux it computes.
+    facts:
+      - value: 712 kW
+        text: taken up by the cooled tubes
+      - value: 102 kW/m²
+        text: into the tubes, against about 35 kW/m² on average into the floor and side walls
+      - value: 8 million
+        text: energy bundles in one call of the Monte Carlo solver
 install:
   comment: install with Kraxn, then check
   text: One installer for macOS, Windows and Linux. No Rust, no Python, no package manager needed.
