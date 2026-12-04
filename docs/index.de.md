@@ -72,6 +72,58 @@ showcases:
         text: Tropfen in den acht Strahlen, Sauterdurchmesser 10 µm
       - value: 141 °C
         text: kältestes Gas, durch Verdunstung von 300 °C abgekühlt
+  - image: hero/heat-exchanger.jpg
+    alt: Gestufter Schnitt durch einen Rohrbündel-Wärmeübertrager vor dunklem Hintergrund. In der vorderen Hälfte sind Mantel, Rohre und Lufteintrittsstutzen in der Mittelebene aufgeschnitten und zeigen die Lufttemperatur, 300 °C gelb im Eintrittsstutzen und kühler zwischen den Rohren, das Wasser in den Rohren nahe 20 °C in Blau und den Stahl in Grau. In der hinteren Hälfte winden sich nach der Temperatur gefärbte Stromlinien der Luft um die Umlenkbleche zum Austritt bei etwa 125 °C
+    credit: Rohrbündel-Wärmeübertrager · Luft, Wasser, Kohlenstoffstahl · 478 000 Zellen · eine stationäre gekoppelte Rechnung
+    kicker: gekoppelte Wärmeübertragung · zwei Fluide · Stahl
+    title: Heiße Luft, Wasser und Stahl in einer Rechnung
+    lead: Heiße Luft tritt mit 300 °C in den Mantel und windet sich um drei Umlenkbleche an sieben Wasserrohren vorbei. Luft, Wasser und jedes Stahlteil teilen ein Netz, jedes Fluid mit seinem eigenen Stoff und seinem eigenen Betriebsdruck. Die Wärme, die die Luft abgibt, der Verlust über den Mantel und die Wärme, die das Wasser aufnimmt, kommen aus derselben Rechnung.
+    facts:
+      - value: 1,72 kW
+        text: gibt die Luft ab, abgekühlt von 300 °C auf 124 °C
+      - value: 0,63
+        text: Wirkungsgrad der Luftseite
+      - value: 6 Zonen
+        text: aus Luft, Wasser und Stahl in einem Netz, die Grenzflächen findet der Löser selbst
+  - image: hero/tube-boiling.jpg
+    alt: Illustration eines beheizten Rohrs als Glasrohr, das nach rechts ansteigt, Wasser tritt links unten durch ein graues Rohr ein, Dampf und Wasser treten rechts oben aus. Die Flüssigkeitsgeschwindigkeit in der Ebene durch die Achse wächst von 1 auf 4 m/s, sechs Querschnitte zeigen die Flüssigkeitstemperatur von 193 °C am Eintritt bis zur Sättigung bei 284 °C, weiße Dampfblasen erscheinen nach einem Viertel der Länge an der Wand und füllen das obere Ende des Rohrs. Blaue Stromröhren des Wassers und goldene Pfeile laufen entlang des Rohrs, rote Pfeile markieren die Wärme in die Wand
+    credit: Bartolomei et al. B-7 · Wasser, 6,8 MPa · Radius 20×, Blasen 14× vergrößert · Blasen dort gezeichnet, wo die Rechnung Dampf hat
+    kicker: Zwei-Fluid-Modell · Wandsieden · IAPWS-IF97
+    title: Sieden in einem beheizten Rohr
+    lead: Wasser mit 6,8 MPa steigt durch ein 12-mm-Rohr, das auf 1,5 m beheizt wird. Es beginnt an der Wand zu sieden, während der Kern noch weit unter der Sättigung liegt, und der Dampf breitet sich zum Austritt hin bis zur Achse aus. Ein Zwei-Fluid-Modell mit Wandsieden nach Kurul und Podowski und Dampf nach IAPWS-IF97, verglichen mit dem gemessenen Dampfgehalt von Bartolomei et al. (1982).
+    facts:
+      - value: 1,13 MW/m²
+        text: Wärmestromdichte in die Wand
+      - value: 69 %
+        text: Dampf nach Volumen am Austritt, Wasser tritt mit 193 °C ein
+      - value: −0,129
+        text: Gleichgewichts-Dampfgehalt beim Siedebeginn, gemessen −0,124
+  - image: hero/stirred-tank.jpg
+    alt: Schnitt durch einen Rührbehälter mit Strombrechern. Ein zum Betrachter hin ausgeschnittener Keil zeigt auf der linken Fläche die turbulente kinetische Energie und auf der rechten die Geschwindigkeit. Am Rührer zeigt ein Fenster den dreiflügeligen Hydrofoil-Rührer nach dem Druck gefärbt, den Spitzenwirbel jedes Flügels als Isofläche des Q-Kriteriums, den Begasungsring und die Geschwindigkeit in einer Ebene knapp unter dem Rührer
+    credit: Rührbehälter T = 1 m · Wasser · 607 000 Zellen · mitbewegtes Bezugssystem · Demonstration
+    kicker: Rotierende Maschinen · mitbewegtes Bezugssystem · k-ω SST
+    title: Spitzenwirbel in einem Rührbehälter
+    lead: Ein dreiflügeliger Hydrofoil-Rührer dreht mit 90 U/min in einem Behälter von 1 m mit drei Strombrechern, einem Begasungsring und einem Zulaufrohr. Er fördert das Wasser nach unten und außen über den gewölbten Boden; das Wasser steigt an der Wand auf und kehrt entlang der Welle zurück. Leistungs- und Förderkennzahl und wo der Behälter nicht mischt, kommen aus einer Rechnung.
+    facts:
+      - value: 0,30
+        text: Leistungskennzahl
+      - value: 0,45
+        text: Förderkennzahl, abwärts durch die Ebene unter dem Rührer
+      - value: 13 %
+        text: des Volumens bewegt sich langsamer als 5 % der Umfangsgeschwindigkeit
+  - image: hero/furnace.jpg
+    alt: Schnitt durch einen Kastenofen vor dunklem Hintergrund, die vordere Hälfte in der Flammenebene abgenommen. Die Ebene zeigt die Gastemperatur der Flamme vom Brenner aus. Sieben gekühlte Rohre unter der Decke, der Boden und die hinteren Wände sind nach dem Netto-Strahlungswärmestrom in sie gefärbt. Pfade von Energiebündeln kreuzen den Raum, cyan vom Gas und magenta von den Wänden, und verblassen, während das Gas sie absorbiert; die Rauchgasöffnung ist an der Rückwand umrissen
+    credit: Kastenofen 4 × 2 × 2,5 m · Flamme vorgegeben, Strahlung berechnet · 8 Millionen Bündel in einem Aufruf
+    kicker: Strahlung · Monte Carlo · teilnehmendes Gas
+    title: Strahlung in einem Ofen
+    lead: Eine Flamme brennt in einer feuerfest ausgekleideten Kammer mit sieben gekühlten Rohren unter der Decke. Energiebündel verlassen Gas und Wände, werden an den Wänden reflektiert und verblassen, während das Gas sie absorbiert. Die Linien sind echte Bündel des Aufrufs, und die Farben auf Wänden und Rohren sind der Nettowärmestrom, den er berechnet.
+    facts:
+      - value: 712 kW
+        text: nehmen die gekühlten Rohre auf
+      - value: 102 kW/m²
+        text: in die Rohre, gegenüber im Mittel etwa 35 kW/m² in Boden und Seitenwände
+      - value: 8 Millionen
+        text: Energiebündel in einem Aufruf des Monte-Carlo-Lösers
 install:
   comment: mit Kraxn installieren, dann prüfen
   text: Ein Installer für macOS, Windows und Linux. Kein Rust, kein Python, kein Paketmanager nötig.
