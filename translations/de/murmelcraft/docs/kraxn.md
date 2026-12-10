@@ -20,9 +20,11 @@ und die Einrichtung der KI-Assistenten folgen in den nächsten Pull Requests.
 ## Starten {#start-it}
 
 Jedes Release von MurmelCraft, KoflCraft und FoehnCraft enthält Kraxn, eine
-Datei je System: `Kraxn.app` in `kraxn-<v>-macos-universal.dmg`,
-`kraxn-<v>-windows-x86_64.exe` und `kraxn` in
-`kraxn-<v>-linux-x86_64.tar.gz` oder `…-linux-aarch64.tar.gz`. Es braucht
+Datei je System, ohne Version im Namen, damit die Download-Links immer auf
+das neueste Release zeigen (`kraxn --version` und die Release-Notizen nennen
+die Version): `Kraxn.app` in `kraxn-macos-universal.dmg`,
+`kraxn-windows-x86_64.exe` und `kraxn` in
+`kraxn-linux-x86_64.tar.gz` oder `kraxn-linux-aarch64.tar.gz`. Es braucht
 sonst nichts auf dem Rechner: kein Rust, kein Python, keinen Paketmanager
 (Downloads, SHA-256-Prüfungen und das Entpacken sind eingebaut; unter
 Windows ist die C-Laufzeit eingebunden). Wie die Programme ist es nicht
