@@ -467,7 +467,7 @@
   position: relative;
   border-radius: 0.6rem;
   overflow: hidden;
-  background: #060407; /* the black around the vessel in the video */
+  background: var(--craft-bg);
   aspect-ratio: 1000 / 480;
   padding: 0.3rem;
 }
