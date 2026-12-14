@@ -1,5 +1,5 @@
-/* Landing page, chat demo under the hero: a chat types one sentence, the steps tick off, then the
-   result video plays from rest. Starts when it scrolls into view and loops while it is on screen.
+/* Landing page, chat demo under the hero: a chat types one sentence, the steps tick off, and only when
+   the chat and its tools are done does the result video fade in and play. Starts when it scrolls into view and loops while it is on screen.
    Without JavaScript, or with prefers-reduced-motion, the template already
    shows the finished chat and the last frame, so nothing happens here. */
 (function () {
@@ -70,21 +70,21 @@
     for (;;) {
       reset();
       await onScreen();
-      await sleep(700);
+      await sleep(900);
       for (var i = 1; i <= text.length; i++) {
         await onScreen();
         prompt.textContent = text.slice(0, i);
         var ch = text.charAt(i - 1);
-        await sleep(ch === "," || ch === ")" ? 140 : 18 + Math.random() * 22);
+        await sleep(ch === "," || ch === ")" ? 380 : 48 + Math.random() * 34);
       }
-      await sleep(500);
+      await sleep(900);
       for (var k = 0; k < steps.length; k++) {
         await onScreen();
         steps[k].className = "is-busy";
-        await sleep(k === steps.length - 2 ? 1300 : 600);
+        await sleep(k === steps.length - 2 ? 2000 : 1100);
         steps[k].className = "is-done";
       }
-      await sleep(250);
+      await sleep(900);
       await onScreen();
       demo.classList.add("is-result");
       await playToEnd();
