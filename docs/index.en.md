@@ -85,6 +85,19 @@ showcases:
         text: effectiveness of the air side
       - value: 6 zones
         text: of air, water and steel in one mesh, the interfaces found by the solver
+  - image: hero/sugar-dryer-cooler.jpg
+    alt: Cutaway of a fluid bed dryer-cooler for sugar 1.6 m long, 45 s after wet crystals were put in. Below the bed, red arrows bring hot air at 80 °C into the dryer chamber and blue arrows cool air at 20 °C into the cooler chamber. The near half of the dryer bed is coloured by the moisture of the crystals, dry below the drying front and wet above it, with enlarged crystals on its surface; the far half shows the sugar temperature, about 50 °C at the top and cold at the bottom of the cooler. Stream lines of the moist air rise from the bed into the two hoods and their exhausts
+    credit: fluid bed dryer-cooler · sugar crystals, humid air · 56 880 cells · 45 s after the start · demonstration
+    kicker: porous bed · moisture · two temperatures
+    title: Drying sugar in a fluid bed
+    lead: Sugar leaves the centrifuges with a film of syrup on every crystal, about 1 % water. Hot air at 80 °C dries it in the first part of the machine, cool air at 20 °C cools it in the second. One run solves the air and the bed of crystals, each with its own temperature, and shows where the water goes and where the heat for it comes from in the first minute.
+    facts:
+      - value: 0.50 %
+        text: mean moisture after 45 s, from 1 % at the start; the drying front is half way up the bed
+      - value: 82 %
+        text: relative humidity of the air leaving the bed at about 50 °C
+      - value: 23 min
+        text: for the first minute of the batch on four CPU cores
   - image: hero/tube-boiling.jpg
     alt: Illustration of a heated tube as a glass tube rising to the right, water entering through a grey pipe at the lower left and steam and water leaving at the upper right. The liquid speed on the plane through the axis grows from 1 to 4 m/s, six sections across show the liquid temperature from 193 °C at the inlet to saturation at 284 °C, white steam bubbles appear at the wall after a quarter of the length and fill the upper end of the tube. Blue stream tubes of the water and golden arrows run along the tube, red arrows mark the heat into the wall
     credit: Bartolomei et al. B-7 · water, 6.8 MPa · radius drawn 20×, bubbles 14× · bubbles drawn where the run has steam

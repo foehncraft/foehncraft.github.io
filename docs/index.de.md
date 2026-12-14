@@ -85,6 +85,19 @@ showcases:
         text: Wirkungsgrad der Luftseite
       - value: 6 Zonen
         text: aus Luft, Wasser und Stahl in einem Netz, die Grenzflächen findet der Löser selbst
+  - image: hero/sugar-dryer-cooler.jpg
+    alt: Schnitt durch einen Wirbelschicht-Trockner-Kühler für Zucker, 1,6 m lang, 45 s nachdem feuchte Kristalle eingefüllt wurden. Unter dem Bett bringen rote Pfeile heiße Luft mit 80 °C in die Trocknerkammer und blaue Pfeile kühle Luft mit 20 °C in die Kühlerkammer. Die vordere Hälfte des Trocknerbetts ist nach der Feuchte der Kristalle gefärbt, trocken unter der Trocknungsfront und feucht darüber, mit vergrößerten Kristallen an der Oberfläche; die hintere Hälfte zeigt die Zuckertemperatur, etwa 50 °C oben und kalt am Boden des Kühlers. Stromlinien der feuchten Luft steigen aus dem Bett in die beiden Hauben und ihre Abzüge
+    credit: Wirbelschicht-Trockner-Kühler · Zuckerkristalle, feuchte Luft · 56 880 Zellen · 45 s nach dem Start · Demonstration
+    kicker: poröses Bett · Feuchte · zwei Temperaturen
+    title: Zucker trocknen in der Wirbelschicht
+    lead: Zucker verlässt die Zentrifugen mit einem Sirupfilm auf jedem Kristall, etwa 1 % Wasser. Heiße Luft mit 80 °C trocknet ihn im ersten Teil der Maschine, kühle Luft mit 20 °C kühlt ihn im zweiten. Eine Rechnung löst die Luft und das Kristallbett, jedes mit seiner eigenen Temperatur, und zeigt, wohin das Wasser geht und woher die Wärme dafür kommt, in der ersten Minute.
+    facts:
+      - value: 0,50 %
+        text: mittlere Feuchte nach 45 s, von 1 % beim Start; die Trocknungsfront steht auf halber Höhe des Betts
+      - value: 82 %
+        text: relative Feuchte der Luft, die das Bett mit etwa 50 °C verlässt
+      - value: 23 min
+        text: für die erste Minute der Charge auf vier CPU-Kernen
   - image: hero/tube-boiling.jpg
     alt: Illustration eines beheizten Rohrs als Glasrohr, das nach rechts ansteigt, Wasser tritt links unten durch ein graues Rohr ein, Dampf und Wasser treten rechts oben aus. Die Flüssigkeitsgeschwindigkeit in der Ebene durch die Achse wächst von 1 auf 4 m/s, sechs Querschnitte zeigen die Flüssigkeitstemperatur von 193 °C am Eintritt bis zur Sättigung bei 284 °C, weiße Dampfblasen erscheinen nach einem Viertel der Länge an der Wand und füllen das obere Ende des Rohrs. Blaue Stromröhren des Wassers und goldene Pfeile laufen entlang des Rohrs, rote Pfeile markieren die Wärme in die Wand
     credit: Bartolomei et al. B-7 · Wasser, 6,8 MPa · Radius 20×, Blasen 14× vergrößert · Blasen dort gezeichnet, wo die Rechnung Dampf hat
