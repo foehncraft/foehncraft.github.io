@@ -511,11 +511,10 @@
 }
 @keyframes craft-spin { to { transform: rotate(360deg); } }
 .craft-demo.is-live .craft-demo__video {
-  opacity: 0.45;
-  filter: saturate(0.4);
-  transition: opacity 0.8s, filter 0.8s;
+  opacity: 0;
+  transition: opacity 0.9s;
 }
-.craft-demo.is-live.is-result .craft-demo__video { opacity: 1; filter: none; }
+.craft-demo.is-live.is-result .craft-demo__video { opacity: 1; }
 .craft-demo.is-live .craft-demo__chat { transition: opacity 0.6s; }
 .craft-demo.is-live.is-fading .craft-demo__chat,
 .craft-demo.is-live.is-fading .craft-demo__video { opacity: 0.25; }
@@ -593,3 +592,4 @@
 @media screen and (max-width: 44.9375em) {
   .craft-showcase__facts { grid-template-columns: 1fr; }
 }
+.craft-demo.is-live .craft-demo__result { border: 1px solid var(--craft-line); }
