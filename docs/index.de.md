@@ -6,9 +6,10 @@ hide:
   - toc
   - footer
 hero:
-  image: hero/spray-g-t0400.jpg
-  alt: Die Strahlen des ECN-Spray-G-Injektors bei 0,4 ms, Tropfen als Kugeln, nach Durchmesser skaliert und nach Geschwindigkeit eingefärbt
-  credit: ECN Spray G · t = 0,400 ms
+  image: hero/container.jpg
+  video: hero/container.mp4
+  alt: Gerendertes Video eines aufgeschnittenen Stahlcontainers – eine Wasserstoffflamme wächst an vier Frachtstapeln vorbei, geht in eine Detonation über, und eine Entlastungsplatte auf vier Schraubenfedern hebt vom Dach ab
+  credit: Wasserstoff in einem beladenen Container · eine Demonstration, keine validierte Explosion
   kicker: v1.4.0 · rust · gpu · mit
   title: CFD in Industriequalität.
   title_muted: Open Source.

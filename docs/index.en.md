@@ -6,9 +6,10 @@ hide:
   - toc
   - footer
 hero:
-  image: hero/spray-g-t0400.jpg
-  alt: The plumes of the ECN Spray G injector at 0.4 ms, drops as spheres sized by diameter and coloured by speed
-  credit: ECN Spray G · t = 0.400 ms
+  image: hero/container.jpg
+  video: hero/container.mp4
+  alt: Rendered video of a steel container cut open – a hydrogen flame grows past four stacks of cargo, turns into a detonation, and a relief plate on four coil springs lifts off the roof
+  credit: hydrogen in a loaded container · a demonstration, not a validated blast
   kicker: v1.4.0 · rust · gpu · mit
   title: Industry-strength CFD.
   title_muted: Open source.
