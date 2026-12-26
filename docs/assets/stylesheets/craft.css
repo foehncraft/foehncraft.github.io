@@ -104,6 +104,35 @@
   height: 100%;
   object-fit: cover;
 }
+/* A video hero is framed with its subject in the right half: on wide screens it
+   keeps its whole picture beside the panel, on narrower ones it sits above it. */
+.craft-hero:has(video.craft-hero__media) { background: #05070a; }
+video.craft-hero__media {
+  left: auto;
+  width: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-position: right center;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%);
+  mask-image: linear-gradient(to right, transparent, #000 18%);
+}
+.craft-hero:has(video.craft-hero__media) .craft-hero__panel { max-width: 28rem; }
+@media screen and (max-width: 79.9375em) {
+  .craft-hero:has(video.craft-hero__media) { display: block; min-height: 0; }
+  video.craft-hero__media {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .craft-hero:has(video.craft-hero__media) .craft-hero__inner { padding-top: 0.8rem; }
+  .craft-hero:has(video.craft-hero__media) .craft-hero__panel { max-width: 32rem; }
+}
+@media screen and (max-width: 44.9375em) {
+  video.craft-hero__media { aspect-ratio: 4 / 3; object-fit: cover; }
+}
 .craft-hero__inner {
   position: relative;
   width: 100%;
