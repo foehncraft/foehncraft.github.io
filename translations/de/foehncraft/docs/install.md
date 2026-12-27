@@ -1,10 +1,11 @@
 ---
-source_sha256: e1d2aeea7fce1375a5e9ff9692ff9f06b2a36fda2425cb0b88f8f894bfcdb212
+source_sha256: d93a5a7cd2538ca0268f81e348a8e38ad8fcdd21e8abea953c3cc599a73f76b2
 ---
 # Installieren und aktualisieren {#install-and-update}
 
 Jedes Release seit 1.2.0 enthält fertige Programme für Linux, macOS und
-Windows mit `SHA256SUMS.txt` (README, „Download a release"); der Bau aus dem
+Windows mit `SHA256SUMS.txt` (README, „Download a release"; am schnellsten geht es mit dem Installer Kraxn,
+[Schnellinstallation mit Kraxn](../README.md#quick-install-with-kraxn)); der Bau aus dem
 Quelltext, wie auf dieser Seite, liefert das neueste `main`, MPI und das
 GPU-Backend. Für eine Installation durch einen Administrator unter `/opt`,
 die alle Benutzer teilen, mit mehreren Versionen nebeneinander, siehe
@@ -33,7 +34,8 @@ Inhalt: [Was du brauchst](#what-you-need) ·
 | Python 3.11 oder neuer (3.12 in der CI) | das Python-Paket, die Netz-Beispielskripte, Diagramme und Studien | für Skripte |
 | Gmsh-Python-Modul (`pip install gmsh`) | die Netzskripte in `examples/meshes/`, `examples/applications/*/mesh.py` und einige Studien | für diese Skripte |
 | Open MPI und libclang | Läufe auf mehreren MPI-Rängen (`--features mpi`) | optional |
-| NVIDIA-Treiber | das GPU-Backend (`--features cuda`; kein CUDA-Toolkit nötig) | optional |
+| NVIDIA-Treiber | das NVIDIA-GPU-Backend (`--features cuda`; kein CUDA-Toolkit nötig) | optional |
+| ROCm 6.2 oder neuer (Linux) oder das HIP SDK (Windows) | das AMD-GPU-Backend (`--features hip`; nur zur Laufzeit, der Bau braucht keines von beiden) | optional |
 
 Du brauchst **kein** HDF5, METIS oder das Gmsh-Programm im System:
 Foehncraft baut HDF5 und METIS selbst (dafür ist CMake da) und liest
@@ -160,7 +162,7 @@ Auf allen drei Systemen, in einem Terminal (unter Windows PowerShell):
 ```
 git clone https://github.com/chiefenne/Foehncraft.git
 cd Foehncraft
-git checkout v1.4.0          # optional: das Release statt main
+git checkout v2.0.0          # optional: das Release statt main
 cargo build --release --locked -p foehncraft-cli
 target/release/foehn info
 ```
@@ -262,7 +264,31 @@ braucht zur Laufzeit einen NVIDIA-Treiber und zum Bauen kein CUDA-Toolkit.
 Die GPU-Kernel selbst brauchen Nightly-Rust (siehe `gpu/ptx-kernels`); die
 Colab-Notebooks in `tools/` zeigen eine funktionierende Einrichtung.
 
+**AMD-GPU** (L16): `cargo build --release --locked -p foehncraft-cli --features hip`
+braucht zum Bauen kein ROCm; ein Lauf lädt die HIP-Laufzeit (`libamdhip64`)
+von ROCm 6.2 oder neuer unter Linux oder des HIP SDK unter Windows. Baue
+die Kernel mit `python3 gpu/ptx-kernels/build.py --amd` (Nightly-Rust, etwa
+40 s je GPU-Familie) und starte mit `--backend hip`; beide Features können
+in einem Build stecken. ROCm unterstützt Instinct-Karten und neuere
+Radeon-Karten; `rocminfo | grep gfx` nennt die Architektur deiner GPU. Für
+macOS gibt es kein ROCm, eine AMD-GPU in einem Mac ist also nicht nutzbar
+([Rezept](recipes/gpu.md#amd-gpu)).
+
 ## Gemeinsame Installation unter Linux {#shared-install-on-linux}
+
+Seit Dezember 2026 ist der Standard der gemeinsame Ordner
+`/opt/foehncraft/Foehncraft` (die drei Programme nebeneinander unter
+`/opt/foehncraft`, wie bei der Systeminstallation von Kraxn). Eine frühere
+Installation unter `/opt/Foehncraft` funktioniert weiter: Gib
+`--prefix /opt/Foehncraft` an, um dort Versionen hinzuzufügen oder zu
+wechseln.
+
+Wer die Installation lesen darf: Das Skript setzt die Rechte selbst, deine
+`umask` (etwa 0007) spielt also keine Rolle. Standard: Ordner 755, Dateien
+644, Programme 755. `--group cfd` beschränkt sie auf eine Gruppe (750/640,
+Eigentümer `cfd`); `--dir-mode` und `--file-mode` setzen eigene oktale
+Rechte. Rechte, mit denen jeder Benutzer schreiben könnte, und Rechte, die
+dich aussperren, werden abgelehnt.
 
 Für einen Rechner (oder eine Gruppe von Rechnern, die denselben Ordner
 einbinden), auf dem ein Administrator Foehncraft einmal als root installiert
@@ -271,7 +297,7 @@ kommerziellen Code unter `/opt/<Hersteller>/<Release>/`. Mehrere Versionen
 bleiben nebeneinander installiert, und jeder Benutzer wählt eine.
 
 ```
-/opt/Foehncraft/
+/opt/foehncraft/Foehncraft/
   1.2.0/bin/foehn            das Programm
   1.2.0/venv/                Python mit gmsh, numpy, matplotlib, h5py
   1.2.0/src/                 der Quellbaum von v1.2.0 (examples/, tools/), optional
@@ -312,7 +338,7 @@ bash install-shared.sh --version 1.2.0 --with-source   # ein bestimmtes Release,
 ```
 
 Was es tut (das neueste Release, außer bei `--version`; Präfix
-`/opt/Foehncraft`, außer bei `--prefix`):
+`/opt/foehncraft/Foehncraft`, außer bei `--prefix`):
 
 1. lädt `foehncraft-<version>-linux-<x86_64|aarch64>.tar.gz` (für diesen
    Rechner) und `SHA256SUMS.txt` vom Release herunter, prüft die
@@ -332,7 +358,7 @@ Was es tut (das neueste Release, außer bei `--version`; Präfix
    alte), macht alles für alle Benutzer lesbar und führt `foehn info` aus.
 
 `--no-system-deps` lässt apt und dnf in Ruhe und gibt nur aus, was fehlt.
-Die Release-Programme sind für x86-64 gebaut und, ab dem nächsten Release,
+Die Release-Programme sind für x86-64 gebaut und, ab v1.4.0,
 für aarch64 (64-Bit-ARM), und brauchen glibc 2.28 oder neuer (RHEL, Rocky
 und Alma 8 und 9, Debian 11 bis 13, Ubuntu 20.04 und neuer); v1.2.0 selbst
 braucht noch glibc 2.39 (Debian 13, Ubuntu 24.04). Baue auf älteren
@@ -347,13 +373,13 @@ kein pip. Von Hand:
 
 ```
 apt install python3-venv libglu1-mesa libxcursor1 libxft2 libxinerama1 libgomp1
-python3 -m venv /opt/Foehncraft/1.2.0/venv
-/opt/Foehncraft/1.2.0/venv/bin/pip install gmsh numpy matplotlib h5py
+python3 -m venv /opt/foehncraft/Foehncraft/1.2.0/venv
+/opt/foehncraft/Foehncraft/1.2.0/venv/bin/pip install gmsh numpy matplotlib h5py
 ```
 
 `env.sh` setzt `venv/bin` in den `PATH`, `python3` ist dann dieses Python,
 mit den Modulen. Weitere Pakete, die einzelne Skripte nennen (`scipy`,
-`pyvista` ...): `/opt/Foehncraft/1.2.0/venv/bin/pip install scipy`.
+`pyvista` ...): `/opt/foehncraft/Foehncraft/1.2.0/venv/bin/pip install scipy`.
 
 **Die Pakete der Distribution** (`--python system`), wenn pip auf dem
 Rechner nicht erlaubt ist; die Module gehören dann zum `python3` des
@@ -388,16 +414,16 @@ bash install-shared.sh --version 1.2.0 --build --install-rust --native
 ```
 
 - `--build` klont den Tag nach `<version>/src/` und führt
-  `cargo install --locked --root /opt/Foehncraft/<version>` für `foehn`
+  `cargo install --locked --root /opt/foehncraft/Foehncraft/<version>` für `foehn`
   aus; mit `--python venv` installiert es auch das
   [Python-Paket](recipes/python.md#python-api) (`pip install ./python`,
   das das Rust-Modul baut) in das venv. Die Build-Dateien liegen in einem
   temporären Ordner, der am Ende entfernt wird.
-- `--install-rust` installiert Rust systemweit nach `/opt/Foehncraft/rust`
+- `--install-rust` installiert Rust systemweit nach `/opt/foehncraft/Foehncraft/rust`
   (`RUSTUP_HOME` und `CARGO_HOME` dort, für alle lesbar), wenn kein `cargo`
   im `PATH` ist. Ein späteres `--build` verwendet es wieder; aktualisiere
   es mit
-  `RUSTUP_HOME=/opt/Foehncraft/rust/rustup CARGO_HOME=/opt/Foehncraft/rust/cargo /opt/Foehncraft/rust/cargo/bin/rustup update stable`.
+  `RUSTUP_HOME=/opt/foehncraft/Foehncraft/rust/rustup CARGO_HOME=/opt/foehncraft/Foehncraft/rust/cargo /opt/foehncraft/Foehncraft/rust/cargo/bin/rustup update stable`.
   Benutzer brauchen es nie: Die Programme brauchen zum Laufen kein Rust.
 - `--native` optimiert für die CPU des Build-Rechners
   (`-C target-cpu=native`); die Programme können dann auf einer anderen CPU
@@ -416,7 +442,7 @@ Jede Version ist ein eigener Ordner; die Installation einer ändert nie eine
 andere. Benutzer wechseln in ihrer Shell:
 
 ```
-source /opt/Foehncraft/use.sh       # einmal je Shell, oder beim Login, siehe unten
+source /opt/foehncraft/Foehncraft/use.sh       # einmal je Shell, oder beim Login, siehe unten
 foehncraft-use                      # listet: 1.1.0, 1.2.0 (default) (active)
 foehncraft-use 1.1.0                # diese Shell läuft jetzt mit 1.1.0
 foehncraft-use default              # zurück zur Standardversion
@@ -425,28 +451,28 @@ foehncraft-use default              # zurück zur Standardversion
 Mit Environment Modules oder Lmod:
 
 ```
-module use /opt/Foehncraft/modulefiles
+module use /opt/foehncraft/Foehncraft/modulefiles
 module avail foehncraft
 module load foehncraft/1.1.0        # oder: module load foehncraft (die Standardversion)
 module switch foehncraft/1.2.0
 ```
 
-csh und tcsh: `source /opt/Foehncraft/1.1.0/env.csh`. In einem Skript oder
-einem Batch-Job legt `source /opt/Foehncraft/1.1.0/env.sh` (oder der
-direkte Aufruf von `/opt/Foehncraft/1.1.0/bin/foehn`) die Version für diesen
+csh und tcsh: `source /opt/foehncraft/Foehncraft/1.1.0/env.csh`. In einem Skript oder
+einem Batch-Job legt `source /opt/foehncraft/Foehncraft/1.1.0/env.sh` (oder der
+direkte Aufruf von `/opt/foehncraft/Foehncraft/1.1.0/bin/foehn`) die Version für diesen
 Job fest.
 
 Der Administrator, als root:
 
 ```
-ln -s /opt/Foehncraft/use.sh /etc/profile.d/foehncraft.sh   # Standardversion bei jedem Login an
+ln -s /opt/foehncraft/Foehncraft/use.sh /etc/profile.d/foehncraft.sh   # Standardversion bei jedem Login an
 bash install-shared.sh --list                                # installierte Versionen
 bash install-shared.sh --activate 1.1.0                      # 1.1.0 zur Standardversion machen
 ```
 
 Eine Version wird entfernt, indem man ihren Ordner und ihre Modul-Datei
-löscht (`/opt/Foehncraft/1.1.0`,
-`/opt/Foehncraft/modulefiles/foehncraft/1.1.0`); setze die Standardversion
+löscht (`/opt/foehncraft/Foehncraft/1.1.0`,
+`/opt/foehncraft/Foehncraft/modulefiles/foehncraft/1.1.0`); setze die Standardversion
 vorher auf eine andere, wenn sie dorthin zeigte.
 
 ## Die Installation prüfen {#check-the-installation}
@@ -494,4 +520,4 @@ Nach einem Update:
 | `OSError: libGLU.so.1` bei `import gmsh` | Die Linux-Bibliotheken aus dem Gmsh-Abschnitt oben. |
 | `error: externally-managed-environment` bei `pip install` | pip in das System-Python (PEP 668): nimm die virtuelle Umgebung von oben, oder für alle Benutzer [ein venv je Version](#python-for-a-shared-install); nie `--break-system-packages`. |
 | `rustc` oder `cargo` für einen Benutzer nicht gefunden, nachdem Rust als root installiert wurde | rustup installiert nur für einen Benutzer: installiere es als dieser Benutzer, oder siehe [Aus dem Quelltext nach /opt bauen](#build-from-source-into-opt). |
-| `version 'GLIBC_2.39' not found` beim Start eines Release-Programms | Das Linux ist älter als der Build dieses Releases: ein neueres Release (glibc 2.28 ab dem nächsten Release), oder [aus dem Quelltext bauen](#build-from-source-into-opt). |
+| `version 'GLIBC_2.39' not found` beim Start eines Release-Programms | Das Linux ist älter als der Build dieses Releases: ein neueres Release (jedes Release nach v1.2.0 braucht glibc 2.28 oder neuer), oder [aus dem Quelltext bauen](#build-from-source-into-opt). |

@@ -29,6 +29,7 @@ sections:
     nav:
       - Overview: index.md
       - Get started:
+          - quickstart.md
           - install.md
           - tutorial.md
           - features.md
@@ -75,9 +76,11 @@ sections:
       - docs/release.md
       - docs/pitfalls.md
       - docs/analytic-development.md
+      - docs/exchange.md
     nav:
       - Overview: index.md
       - Get started:
+          - quickstart.md
           - install.md
           - mesh.md
           - status.md
@@ -90,7 +93,12 @@ sections:
           - recipes.md
           - recipes/*
       - Guides:
+          - meshing-guide.md
           - block-mesher.md
+          - rough-blocking-test.md
+          - feature-lines.md
+          - porous.md
+          - motion-bundle.md
           - nonconvex-duct.md
           - m2-stl.md
           - m1-usage.md
@@ -110,14 +118,29 @@ sections:
     exclude:
       - docs/release.md
       - docs/pitfalls.md
+      - docs/requirements.md
+      - docs/prepare-for-meshing.md
+      - docs/heal-and-problem-zones.md
+      - docs/heal-crate-needs.md
+      - docs/step-without-tessellation.md
     nav:
       - Overview: index.md
       - Get started:
+          - quickstart.md
           - install.md
+          - features.md
+          - agents.md
+          - chat.md
           - chats.md
           - mcp.md
+      - Gallery: gallery.md
+      - Recipes:
+          - recipes.md
+          - recipes/*
       - Guides:
+          - guide.md
           - post-processing.md
+          - blocking-tutorial.md
           - export.md
           - patches.md
           - surface-file.md

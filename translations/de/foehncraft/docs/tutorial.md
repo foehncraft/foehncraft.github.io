@@ -1,11 +1,12 @@
 ---
-source_sha256: 7c051b43b21b108166e321b12a0f67cb40807ba723179b911999848bf901d937
+source_sha256: 53eb8fe24580a25cd9a95df0d5424c847c78bddd43855ab30cabaaf28c25a1d8
 ---
 # Tutorial: dein erstes Netz {#tutorial-your-first-mesh}
 
 Das dauert etwa zehn Minuten. Du baust Foehncraft, erzeugst ein kleines
 polyedrisches Netz, prüfst es, zerlegst es in Teile und siehst es dir in
-ParaView an. Das ist der kürzeste Weg durch den Code; die
+ParaView an. (Um eine Strömung zu rechnen, von der STL-Datei bis zum Bild,
+nimm den [Schnellstart](quickstart.md).) Das ist der kürzeste Weg durch den Code; die
 [Beispielgalerie](gallery.md) zeigt die Ergebnisse, und die
 [Rezepte](recipes.md) beschreiben die übrigen Aufgaben.
 

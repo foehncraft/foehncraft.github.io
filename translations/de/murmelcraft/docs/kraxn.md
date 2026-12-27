@@ -1,5 +1,5 @@
 ---
-source_sha256: d1ac4be3014061cb0afab5d5b39215edaf25a5e4af3fea77db191debec369e9c
+source_sha256: b2a5ffd33e7fbd29543e81212a6d4f1a622fec09d84dd1950c5838b1bd354f08
 ---
 # Kraxn, der Installer {#kraxn-the-installer}
 
@@ -9,9 +9,12 @@ GitHub-Releases oder aus einem Ordner heruntergeladener Dateien, mit
 mehreren Versionen nebeneinander. *Kraxn* ist tirolerisch für das
 Tragegestell auf dem Rücken: Es trägt die drei den Berg hinauf.
 
-![Kraxn 0.1.0, der Startbildschirm „Install the family" im dunklen Design](images/kraxn-installer-home.png)
+![Kraxn 0.2.0, der Startbildschirm „Install the family" im dunklen Design](images/kraxn-installer-home.png)
 
-*Kraxn 0.1.0 unter macOS, dunkles Design: Der Startbildschirm listet die drei Programme mit Schaltflächen zum Installieren oder Aktualisieren und zum Verwalten des Installierten.*
+*Kraxn 0.2.0 unter macOS, dunkles Design: Der Startbildschirm listet die drei Programme mit Schaltflächen zum Installieren oder Aktualisieren und zum Verwalten des Installierten.*
+
+> **Kraxn herunterladen, neuestes Release:** [macOS](https://github.com/chiefenne/MurmelCraft/releases/latest/download/kraxn-macos-universal.dmg) · [Windows](https://github.com/chiefenne/MurmelCraft/releases/latest/download/kraxn-windows-x86_64.exe) · [Linux x86-64](https://github.com/chiefenne/MurmelCraft/releases/latest/download/kraxn-linux-x86_64.tar.gz) · [Linux ARM](https://github.com/chiefenne/MurmelCraft/releases/latest/download/kraxn-linux-aarch64.tar.gz)  
+> macOS 11 oder neuer (Apple Silicon und Intel), Windows 10 oder 11, Linux mit glibc 2.28 oder neuer. Alle Dateien und Prüfsummen: [Releases](https://github.com/chiefenne/MurmelCraft/releases/latest).
 
 Diese Seite beschreibt den Kern, das Fenster, den Textmodus, Builds aus dem
 Quelltext, Menüeinträge und Dateitypen. Python und Gmsh, ffmpeg, Beispiele
@@ -27,11 +30,17 @@ die Version): `Kraxn.app` in `kraxn-macos-universal.dmg`,
 `kraxn-linux-x86_64.tar.gz` oder `kraxn-linux-aarch64.tar.gz`. Es braucht
 sonst nichts auf dem Rechner: kein Rust, kein Python, keinen Paketmanager
 (Downloads, SHA-256-Prüfungen und das Entpacken sind eingebaut; unter
-Windows ist die C-Laufzeit eingebunden). Wie die Programme ist es nicht
-signiert: macOS fragt vor dem ersten Start einmal nach (Systemeinstellungen
-▸ Datenschutz & Sicherheit ▸ **Dennoch öffnen**, oder
-`xattr -dr com.apple.quarantine /Applications/Kraxn.app`), Windows
-SmartScreen unter **Weitere Informationen** ▸ **Trotzdem ausführen**. Die
+Windows ist die C-Laufzeit eingebunden). Ab v0.9.2 ist
+die Mac-App mit einer Apple Developer ID signiert und von Apple notarisiert,
+sie öffnet sich also mit einem normalen Doppelklick. Kraxn 0.2.0 aus v0.9.1
+und ältere sind nicht signiert: macOS fragt vor dem ersten Start einmal nach
+(erste Möglichkeit: Systemeinstellungen ▸ Datenschutz & Sicherheit ▸
+Sicherheit ▸ **Dennoch öffnen**, wie Apple es in
+[Mac-App eines unbekannten Entwicklers öffnen](https://support.apple.com/guide/mac-help/mh40616/mac)
+beschreibt; zweite Möglichkeit:
+`xattr -dr com.apple.quarantine /Applications/Kraxn.app` im Terminal).
+Unter Windows ist Kraxn nicht signiert: SmartScreen lässt es unter
+**Weitere Informationen** ▸ **Trotzdem ausführen** durch. Die
 Programme, die Kraxn installiert, lädt Kraxn selbst herunter, nicht ein
 Browser, deshalb fragt macOS dafür nicht erneut.
 
@@ -82,12 +91,37 @@ Installation startet er den Check jedes Produkts (`murmel help`,
 
 | System | Für dich | Für alle Benutzer |
 |---|---|---|
-| macOS, Linux | `~/.local/opt/<Title>/<version>`, Links in `~/.local/bin` | `/opt/<Title>/<version>`, Links in `/usr/local/bin` |
+| macOS | `~/.local/opt/<Title>/<version>`, Links in `~/.local/bin` | `/opt/<Title>/<version>`, Links in `/usr/local/bin` |
+| Linux | `~/.local/opt/<Title>/<version>`, Links in `~/.local/bin` | `/opt/foehncraft/<Title>/<version>`, Links in `/usr/local/bin` |
 | Windows | `%LOCALAPPDATA%\Programs\Kraxn\<Title>\<version>`, Links in `...\Kraxn\bin` | `%ProgramFiles%\Kraxn\<Title>\<version>`, Links in `...\Kraxn\bin` |
 
 `<Title>` ist `MurmelCraft`, `KoflCraft` oder `Foehncraft`. Ein anderer
 Stamm (`prefix` in einem Plan, oder die Ordnerfrage) legt alles darunter
-ab, mit den Links in `<prefix>/bin`.
+ab, mit den Links in `<prefix>/bin`. Unter Linux ist der Systemordner der
+gemeinsame Ordner `/opt/foehncraft`, derselbe, den `tools/install-shared.sh`
+verwendet; frühere Installationen unter `/opt/<Title>` werden weiterhin
+gefunden, aufgelistet, aktualisiert und entfernt.
+
+## Wer die Installation lesen darf (macOS und Linux) {#who-may-read-the-install-macos-and-linux}
+
+Kraxn setzt die Rechte selbst, deine `umask` (etwa 0007) entscheidet also
+nie darüber, und die von root auch nicht. Standardmäßig darf jeder Benutzer
+lesen und ausführen: Ordner und Programme 755, Dateien 644, bei einer
+Systeminstallation auch `/opt/foehncraft` und die Produktordner.
+
+| Auswahl (Fenster, Textmodus) | Plan | Rechte |
+|---|---|---|
+| Every user (alle Benutzer) | `permissions = "everyone"` (Standard) | 755 / 644 |
+| One group (eine Gruppe) | `permissions = "group"`, `group = "cfd"` | 750 / 640, Eigentümer ist die Gruppe |
+| My own modes (eigene Rechte) | `permissions = "custom"`, `dir_mode = "0750"`, `file_mode = "0640"` | deine (oktal) |
+
+`dir_mode` und `file_mode` ändern auch die Rechte der Gruppenauswahl, und
+`group` passt zu `custom`. Programme bekommen die Ausführungsrechte, die zu
+den Leserechten von `file_mode` passen. Kraxn lehnt Rechte ab, mit denen
+jeder Benutzer schreiben könnte (`o+w`), Rechte, die dich aussperren (Ordner
+unter 0700, Dateien unter 0600), und eine Gruppe, die es nicht gibt
+(`KRX010`, `KRX008`). Unter Windows bleiben die Zugriffsregeln der Ordner;
+die Einstellung wird dort nicht angeboten.
 
 Jeder Versionsordner enthält `bin/` mit den Programmen, `README.md`,
 `LICENSE` und `kraxn.toml` (was Kraxn installiert hat: die Release-Datei,
@@ -114,7 +148,12 @@ MurmelCraft, das Programm mit Fenster, bekommt einen Menüeintrag
 (`menu = true`, der Standard) und öffnet seine Dateien
 (`file_types = true`): standardmäßig `.murmel`-Sitzungen, `.vtu` und
 `.vtkhdf` unter „Öffnen mit", sodass ein Programm, das diese schon öffnet
-(ParaView), sie behält.
+(ParaView), sie behält. Ratsch, das Chatfenster im MurmelCraft-Release ab
+0.12.0, bekommt auf dieselbe Weise einen eigenen Menüeintrag
+(`io.github.chiefenne.ratsch.desktop`, `Ratsch.app`, `Ratsch.lnk`, startet
+`current/bin/ratsch`), ohne Dateitypen; ein älteres MurmelCraft ohne
+`ratsch` bekommt keinen. Der Katalog nennt solche Programme unter
+`[[product.apps]]`.
 
 | System | Menüeintrag | Dateitypen |
 |---|---|---|
@@ -122,8 +161,8 @@ MurmelCraft, das Programm mit Fenster, bekommt einen Menüeintrag
 | macOS | `MurmelCraft.app` in `~/Applications` (alle Benutzer: `/Applications`), dessen Programm `current/bin/murmelcraft` ist | noch nicht: macOS reicht eine doppelt angeklickte Datei per Apple Event an die App weiter, was MurmelCraft noch nicht liest |
 | Windows | `MurmelCraft.lnk` im Startmenü (das des Benutzers oder das aller), das das Programm der Standardversion nennt; eine neue Standardversion schreibt es neu | `HKCU\Software\Classes` (alle Benutzer: `HKLM`): `MurmelCraft.murmel` als Standard von `.murmel`, `OpenWithProgids` für `.vtu` und `.vtkhdf` |
 
-Das Entfernen von MurmelCraft entfernt sie wieder (unter macOS nur eine App,
-die Kraxn geschrieben hat).
+Das Entfernen von MurmelCraft entfernt sie wieder, auch die von Ratsch
+(unter macOS nur eine App, die Kraxn geschrieben hat).
 
 ## Python, ffmpeg und Beispiele {#python-ffmpeg-and-examples}
 
@@ -203,6 +242,17 @@ den nur du lesen kannst, und startet `kraxn admin-run` mit der eigenen
 Abfrage des Systems (`sudo` in einem Terminal, `pkexec` auf einem
 Linux-Desktop, der Passwortdialog von macOS, Windows UAC). Downloads,
 Prüfungen und das Entpacken laufen nie mit erhöhten Rechten.
+
+Unter Linux bleibt das Fenster deines, auch bei der Systeminstallation: Nur
+`kraxn admin-run` läuft als root, gestartet über `/bin/sh` mit umask 022
+(pkexec und sudo geben die umask des Benutzers weiter, was mit 0007 Ordner
+ergab, die sonst niemand betreten konnte, und eine Ergebnisdatei, die das
+Fenster nicht lesen konnte). Wenn sich kein Passwortfenster öffnen lässt
+(kein polkit-Agent in der Sitzung, oder Wayland ohne einen) oder die Anfrage
+abgelehnt wird, sagt das Fenster, was davon zutrifft, und nennt den Ausweg:
+`sudo /path/to/kraxn text` in einem Terminal. Das ganze Fenster als root zu
+starten (`pkexec kraxn`, `xhost +`, `ssh -X root@`) ist nicht nötig, und der
+Desktop von Debian erlaubt es nicht.
 
 ## Prüfungen {#checks}
 
@@ -292,6 +342,10 @@ format_version = "1.0"
 scope = "system"            # user (Standard) oder system
 # prefix = "/apps"          # ein anderer Installationsstamm
 # offline_dir = "/srv/kraxn"
+# permissions = "group"     # everyone (Standard), group oder custom (macOS, Linux)
+# group = "cfd"             # mit group
+# dir_mode = "0750"         # oktal; mit custom, oder um eine Vorgabe zu ändern
+# file_mode = "0640"
 path = true                 # die Programme in den PATH setzen (Standard)
 menu = true                 # Menüeintrag von MurmelCraft (Standard)
 file_types = true           # .murmel, .vtu, .vtkhdf öffnen in MurmelCraft (Standard)
