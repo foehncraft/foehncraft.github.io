@@ -75,6 +75,7 @@ markdown_extensions:
   - admonition
   - attr_list
   - md_in_html
+  - sane_lists  # a list keeps its own first number, as on GitHub
   - tables
   - toc:
       permalink: true
