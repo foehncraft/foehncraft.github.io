@@ -1,5 +1,5 @@
 ---
-source_sha256: c8188207c7e455bd8c06404039dd43b406200f6ee344df7f24d06c657fc259d2
+source_sha256: c710460b67ca862e9e83499f73aef9ebc3d09cd2d7eaccb8c23681c6e71676e6
 ---
 # Schnellstart: heißes Wasser mischt sich mit kaltem {#quick-start-hot-water-mixes-into-cold-water}
 
@@ -19,7 +19,7 @@ von KoflCraft und FoehnCraft sind auf Englisch):
 | 1 | **MurmelCraft** | du benennst die Öffnungen und Wände der STL | [unten](#1-name-the-openings) |
 | 2 | **KoflCraft** | füllt das Rohr mit Zellen (25 s) | [Schnellstart von KoflCraft](https://github.com/chiefenne/KoflCraft/blob/main/docs/quickstart.md) |
 | 3 | **FoehnCraft** | berechnet Strömung und Temperatur (etwa 1 min) | [Schnellstart von FoehnCraft](https://github.com/chiefenne/Foehncraft/blob/main/docs/quickstart.md) |
-| 4 | **MurmelCraft** | du siehst dir das Ergebnis an | [unten](#3-look-at-the-result) |
+| 4 | **MurmelCraft** | du siehst dir das Ergebnis an und lernst das Fenster kennen | [unten](#3-look-at-the-result) |
 
 [Teil A](#part-a-by-hand) macht es von Hand. [Teil B](#part-b-with-an-ai-assistant)
 macht dasselbe mit einem KI-Assistenten, der das Programm für dich bedient.
@@ -29,22 +29,22 @@ Wenn ein Schritt nicht klappt, sieh unter
 ## Bevor du anfängst {#before-you-start}
 
 1. Installiere die drei Programme. Am einfachsten geht das mit dem Installer
-   [Kraxn](kraxn.md): Hake MurmelCraft, KoflCraft und FoehnCraft an. Die
-   anderen Wege stehen im [README](../README.md#install).
+    [Kraxn](kraxn.md): Hake MurmelCraft, KoflCraft und FoehnCraft an. Die
+    anderen Wege stehen im [README](../README.md#install).
 2. Lege einen Ordner an und hole die Eingabedateien. In einem Terminal (macOS,
-   Linux oder Git Bash unter Windows):
+    Linux oder Git Bash unter Windows):
 
-   ```sh
-   mkdir -p ~/t-junction && cd ~/t-junction
-   base=https://raw.githubusercontent.com/chiefenne/Foehncraft/main/examples/quickstart
-   for f in t_junction.stl patches_ready.json mesh_coarse.json mesh_fine.json t_junction.toml; do
+    ```sh
+    mkdir -p ~/t-junction && cd ~/t-junction
+    base=https://raw.githubusercontent.com/chiefenne/Foehncraft/main/examples/quickstart
+    for f in t_junction.stl patches_ready.json mesh_coarse.json mesh_fine.json t_junction.toml; do
      curl -fLO $base/$f
-   done
-   ```
+    done
+    ```
 
-   Ohne Terminal lädst du sie einzeln aus
-   [examples/quickstart](https://github.com/chiefenne/Foehncraft/tree/main/examples/quickstart)
-   herunter.
+    Ohne Terminal lädst du sie einzeln aus
+    [examples/quickstart](https://github.com/chiefenne/Foehncraft/tree/main/examples/quickstart)
+    herunter.
 
 Die Geometrie ist eine Hälfte der Verzweigung, denn die andere Hälfte ist ihr
 Spiegelbild. Das halbiert die Rechenzeit. Das Hauptrohr hat einen Durchmesser
@@ -59,49 +59,51 @@ Wasser eintritt, wo es austritt und was Wand ist. Du klickst jede Öffnung an
 und gibst ihr einen Namen.
 
 1. Starte MurmelCraft und wähle **File ▸ Import ▸ STL surface…**. Nimm
-   `t_junction.stl`. Rechts öffnet sich das Panel **Prepare for meshing** beim
-   Schritt **Patches**.
+    `t_junction.stl`. Rechts öffnet sich das Panel **Prepare for meshing** beim
+    Schritt **Patches**.
 2. Klicke auf **Define patches**. Fahre mit dem Zeiger über die große ebene
-   Fläche vorne. MurmelCraft umrandet das Dreieck unter dem Zeiger und nach
-   einem Moment die ganze ebene Fläche, die ein Klick nimmt.
+    Fläche vorne. MurmelCraft umrandet das Dreieck unter dem Zeiger und nach
+    einem Moment die ganze ebene Fläche, die ein Klick nimmt.
 
-   ![Der Zeiger liegt auf der ebenen Fläche des halben Rohrs, und die ganze Fläche ist umrandet](images/quickstart/01-hover-the-plane.png)
+    ![Der Zeiger liegt auf der ebenen Fläche des halben Rohrs, und die ganze Fläche ist umrandet](images/quickstart/01-hover-the-plane.png)
 
 3. Klicke. Ein kleines Fenster fragt nach dem Namen. Tippe `symmetry` und
-   drücke Enter. Die Rolle wechselt von selbst auf Symmetry, weil der Name es
-   sagt.
+    drücke Enter. Die Rolle wechselt von selbst auf Symmetry, weil der Name es
+    sagt.
 
-   ![Das Namensfenster mit dem Namen symmetry und der Rolle Symmetry](images/quickstart/02-name-the-patch.png)
+    ![Das Namensfenster mit dem Namen symmetry und der Rolle Symmetry](images/quickstart/02-name-the-patch.png)
 
 4. Mach dasselbe für die drei Öffnungen. Nimm genau diese Namen, denn die
-   Falldatei des Lösers verwendet sie auch:
+    Falldatei des Lösers verwendet sie auch:
 
-   | Fläche | Name | Rolle |
-   |---|---|---|
-   | der Halbkreis am nahen Ende des langen Rohrs | `inlet_cold` | Inlet |
-   | der Halbkreis oben auf dem Abzweig | `inlet_hot` | Inlet |
-   | der Halbkreis am fernen Ende des langen Rohrs | `outlet` | Outlet |
+    | Fläche | Name | Rolle |
+    |---|---|---|
+    | der Halbkreis am nahen Ende des langen Rohrs | `inlet_cold` | Inlet |
+    | der Halbkreis oben auf dem Abzweig | `inlet_hot` | Inlet |
+    | der Halbkreis am fernen Ende des langen Rohrs | `outlet` | Outlet |
 
-   Das ferne Ende ist zuerst verdeckt. Klicke auf eine Ecke des Ansichtswürfels
-   oben rechts, um das Modell zu drehen, bis du es siehst, oder ziehe mit der
-   Maus.
+    Das ferne Ende ist zuerst verdeckt. Klicke auf eine Ecke des Ansichtswürfels
+    oben rechts, um das Modell zu drehen, bis du es siehst, oder ziehe mit der
+    Maus.
+
 5. Klicke neben der Überschrift Patches auf **Auto**. Alles, was noch keinen
-   Namen hat, wird zu `walls`.
+    Namen hat, wird zu `walls`.
 
-   ![Fünf Patches in fünf Farben: symmetry, inlet_cold, inlet_hot, outlet und walls](images/quickstart/03-five-patches.png)
+    ![Fünf Patches in fünf Farben: symmetry, inlet_cold, inlet_hot, outlet und walls](images/quickstart/03-five-patches.png)
 
 6. Vergleiche die Liste mit dieser hier. Die Zahlen sind die Dreiecke jedes
-   Patches:
+    Patches:
 
-   | symmetry | inlet_cold | inlet_hot | outlet | walls |
-   |---|---|---|---|---|
-   | 129 | 56 | 41 | 56 | 8 726 |
+    | symmetry | inlet_cold | inlet_hot | outlet | walls |
+    |---|---|---|---|---|
+    | 129 | 56 | 41 | 56 | 8 726 |
 
-   Ein falscher Klick ist kein Problem: Ctrl + Z (Cmd + Z am Mac) nimmt ihn
-   zurück, und ein Doppelklick auf einen Namen in der Liste ändert ihn.
+    Ein falscher Klick ist kein Problem: Ctrl + Z (Cmd + Z am Mac) nimmt ihn
+    zurück, und ein Doppelklick auf einen Namen in der Liste ändert ihn.
+
 7. Wähle **Prepare ▸ Save surface file as…** und speichere als
-   `t_junction.vtkhdf` im selben Ordner. Diese Datei enthält die Dreiecke
-   zusammen mit deinen Namen.
+    `t_junction.vtkhdf` im selben Ordner. Diese Datei enthält die Dreiecke
+    zusammen mit deinen Namen.
 
 Mehr über das Benennen, auch für Öffnungen, die nicht eben sind:
 [Randflächen eines Oberflächenmodells](patches.md).
@@ -127,57 +129,169 @@ Sobald `run_coarse/fields.vtkhdf` da ist, kannst du gleich weitermachen.
 **Die Temperatur auf der Spiegelebene**
 
 1. Wähle **File ▸ Open…** und nimm `run_coarse/fields.vtkhdf`. Die Namen aus
-   Schritt 1 stehen links in der Liste unter Patches.
+    Schritt 1 stehen links in der Liste unter Patches.
 2. Drücke `2` für die schattierte Ansicht ohne Zellkanten.
 3. Öffne die Liste **Colour by** in der Werkzeugleiste, scrolle zu den Feldern
-   hinunter und wähle **temperature**.
+    hinunter und wähle **temperature**.
 4. Klicke auf die Seite **Right** des Ansichtswürfels. Du siehst jetzt gerade
-   auf die Spiegelebene, also in die Mitte des Rohrs.
+    auf die Spiegelebene, also in die Mitte des Rohrs.
 
-   ![Die Temperatur auf der Spiegelebene: Der heiße Strahl aus dem Abzweig biegt ins Rohr ein und mischt sich auf dem Weg zum Austritt](images/quickstart/04-temperature.png)
+    ![Die Temperatur auf der Spiegelebene: Der heiße Strahl aus dem Abzweig biegt ins Rohr ein und mischt sich auf dem Weg zum Austritt](images/quickstart/04-temperature.png)
 
-   Die Skala ist in Kelvin: 293 K sind 20 °C, 333 K sind 60 °C. Der heiße
-   Strahl erreicht die gegenüberliegende Wand nicht. Das kalte Wasser drückt
-   ihn zurück und trägt ihn in der Mitte des Rohrs weiter.
+    Die Skala ist in Kelvin: 293 K sind 20 °C, 333 K sind 60 °C. Der heiße
+    Strahl erreicht die gegenüberliegende Wand nicht. Das kalte Wasser drückt
+    ihn zurück und trägt ihn in der Mitte des Rohrs weiter.
 
 **Der Weg des heißen Wassers**
 
-5. Klicke links unter RESULTS auf das **+** bei *Slices and surfaces* und wähle
-   **Add streamlines ▸ From a patch ▸ inlet_hot**. Das Rohr wird durchsichtig,
-   und Linien zeigen den Weg des Wassers.
-6. Ein Rechtsklick auf die neue Zeile *Streamlines 1* ändert ihr Aussehen:
-   **Shaded tubes**, und bei **Colour by** temperature. Klicke auf eine Ecke
-   des Ansichtswürfels für eine perspektivische Ansicht.
+1. Klicke links unter RESULTS auf das **+** bei *Slices and surfaces* und wähle
+    **Add streamlines ▸ From a patch ▸ inlet_hot**. Das Rohr wird durchsichtig,
+    und Linien zeigen den Weg des Wassers.
+2. Ein Rechtsklick auf die neue Zeile *Streamlines 1* ändert ihr Aussehen:
+    **Shaded tubes**, und bei **Colour by** temperature. Klicke auf eine Ecke
+    des Ansichtswürfels für eine perspektivische Ansicht.
 
-   ![Röhren folgen dem heißen Wasser vom Abzweig ins Rohr](images/quickstart/05-streamlines.png)
+    ![Röhren folgen dem heißen Wasser vom Abzweig ins Rohr](images/quickstart/05-streamlines.png)
 
 **Eine Zahl an einem Punkt**
 
-7. Blende die Stromlinien mit dem Auge vor ihrer Zeile aus und klicke wieder
-   auf **Right** am Ansichtswürfel.
-8. Drücke Shift + P und klicke zwei Rohrdurchmesser hinter dem Abzweig in die
-   Mitte des Rohrs. Die Sonde zeigt dort die Temperatur, etwa 320 K (47 °C).
-   Der Wert hängt ein wenig davon ab, wohin du klickst.
+1. Blende die Stromlinien mit dem Auge vor ihrer Zeile aus und klicke wieder
+    auf **Right** am Ansichtswürfel.
+2. Drücke Shift + P und klicke zwei Rohrdurchmesser hinter dem Abzweig in die
+    Mitte des Rohrs. Die Sonde zeigt dort die Temperatur, etwa 320 K (47 °C).
+    Der Wert hängt ein wenig davon ab, wohin du klickst.
 
-   ![Eine Sonde hinter dem Abzweig zeigt 320.5 K](images/quickstart/06-probe.png)
+    ![Eine Sonde hinter dem Abzweig zeigt 320.5 K](images/quickstart/06-probe.png)
 
 **Eine Prüfung des Netzes an der Wand**
 
-9. Wähle **y_plus** in der Liste Colour by. Der Wert sagt, wie dick die erste
-   Zelle an der Wand ist, gemessen im Maßstab der Turbulenz dort. Dieses Netz
-   nutzt Wandfunktionen, die mit Werten von etwa 30 und mehr am besten
-   arbeiten. Der Mittelwert ist hier 33. Niedriger ist er dort, wo das Wasser
-   langsam ist, vor dem Abzweig.
+1. Wähle **y_plus** in der Liste Colour by. Der Wert sagt, wie dick die erste
+    Zelle an der Wand ist, gemessen im Maßstab der Turbulenz dort. Dieses Netz
+    nutzt Wandfunktionen, die mit Werten von etwa 30 und mehr am besten
+    arbeiten. Der Mittelwert ist hier 33. Niedriger ist er dort, wo das Wasser
+    langsam ist, vor dem Abzweig.
 
-   ![y+ an der Rohrwand: meist zwischen 20 und 45, höher dort, wo der Strahl das Wasser beschleunigt](images/quickstart/07-y-plus.png)
+    ![y+ an der Rohrwand: meist zwischen 20 und 45, höher dort, wo der Strahl das Wasser beschleunigt](images/quickstart/07-y-plus.png)
 
 **Aufheben**
 
-10. **File ▸ Export ▸ Export image…** schreibt ein Bild.
+1. **File ▸ Export ▸ Export image…** schreibt ein Bild.
     **File ▸ Save session as…** behält die ganze Ansicht (Farben, Stromlinien,
     Sonde, Kamera), so kannst du morgen weitermachen.
 
-## 4. Das feinere Netz {#4-the-finer-mesh}
+## 4. Genauer hinsehen und das Fenster kennenlernen {#4-look-closer-and-get-to-know-the-window}
+
+Das erste Bild hast du. Diese Schritte zeigen mehr von der Strömung, und
+nebenbei lernst du die Teile des Fensters kennen, die du jeden Tag brauchst.
+Kaputt machen kannst du nichts: Ctrl + Z nimmt jeden Schritt zurück, auch eine
+Drehung der Kamera. Lies auf dem Mac Cmd statt Ctrl und Option statt Alt.
+
+![Das Fenster mit Nummern an seinen Teilen](images/quickstart/08-the-window.png)
+
+| | Teil | Wofür er da ist |
+|---|---|---|
+| 1 | **Menüs** | alle Befehle, nach Themen geordnet, mit der Taste daneben |
+| 2 | **Suche** (`S`) | findet jeden Befehl, jedes Feld und jeden Patch nach dem Namen |
+| 3 | **Werkzeugleiste** | was du am häufigsten brauchst: einpassen, Ansicht, Darstellung, Colour by |
+| 4 | **Modellbaum** (`T`) | alles, was in der Szene ist. Das Auge blendet eine Zeile aus, ein Rechtsklick zeigt, was du damit tun kannst, das **+** fügt etwas hinzu |
+| 5 | **Ansichtswürfel** | klick auf eine Fläche, Kante oder Ecke, um von dort zu schauen |
+| 6 | **Farbskala** | die Skala; ihr Titel öffnet die Einstellungen der Farben |
+| 7 | **Eigenschaften** (`P`) | die Zahlen zu der Zeile, die im Baum gewählt ist |
+| 8 | **Statusleiste** | Hinweise zur Maus, die Zahl der Zellen, Meldungen in Rot, wenn etwas nicht klappt |
+
+**Zwischen Größen wechseln**
+
+1. Klick auf den Namen der Größe oben an der Farbskala. Ein Menü geht auf.
+    Seine erste Zeile enthält die Liste aller Größen. Wähle **speed**
+    (Geschwindigkeit), dann **pressure** (Druck), dann **k** (die Energie der
+    Turbulenz). Das Menü bleibt offen, du kannst also eine nach der anderen
+    ansehen.
+
+    ![Das Menü der Farbskala mit der Liste der Größen; die Geschwindigkeit ist in Bändern gezeigt](images/quickstart/09-quantities.png)
+
+    Am schnellsten ist das Wasser im Strahl, wo er um die Ecke ins Rohr biegt.
+    Gleich hinter dem Abzweig steht es fast still, und dort ist der Druck am
+    kleinsten. Die Turbulenz ist zwischen beiden am stärksten.
+
+2. Klick im selben Menü auf **Banded** (Bänder) und **Contour lines**
+    (Höhenlinien). Mit Bändern liest du einen Wert leichter aus dem Bild ab. Die
+    Tasten `B` und `L` machen dasselbe.
+3. Geh zurück zu **temperature** und zu **Smooth**. Esc schließt das Menü.
+
+**Das Rohr durchschneiden**
+
+1. Klick auf das Haus über dem Ansichtswürfel oder drücke `R` für die
+    Ausgangsansicht. Drücke dann Shift + Y. Ein Schnitt teilt das Rohr in der
+    Mitte, drei Rohrdurchmesser hinter dem Abzweig. Zieh am weißen Pfeil, um ihn
+    zu verschieben, und an den orangen und blauen, um ihn zu kippen. Nimm das
+    danach mit Ctrl + Z zurück.
+2. Klick mit der rechten Maustaste auf die Zeile *Slice 1* im Baum und wähle
+    **Arrows on this slice**. Klick rechts auf die neue Zeile *Arrows: velocity*
+    und wähle **Only the part in the slice**. Die Pfeile zeigen jetzt, wie sich
+    das Wasser dreht, ohne seinen Weg das Rohr entlang.
+3. Blende das Rohr mit dem Auge vor `fields.vtkhdf` aus, drücke Alt + 1 für den
+    Blick von vorn und zoome mit dem Mausrad. Shift + H blendet die Griffe des
+    Schnitts aus.
+
+    ![Der Schnitt von vorn: warm in der Mitte, die Pfeile gehen an der Wand hinauf und in der Mitte hinunter](images/quickstart/10-swirl.png)
+
+    Das Wasser steigt an der Wand auf und kommt in der Mitte herunter. Die andere
+    Hälfte des Rohrs macht dasselbe gespiegelt, der Strahl erzeugt also ein Paar
+    von Wirbeln. Sie rühren das heiße Wasser in das kalte.
+
+4. Blende das Rohr mit seinem Auge wieder ein und drücke `R`. Klick rechts auf
+    *Slice 1* und wähle **Slice: a series of 5 through the mesh**. Du siehst, wie
+    der heiße Kern auf seinem Weg breiter und kühler wird.
+
+    ![Fünf Schnitte durch das durchsichtige Rohr, eingefärbt nach der Temperatur](images/quickstart/11-slices.png)
+
+**Wo ist es heißer als …?**
+
+1. Blende den Schnitt und die Pfeile mit ihren Augen aus. Drücke Alt + I. Es
+    erscheint eine Fläche, auf der die Temperatur überall denselben Wert hat,
+    eine Isofläche. Eine kleine Marke an der Farbskala zeigt den Wert.
+2. Drücke `S`, tippe `iso temperature 320` und drücke Enter. Innerhalb dieser
+    Fläche ist das Wasser heißer als 320 K (47 °C). Versuche jetzt 310: Diese
+    Fläche reicht bis zum Auslass.
+
+    ![Die Fläche von 320 K endet weniger als drei Rohrdurchmesser hinter dem Abzweig](images/quickstart/12-hot-core.png)
+
+**Jeden Befehl mit der Suche finden**
+
+Du hast sie gerade benutzt: `S` öffnet die Suche, und sie ist der schnellste Weg
+zu allem in MurmelCraft. Die Befehle heißen auf Englisch.
+
+1. Drücke `S` und tippe `vortcity`, mit dem Tippfehler. **Derive vorticity**
+    ist trotzdem der erste Treffer. Drücke Enter. MurmelCraft berechnet die
+    Wirbelstärke und hängt sie ans Ende der Liste der Größen an der Farbskala.
+
+    ![Die Suche findet Derive vorticity, obwohl das Wort einen Tippfehler hat](images/quickstart/13-search.png)
+
+2. Die Suche nimmt auch einen Befehl mit seinen Werten in einer Zeile:
+
+    | Tippe | Was geschieht |
+    |---|---|
+    | `colour field pressure` | färbt nach dem Druck ein |
+    | `slice y 0.1` | schiebt den Schnitt 0,1 m von der Mitte des Modells zum Abzweig hin |
+    | `iso temperature 310` | setzt die Isofläche auf 310 K |
+    | `undo` | findet das Zurücknehmen und zeigt seine Taste |
+
+    Ein grauer Treffer passt gerade nicht. **Tab** öffnet ein kleines Formular
+    für die Werte eines Treffers, **F1** öffnet seine Seite im Handbuch, und der
+    Pfeil nach oben holt zurück, was du vorher getippt hast.
+
+**Gut zu wissen**
+
+- **Ctrl + B** speichert die Ansicht mit ihrer Kamera. Sie bekommt eine Zeile
+  unter *Saved views*; `V` geht von einer zur nächsten.
+- **Ctrl + F** filtert den Baum. Tippe `inlet`, und unter Patches bleiben nur
+  die zwei Einlässe übrig.
+- **Ctrl + /** zeigt alle Tasten, und **F1** öffnet das Handbuch.
+- Der kleine Mond neben der Suche wechselt zwischen dunkel und hell. Hell ist
+  für einen Bericht oft besser.
+- **Alt + T** macht das Rohr durchsichtig oder fest.
+
+## 5. Das feinere Netz {#5-the-finer-mesh}
 
 Mach ein feineres Netz, rechne denselben Fall darauf und öffne auch dieses
 Ergebnis:
@@ -199,8 +313,8 @@ Die [Seite von FoehnCraft](https://github.com/chiefenne/Foehncraft/blob/main/doc
 vergleicht die Zahlen und sagt, wie du herausfindest, ob ein Netz fein genug
 ist.
 
-Was MurmelCraft sonst noch von einem Ergebnis zeigen kann (Schnitte,
-Isoflächen, Pfeile, Filme), steht in der
+Was MurmelCraft sonst noch von einem Ergebnis zeigen kann (Diagramme,
+Regionen, eigene Formeln, Filme), steht in der
 [Anleitung zur Auswertung](post-processing.md).
 
 # Teil B: mit einem KI-Assistenten {#part-b-with-an-ai-assistant}
@@ -303,7 +417,7 @@ Zahl abgelesen hat, und setze dort im Fenster eine Sonde.
 | Der Vernetzer hält an mit `PATCH001` … has no role | Ein Patch hat noch die Rolle Unspecified. Wähle die Rolle in der Liste oder klicke auf **Auto** und speichere noch einmal. |
 | Der Löser hält an mit `BC001` oder `BC002` | Ein Name weicht von der Tabelle in Schritt 1 ab. Doppelklicke ihn in der Liste, berichtige ihn, speichere und vernetze neu. |
 | Das Ergebnis öffnet sich ohne Farben | Colour by steht noch auf Patch. Wähle ein Feld; die Liste muss gescrollt werden. |
-| Das Fenster ist langsam | Das grobe Ergebnis hat 26 434 Zellen und ist für einen normalen Rechner kein Problem. Zeigt die Statusleiste `llvmpipe`, zeichnet die CPU: Installiere den Treiber der Grafikkarte. |
+| Das Fenster ist langsam | Das grobe Ergebnis hat etwa 27 000 Zellen und ist für einen normalen Rechner kein Problem. Zeigt die Statusleiste `llvmpipe`, zeichnet die CPU: Installiere den Treiber der Grafikkarte. |
 | Der Assistent listet die Werkzeuge nicht auf | Der Pfad von `murmel` im Eintrag ist falsch, oder der Ordner nach `--root` existiert nicht. [agents.md](agents.md) hat eine Liste der Ursachen. |
 
 Ist es etwas anderes? Eröffne ein
