@@ -67,7 +67,9 @@ plugins:
             Overview: Überblick
             Tools: Werkzeuge
             Install and update: Installieren und aktualisieren
-            "Tutorial: your first mesh": "Tutorial: dein erstes Netz"
+            Quick start: Schnellstart
+            "Quick start: hot water mixes into cold water": "Schnellstart: heißes Wasser mischt sich mit kaltem"
+            "Quick start: a mesh for a pipe junction": "Schnellstart: ein Netz für eine Rohrverzweigung"
 
 markdown_extensions:
   - admonition

@@ -31,7 +31,6 @@ sections:
       - Get started:
           - quickstart.md
           - install.md
-          - tutorial.md
           - features.md
           - agents.md
       - Example gallery:

@@ -15,11 +15,28 @@ hero:
   title_muted: Open Source.
   lead: Ein universeller CFD-Löser, geschrieben in Rust und gebaut für moderne GPUs, Fall für Fall an veröffentlichten Daten verifiziert.
   primary:
-    label: Erste Schritte
-    href: foehncraft/
+    label: Schnellstart
+    href: de/murmelcraft/quickstart/
   secondary:
     label: Verifikationsstatus
     href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
+quickstart:
+  image: hero/quickstart.jpg
+  alt: "Stromlinien des heißen Wassers, eingefärbt nach der Temperatur: Sie kommen durch einen Abzweig in ein Rohr mit kaltem Wasser, biegen ins Rohr ein und mischen sich"
+  kicker: neu hier? fang damit an
+  title: Von der STL-Datei zum Bild der Strömung
+  lead: Heißes Wasser kommt durch einen Abzweig in ein Rohr mit kaltem Wasser. In etwa einer halben Stunde siehst du, wohin es strömt und wie es sich mischt, auf deinem eigenen Rechner, von Hand oder mit einem KI-Assistenten.
+  steps:
+    - key: "Benennen:"
+      text: Die Öffnungen des Rohrs in MurmelCraft
+    - key: "Vernetzen:"
+      text: Mit KoflCraft, etwa 25 Sekunden
+    - key: "Rechnen:"
+      text: Strömung und Temperatur mit FoehnCraft, etwa 1 Minute
+    - key: "Ansehen:"
+      text: Das Ergebnis in MurmelCraft
+  label: Zum Schnellstart
+  href: de/murmelcraft/quickstart/
 demo:
   image: hero/three-rotors-end.jpg
   start: hero/three-rotors-start.jpg

@@ -15,11 +15,28 @@ hero:
   title_muted: Open source.
   lead: A general purpose CFD solver written in Rust and built for modern GPUs, verified case by case against published data.
   primary:
-    label: Get started
-    href: foehncraft/
+    label: Quick start
+    href: murmelcraft/quickstart/
   secondary:
     label: Verification status
     href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
+quickstart:
+  image: hero/quickstart.jpg
+  alt: "Streamlines of hot water, coloured by temperature: they enter a pipe of cold water through a side branch, bend into the pipe and mix"
+  kicker: new here? start with this
+  title: From an STL file to a picture of the flow
+  lead: Hot water enters a pipe of cold water through a side branch. In about half an hour you see where it goes and how it mixes, on your own computer, by hand or with an AI assistant.
+  steps:
+    - key: Name
+      text: the openings of the pipe in MurmelCraft
+    - key: Mesh
+      text: it with KoflCraft, about 25 seconds
+    - key: Compute
+      text: flow and temperature with FoehnCraft, about 1 minute
+    - key: Look
+      text: at the result in MurmelCraft
+  label: Open the quick start
+  href: murmelcraft/quickstart/
 demo:
   image: hero/three-rotors-end.jpg
   start: hero/three-rotors-start.jpg
