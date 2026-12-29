@@ -44,6 +44,9 @@ MD_REF = re.compile(r"^(\s*\[[^\]]+\]:\s*)(\S+)", re.M)
 HTML_ATTR = re.compile(r"""(\b(?:href|src|poster)=)(["'])([^"']+)\2""")
 # Fenced code blocks are left alone
 FENCE = re.compile(r"^(```|~~~).*?^\1\s*$", re.M | re.S)
+FENCE_LINE = re.compile(r" *(`{3,}|~{3,})")
+LIST_ITEM = re.compile(r"( *)([-*+]|\d{1,9}[.)])( +)(?=\S)")
+RULE_LINE = re.compile(r" {0,3}([-*_])( *\1){2,} *$")
 
 # Status badges (CI, release, licence) belong on GitHub, not on the site
 BADGE_LINE = re.compile(r"^\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\s*\n", re.M)
@@ -172,6 +175,58 @@ def rewrite(text: str, page_repo: str, page_site: str, sec: Section,
     return "".join(out)
 
 
+def website_lists(text: str) -> str:
+    """Rewrite lists from GitHub's rules to those of Python-Markdown.
+
+    GitHub nests what is indented to the text of an item (2 or 3 spaces).
+    Python-Markdown needs 4 spaces per level, a blank line before a list that
+    follows a paragraph, and a blank line between an item of several paragraphs
+    and the next item. Without this, the later steps of a numbered list run
+    into the paragraph before them.
+    """
+    out: list[str] = []
+    stack: list[list] = []  # per open item: indent of its text, has a blank line inside
+    fence = ""  # the open code fence
+    for line in text.split("\n"):
+        body = line.lstrip(" ")
+        indent = len(line) - len(body)
+        if not body:
+            for level in stack:
+                level[1] = True
+            out.append(line)
+            continue
+        if fence:
+            cut = min(indent, stack[-1][0]) if stack else 0
+            out.append("    " * len(stack) + line[cut:])
+            if body.startswith(fence) and not body.strip(fence[0] + " "):
+                fence = ""
+            continue
+        blank = not out or not out[-1].strip()
+        item = None if RULE_LINE.match(line) else LIST_ITEM.match(line)
+        if item and indent - (stack[-1][0] if stack else 0) >= 4:
+            item = None  # indented code
+        opens = FENCE_LINE.match(line)
+        in_list, several = bool(stack), False
+        if blank or item or opens or body.startswith("#"):
+            while stack and indent < stack[-1][0]:
+                several = stack.pop()[1]
+        base = stack[-1][0] if stack else 0
+        if item:
+            number = item[2][:-1]
+            if not blank and not in_list and number and int(number) != 1:
+                item = None  # GitHub too: only a 1 starts a list inside a paragraph
+            elif not blank and (several or not in_list):
+                out.append("")
+        if item:
+            out.append("    " * len(stack) + item[2] + " " + line[item.end():])
+            stack.append([item.end(), False])
+        else:
+            out.append("    " * len(stack) + (line[base:] if indent >= base else body))
+        if opens:
+            fence = opens[1]
+    return "\n".join(out)
+
+
 def copy_section(sec: Section) -> None:
     assets: dict[str, str] = {}
     for page_repo, page_site in sec.pages.items():
@@ -182,7 +237,7 @@ def copy_section(sec: Section) -> None:
             text = src.read_text(encoding="utf-8")
             if page_repo == "README.md":
                 text = BADGE_LINE.sub("", text)
-            text = rewrite(text, page_repo, page_site, sec, assets)
+            text = website_lists(rewrite(text, page_repo, page_site, sec, assets))
             dest.write_text(text, encoding="utf-8")
         else:
             shutil.copyfile(src, dest)
@@ -212,7 +267,7 @@ def translate_section(sec: Section) -> None:
         if meta.get("source_sha256") != digest:
             print(f"::warning file=translations/de/{sec.dir}/{page_repo}::the English page changed "
                   f"since it was translated (source_sha256 {digest})", file=sys.stderr)
-        text = rewrite(text, page_repo, page_site, sec, assets)
+        text = website_lists(rewrite(text, page_repo, page_site, sec, assets))
         dest = DOCS / (page_site[:-3] + ".de.md")
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
