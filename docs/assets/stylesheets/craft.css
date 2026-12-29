@@ -623,46 +623,6 @@ video.craft-hero__media {
 }
 .craft-demo.is-live .craft-demo__result { border: 1px solid var(--craft-line); }
 
-/* Quick start band under the hero */
-.craft-start {
-  background: var(--craft-bg-band);
-  border-bottom: 1px solid var(--craft-line);
-}
-.craft-start__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1.4rem 2.2rem;
-  padding: 2.4rem 0.8rem;
-  box-sizing: border-box;
-}
-.craft-start__fig { flex: 1 1 20rem; min-width: 0; }
-.craft-start__fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--craft-line);
-  border-radius: 6px;
-}
-.craft-start__text {
-  flex: 1 1 18rem;
-  min-width: 0;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--craft-text-soft);
-}
-.craft-start__text h2 {
-  margin: 0.5rem 0 0.7rem;
-  font-family: var(--craft-font-head);
-  font-weight: 700;
-  font-size: 1.7rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--craft-text);
-}
-.craft-start__text p { margin: 0 0 0.7rem; }
-.craft-start__text ol { margin: 0 0 1.1rem; padding-left: 1.2rem; }
-.craft-start__text strong { color: var(--craft-text); }
 /* The quick start is a tab of its own and also a MurmelCraft page: on that
    page show only the MurmelCraft sidebar, not both entries */
 @media screen and (min-width: 76.25em) {

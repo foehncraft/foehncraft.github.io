@@ -32,26 +32,7 @@
     <p class="craft-hero__credit craft-mono">{{ m.hero.credit }}</p>
   </section>
 
-  {#- The one way in for newcomers: the quick start. -#}
-  {% set q = m.quickstart %}
-  <section class="craft-start" aria-labelledby="craft-start-title">
-    <div class="craft-start__inner md-grid">
-      <a class="craft-start__fig" href="{{ q.href | url }}"><img src="{{ img }}/{{ q.image }}" alt="{{ q.alt }}" width="1480" height="890"></a>
-      <div class="craft-start__text">
-        <span class="craft-mono craft-accent">{{ q.kicker }}</span>
-        <h2 id="craft-start-title">{{ q.title }}</h2>
-        <p>{{ q.lead }}</p>
-        <ol>
-          {% for s in q.steps %}<li><strong>{{ s.key }}</strong> {{ s.text }}</li>{% endfor %}
-        </ol>
-        <div class="craft-actions">
-          <a class="craft-btn craft-btn--primary" href="{{ q.href | url }}">{{ q.label }}</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  {#- Under the quick start: a chat types one sentence, the steps tick off, and
+  {#- Under the hero: a chat types one sentence, the steps tick off, and
       the result (the three rotors) starts to turn. hero-chat.js plays it;
       without JavaScript or with reduced motion the finished chat and the
       last frame are shown. -#}
