@@ -622,3 +622,9 @@ video.craft-hero__media {
   .craft-showcase__facts { grid-template-columns: 1fr; }
 }
 .craft-demo.is-live .craft-demo__result { border: 1px solid var(--craft-line); }
+
+/* The quick start is a tab of its own and also a MurmelCraft page: on that
+   page show only the MurmelCraft sidebar, not both entries */
+@media screen and (min-width: 76.25em) {
+  .md-nav--primary > .md-nav__list > .md-nav__item--active:not(.md-nav__item--section):has(~ .md-nav__item--active) { display: none; }
+}

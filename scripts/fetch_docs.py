@@ -7,6 +7,7 @@ elsewhere in the repository, and writes the sidebar to nav.yml.
 
 Link rewriting, for a link in a copied page:
   another copied page        relative link to it on this site
+  a page of another tool     on GitHub in the source, relative link to it here
   a file under assets/       copied next to the pages, relative link
   anything else in the repo  https://github.com/<repo>/blob|tree/main/...
 
@@ -46,6 +47,9 @@ FENCE = re.compile(r"^(```|~~~).*?^\1\s*$", re.M | re.S)
 
 # Status badges (CI, release, licence) belong on GitHub, not on the site
 BADGE_LINE = re.compile(r"^\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)\s*\n", re.M)
+
+# A page of a tool repository on GitHub: https://github.com/<repo>/blob/main/<path>.md
+GITHUB_PAGE = re.compile(r"^https://github\.com/([\w.-]+/[\w.-]+)/blob/main/([^#?]+\.md)(#.*)?$")
 
 EXTERNAL = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//|#)", re.I)
 
@@ -101,6 +105,10 @@ class Section:
                     posixpath.join(self.dir, site_path))
 
 
+# (repository in lower case, repository path) -> site path, over all sections
+SITE_PAGES: dict[tuple[str, str], str] = {}
+
+
 def github_url(repo: str, path: str, src: Path) -> str:
     kind = "tree" if (src / path).is_dir() else "blob"
     return f"https://github.com/{repo}/{kind}/main/{path}"
@@ -108,6 +116,13 @@ def github_url(repo: str, path: str, src: Path) -> str:
 
 def rewrite_target(target: str, page_repo: str, page_site: str,
                    sec: Section, assets: dict[str, str], html: bool = False) -> str:
+    m = GITHUB_PAGE.match(target)
+    if m and not html:
+        # The tools link to each other's pages on GitHub; stay on this site
+        # when the page is here too (the quick start runs through all three).
+        site = SITE_PAGES.get((m.group(1).lower(), m.group(2)))
+        if site:
+            return posixpath.relpath(site, posixpath.dirname(page_site)) + (m.group(3) or "")
     if EXTERNAL.match(target):
         return target
     bare = target.strip("<>")
@@ -252,6 +267,7 @@ def main() -> int:
         sec = Section(s, src)
         if src is not None:
             sec.collect(s["pages"])
+            SITE_PAGES.update({(sec.repo.lower(), p): site for p, site in sec.pages.items()})
         sections.append(sec)
 
     # clean the generated folders, keep nothing stale
@@ -263,7 +279,7 @@ def main() -> int:
             translate_section(sec)
             print(f"{sec.name}: {len(sec.pages)} files from {sec.repo}")
 
-    nav = [{"Home": "index.md"}, {"Agents": "agents/index.md"}]
+    nav = [{"Home": "index.md"}, {"Quick start": "murmelcraft/quickstart.md"}, {"Agents": "agents/index.md"}]
     for sec in sections:
         nav.append({sec.name: expand_nav(sec.nav, sec.dir)})
     NAV_FILE.write_text(

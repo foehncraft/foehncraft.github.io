@@ -15,8 +15,8 @@ hero:
   title_muted: Open Source.
   lead: Ein universeller CFD-Löser, geschrieben in Rust und gebaut für moderne GPUs, Fall für Fall an veröffentlichten Daten verifiziert.
   primary:
-    label: Erste Schritte
-    href: foehncraft/
+    label: Schnellstart
+    href: de/murmelcraft/quickstart/
   secondary:
     label: Verifikationsstatus
     href: https://github.com/chiefenne/Foehncraft/blob/main/docs/verification/status.md
