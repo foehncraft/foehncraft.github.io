@@ -1,5 +1,5 @@
 ---
-source_sha256: c710460b67ca862e9e83499f73aef9ebc3d09cd2d7eaccb8c23681c6e71676e6
+source_sha256: 09e335be9c29f375434bf925d1c94e7aa4aea990213d9c09bc417ea309a5ef2c
 ---
 # Schnellstart: heißes Wasser mischt sich mit kaltem {#quick-start-hot-water-mixes-into-cold-water}
 
@@ -131,8 +131,9 @@ Sobald `run_coarse/fields.vtkhdf` da ist, kannst du gleich weitermachen.
 1. Wähle **File ▸ Open…** und nimm `run_coarse/fields.vtkhdf`. Die Namen aus
     Schritt 1 stehen links in der Liste unter Patches.
 2. Drücke `2` für die schattierte Ansicht ohne Zellkanten.
-3. Öffne die Liste **Colour by** in der Werkzeugleiste, scrolle zu den Feldern
-    hinunter und wähle **temperature**.
+3. Das Ergebnis öffnet sich in den Farben der Geschwindigkeit (bis Version 1.1.0
+    in denen der Patches). Öffne die Liste **Colour by** in der Werkzeugleiste,
+    geh zu den Feldern und wähle **temperature**.
 4. Klicke auf die Seite **Right** des Ansichtswürfels. Du siehst jetzt gerade
     auf die Spiegelebene, also in die Mitte des Rohrs.
 
@@ -416,7 +417,7 @@ Zahl abgelesen hat, und setze dort im Fenster eine Sonde.
 | `t_junction.vtkhdf` ist nicht im Ordner | Der Dateidialog beginnt im zuletzt benutzten Ordner. Speichere noch einmal und achte im Dialog auf den Ordner. |
 | Der Vernetzer hält an mit `PATCH001` … has no role | Ein Patch hat noch die Rolle Unspecified. Wähle die Rolle in der Liste oder klicke auf **Auto** und speichere noch einmal. |
 | Der Löser hält an mit `BC001` oder `BC002` | Ein Name weicht von der Tabelle in Schritt 1 ab. Doppelklicke ihn in der Liste, berichtige ihn, speichere und vernetze neu. |
-| Das Ergebnis öffnet sich ohne Farben | Colour by steht noch auf Patch. Wähle ein Feld; die Liste muss gescrollt werden. |
+| Das Ergebnis öffnet sich ohne Farben | Bis Version 1.1.0 öffnet sich ein Ergebnis in den Farben seiner Patches. Wähle in Colour by ein Feld; die Liste muss gescrollt werden. |
 | Das Fenster ist langsam | Das grobe Ergebnis hat etwa 27 000 Zellen und ist für einen normalen Rechner kein Problem. Zeigt die Statusleiste `llvmpipe`, zeichnet die CPU: Installiere den Treiber der Grafikkarte. |
 | Der Assistent listet die Werkzeuge nicht auf | Der Pfad von `murmel` im Eintrag ist falsch, oder der Ordner nach `--root` existiert nicht. [agents.md](agents.md) hat eine Liste der Ursachen. |
 
