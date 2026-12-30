@@ -1,5 +1,5 @@
 ---
-source_sha256: 09e335be9c29f375434bf925d1c94e7aa4aea990213d9c09bc417ea309a5ef2c
+source_sha256: 1a933360c210148889de238692a91a447c35084646d07a848bb6340bd46c5b3c
 ---
 # Schnellstart: heißes Wasser mischt sich mit kaltem {#quick-start-hot-water-mixes-into-cold-water}
 
@@ -388,7 +388,7 @@ Die Aufrufe (`mixing.json` im selben Ordner):
 
 | # | Aufruf | Was zurückkam |
 |---|---|---|
-| 1, 2 | `mesh.open`, `field.list` | 26 434 Zellen; Temperatur von 293.1 bis 333.2 K |
+| 1, 2 | `mesh.open`, `field.list` | 27 198 Zellen; Temperatur von 293.1 bis 333.2 K |
 | 3, 4 | `display.render_mode`, `display.color_by` | schattiert, eingefärbt nach der Temperatur |
 | 5 | `stream.set` ab `inlet_hot`, 40 Startpunkte, Röhren | die Stromlinien |
 | 6, 7 | `view.standard`, `export.image` | das Bild ganz oben auf dieser Seite |
