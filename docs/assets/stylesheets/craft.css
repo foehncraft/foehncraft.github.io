@@ -592,7 +592,8 @@ video.craft-hero__media {
 }
 .craft-showcase__text p { margin: 0; }
 .craft-showcase__fig { margin: 0; }
-.craft-showcase__fig img {
+.craft-showcase__fig img,
+.craft-showcase__fig video {
   display: block;
   width: 100%;
   height: auto;

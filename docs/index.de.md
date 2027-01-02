@@ -60,6 +60,20 @@ showcases:
         text: Dampfgeschwindigkeit in einem 1,1 mm hohen Kern
       - value: 22 %
         text: der Kapillargrenze durch die Druckverluste von Flüssigkeit und Dampf genutzt
+  - image: hero/particle-film.jpg
+    video: hero/particle-film.mp4
+    alt: Gerenderter Film in vier Szenen. Drei Zahnradwellen in einem aufgeschnittenen Getriebe schleudern goldenes Öl bis zur obersten Welle. Honig läuft aus vier Düsen nacheinander in vier Gläser. Ein Druckkopf legt eine neue Schicht aus türkisem Kunststoff auf die Spiralwand eines Lüftergehäuses. Drei Bahnen grauer Wärmeleitpaste auf einem Chip werden unter einer klaren Platte zu einer flachen Schicht gepresst
+    credit: Flüssigkeiten berechnet, Umgebung gezeichnet · Zeitlupe · eine Demonstration, nicht mit Messungen verglichen
+    kicker: Partikel ohne Netz · freie Oberflächen · bewegte Wände · zähe Flüssigkeiten
+    title: Vier Flüssigkeiten, kein Netz
+    lead: Getriebeöl, das drei Wellen hochschleudern, Honig in vier Gläser, eine gedruckte Schicht auf einem Lüftergehäuse, Wärmeleitpaste unter einer Platte. Die Flüssigkeit besteht aus Partikeln, die spritzen, fließen, haften und sich ausbreiten und auf Wände treffen, die sich drehen, pressen oder stillstehen. Dünnes Öl und steife Paste rechnet derselbe Löser.
+    facts:
+      - value: 205 210
+        text: Ölpartikel im Getriebe, je 1,25 mm groß
+      - value: 3 Fließgesetze
+        text: konstante Viskosität für Öl und Honig, scherverdünnender Kunststoff, Paste mit Fließgrenze
+      - value: "0"
+        text: verlorene Partikel in den vier Rechnungen
   - image: hero/spray-g.jpg
     alt: Die acht Strahlen eines Benzininjektors in 3D, aufgeschnitten entlang der Ebene zweier Strahlen. Tropfen als Kugeln, nach ihrem Durchmesser gefärbt, große Flüssigkeitsballen an der Düse, die in eine Wolke kleiner Tropfen zerfallen, mit größeren Tropfen an den Strahlspitzen. Dahinter zeigt die Ebene auf einer Seite den Kraftstoffdampf, auf der anderen das durch Verdunstung gekühlte Gas
     credit: ECN Spray G · Isooktan, 8 Löcher · 0,4 ms nach Einspritzbeginn · Tropfen größer gezeichnet als in Wirklichkeit

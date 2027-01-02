@@ -36,6 +36,7 @@ theme:
 
 extra_javascript:
   - assets/javascripts/hero-chat.js
+  - assets/javascripts/showcase-film.js
 
 extra_css:
   - assets/stylesheets/craft.css

@@ -60,6 +60,20 @@ showcases:
         text: vapour speed in a core 1.1 mm high
       - value: 22 %
         text: of the capillary limit used by the pressure drops of liquid and vapour
+  - image: hero/particle-film.jpg
+    video: hero/particle-film.mp4
+    alt: Rendered film in four scenes. Three gear shafts in a cut-open gearbox throw golden oil up to the top shaft. Honey runs out of four nozzles into four glass jars, one after the other. A print head lays a new layer of turquoise plastic on the spiral wall of a fan housing. Three lines of grey thermal paste on a chip are pressed into one flat pad under a clear plate
+    credit: liquids computed, scenery drawn · slow motion · a demonstration, not compared with measurements
+    kicker: particles without a mesh · free surfaces · moving walls · thick liquids
+    title: Four liquids, no mesh
+    lead: Gear oil thrown up by three shafts, honey into four jars, a printed layer on a fan housing, thermal paste under a plate. The liquid is made of particles that splash, pour, stick and spread, and meet walls that turn, press or stand still. Thin oil and stiff paste run in the same solver.
+    facts:
+      - value: 205 210
+        text: particles of oil in the gearbox, 1.25 mm each
+      - value: 3 flow laws
+        text: constant viscosity for oil and honey, shear-thinning plastic, paste with a yield stress
+      - value: "0"
+        text: particles lost in the four runs
   - image: hero/spray-g.jpg
     alt: The eight plumes of a gasoline injector in 3D, cut open along the plane of two plumes. Drops are spheres coloured by their diameter, large blobs at the nozzle breaking up into a cloud of small drops with larger drops at the plume heads. Behind them the plane shows the fuel vapour on one side and the gas cooled by evaporation on the other
     credit: ECN Spray G · iso-octane, 8 holes · 0.4 ms after the start of injection · drops drawn larger than true
